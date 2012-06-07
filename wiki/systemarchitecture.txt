@@ -1,0 +1,26 @@
+====== System Architecture ======
+[[[Image(stratoarchitecture.png,|title="Architecture")]]]
+
+The first prototype of the Stratosphere system is a stack of the [[Nephele|Nephele]] execution engine and the [[PACT|PACT]] programming model and compiler. 
+
+  * [[Nephele|Nephele - Overview]]
+
+  * Nephele Components
+    * [[JobManager|JobManager]]
+    * [[TaskManager|TaskManager]]
+    * [[InstanceManager|InstanceManager]]
+    * [[Scheduler|Scheduler]]
+    * [[MemoryManager|MemoryManager]]
+    * [[IOManager|IOManager]]
+    * [[NepheleGUI]]
+    * [[Nephele|Client]]
+
+  * [[PACT|PACT - Overview]]
+
+  * PACT Components
+    * [[PactPM|PACT Programming Model]]
+    * [[PactCompiler|PACT Compiler]]
+    * [[PactStrategies|Internal PACT Strategies]]
+    * [[PactMemoryManagement|PACT Memory Management]]
+    * [[ExecutePactProgram|PACT Clients]]
+
