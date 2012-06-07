@@ -1,0 +1,56 @@
+====== Build the System ======
+
+===== Get the Source Code =====
+
+You have two options to get the Stratosphere source code. Either you download the source code bundle of the latest release or you check out the most recently published revision from the public GIT repository.
+
+==== Latest Revision ====
+
+  * Check out last release from public GIT repository. Unfortunately, our SSL certificate does not have a valid signature chain at the moment. You have to disable GIT's check for that.
+<code>
+
+export GIT_SSL_NO_VERIFY=true
+git clone https:%%//%%stratosphere.eu/public/stratosphere.git
+</code>
+
+
+==== Lastest Release ====
+
+  * Download source code distribution of current release from [[http:%%//%%www.stratosphere.eu/downloads|Downloads]].
+  * Unpack the source code archive
+    * TAR archives:
+<code>
+
+tar xvfz stratosphere-0.1.1-src.tar.gz
+</code>
+
+ **OR**
+    * ZIP archive:
+<code>
+
+unzip stratosphere-0.1.1-src.zip
+</code>
+
+
+===== Compile the Source Code and Build the System =====
+
+  * Change into the source code root folder:
+<code>
+
+cd stratosphere
+</code>
+
+  * Compile the code and build the system using Maven. Disabling the test runs speeds up compilation significantly (the tests take more than 20 minutes on a state-of-the-art workstation).
+<code>
+
+mvn -DskipTests clean package
+</code>
+
+The build resides in 
+<code>
+
+./stratosphere-dist/target/stratosphere-dist-0.1-stratosphere-bin/stratosphere-0.1.1
+./stratosphere-dist/target/stratosphere-dist-0.1-stratosphere-bin/stratosphere-0.1.1.zip
+./stratosphere-dist/target/stratosphere-dist-0.1-stratosphere-bin/stratosphere-0.1.1.tar.gz
+</code>
+
