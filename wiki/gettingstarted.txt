@@ -122,13 +122,13 @@ To execute the WordCount example using the PACT web client by following these st
 4 file://<yourHome>/hamlet.txt file://<yourHome>/wordCountResult
 </code>
 
-  * Hit `run` to compile and run the example job.
+  * Hit ''run'' to compile and run the example job.
 
 The result will be stored in a single file if you used 1 as parallelization degree. Otherwise, the result is stored in a directory that contains a result file for each degree.
 
-If you want to read from or write to an HDFS, you have to fully specify those locations, like `hdfs://<hdfsHostName>:<hdfsPort>/<pathInHDFS>`.
+If you want to read from or write to an HDFS, you have to fully specify those locations, like ''%%hdfs://<hdfsHostName>:<hdfsPort>/<pathInHDFS>%%''.
 
-You can monitor the progress of your started PACT program by checking the JobManager's log file in `./log/`:
+You can monitor the progress of your started PACT program by checking the JobManager's log file in ''./log/'':
 <code>
 #!sh
 tail -f ./log/nephele-<yourUsername>-jobmanager-<yourHostname>.log
