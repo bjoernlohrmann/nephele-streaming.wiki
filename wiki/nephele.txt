@@ -1,0 +1,5 @@
+====== Nephele Architecture ====== 
+
+[[[Image(nephelearch.png,|title="Architecture")]]]
+
+Before submitting a Nephele compute job, a user must start an instance inside the cloud which runs the so called [[JobManager|Job Manager]]. The Job Manager receives the client
