@@ -1,0 +1,177 @@
+====== Configuration Reference ======
+
+This page contains a reference for all the configuration settings used in the Stratosphere system. Options in the files //nephele-user.xml// and //pact-user.xml// are treated equally; the configuration options are only spread across two files to structure the configuration.
+
+===== Most Common Options =====
+
+This section lists the most common options that are configured.
+
+==== Most Common Nephele Options ====
+
+^ Key^ Description^ Default Value^
+|//jobmanager.rpc.address//|The IP address of the JobManager.|//"127.0.0.1"//|
+|//jobmanager.rpc.port//|The port number of the JobManager.|//6123//|
+|//jobmanager.profiling.enable//|The key to check if the job manager's profiling component should be enabled (required for load charts in NepheleGUI).|//"false"//|
+|//channel.network.numberOfReadBuffers//|The default number of read buffers.|//256//|
+|//channel.network.numberOfWriteBuffers//|The default number of write buffers.|//256//|
+|//channel.network.allowSpilling//|Boolean value to enable/disable spilling.|//true//|
+
+==== Most Common PACT Options ====
+
+^ Key^ Description^ Default Value^
+|//pact.parallelization.degree//|The default degree of parallelism to use for pact programs that have no degree of parallelism specified. A value of -1 indicates no limit, in which the degree of parallelism is set to the number of available instances at the time of compilation.|//-1//|
+|//pact.parallelization.intra-node-degree//|The default number of parallel instances of the user function that are assigned to a single computing instance.|//1//|
+
+----
+
+The following sections give a conclusive overview of all configuration parameters.
+
+===== PACT =====
+
+==== Pact Compiler ====
+
+The following parameters configure the PACT compiler and have therefore an impact on the scheduling and execution of PACT programs on Nephele.
+
+^ Key^ Description^ Default Value^
+|//pact.parallelization.degree//|The default degree of parallelism to use for pact programs that have no degree of parallelism specified. A value of -1 indicates no limit, in which the degree of parallelism is set to the number of available instances at the time of compilation.|//-1//|
+|//pact.parallelization.intra-node-degree//|The default number of parallel instances of the user function that are assigned to a single computing instance. This parameter is a lower bound! It defines how many parallel threads are at minimum assigned to a single compute instance. Given that you have 4 compute instances and configured intra-node-degree to be 2, a job with degree-of-parallelism (dop) 4 will be executed on 2 compute instances. If the dop is greater than intra-node-degree * number-of-compute-instance, parallel threads are evenly distributed across all compute instances. |//1//|
+|//pact.parallelization.maxmachines//|An optional hard limit in the number of machines (Nephele Instances) to use. A program will never use more than the here specified number of machines. If set to '-1', the limit is set by the maximal number of instances available in the cluster. If this value is set, the actual number of machines used for certain tasks may be even lower than this value, due to scheduling constraints.|//-1//|
+
+==== Web Frontend ====
+
+These parameters configure the PACT web interface. For information on how to start, use, and configure the PACT web interface, refer to [[ExecutePactProgram|here]].
+
+|//pact.web.port//|The port of the frontend web server|//8080//|
+|//pact.web.rootpath//|The path to the root directory containing the web documents|//"./resources/web-docs/"//|
+|//pact.web.temp//|The temp directory for the web server. Used for example for caching file fragments during file-uploads.|//"/tmp"//|
+|//pact.web.uploaddir//|The directory into which the web server will store uploaded pact programs.|//"/tmp/pact-jobs/"//|
+|//pact.web.plandump//|The directory into which the web server will dump temporary JSON files describing pact plans.|//"/tmp/pact-plans/"//|
+
+
+----
+
+
+===== Nephele =====
+
+==== nephele-common ====
+
+These parameters are relevant for configuration of Nephele channels. 
+
+^ Key^ Description^ Default Value^
+|//channel.file.compressor//|The name of the Compressor class used by the output channel whose type is FILE.|//null//|
+|//channel.network.compressor//|The name of the Compressor class used by the output channel whose type is NETWORK.|//null//|
+|//channel.file.decompressor//|The name of the Decompressor class used by the input channel whose type is FILE.|//null//|
+|//channel.network.decompressor//|The name of the Decompressor class used by the input channel whose type is NETWORK.|//null//|
+
+|//channel.compression.lightClass//|Library class for compression level light.|//null//|
+|//channel.compression.mediumClass//|Library class for compression level medium.|//null//|
+|//channel.compression.heavyClass//|Library class for compression level heavy.|//null//|
+|//channel.compression.dynamicClass//|Library class for dynamic compression level.|//null//|
+
+
+
+==== nephele-ec2cloudmanager ====
+
+These parameters are relevant if you want to setup Nephele in a Cloud environment. See [[CloudSetup|Cloud Setup]] for information how to setup Nephele in Cloud mode.
+
+^ Key^ Description^ Default Value^
+|//cloud.ec2.cleanupinterval//|The interval of cleaning up of a CloudInstance. If the CloudManager does not receive the heartbeat from the CloudInstance for more than the interval, the CloudManager will regard it as dead. The interval is measured in milliseconds. The valid interval should be a multiple of 10 seconds, otherwise it is invalid. |//2 * 60 * 1000 (2 min)//|
+|//ec2.webservice.endpoint//|The webservice endpoint (default: ec2.eu-west-1.amazonaws.com) |//AWS EU//|
+|//ec2.image.id//|The (AMI) image ID of the image to be used. Note: in case of AWS, this ID is region-specific|//null//|
+|//cloudmgr.nrtypes//|The number of instance types.|//-1//|
+|//cloudmgr.instancetype.i//|The instance type for instance number //i//.|//null//|
+|//cloudmgr.instancetype.defaultInstance//|The default instance type.|//null//|
+ 
+==== nephele-ec2cloudmanager (job specific parameters) ====
+these parameters must be supplied using job-specific configurations.
+|//job.cloud.awsaccessid//|The access key for AWS (MANDATORY)|//null//|
+|//job.cloud.awssecretkey//|The secret key for AWS (MANDATORY)|//null//|
+|//job.cloud.sshkeypair//|Name of the AWS SSH keypair to access TM instances (optional)|//null//|
+|//job.ec2.image.id//|Job-specific image ID of the image to be used (will be preferred over global conf))|//null//|
+
+==== nephele-clustermanager ====
+
+The following parameters configure Nephele's [[ClusterManager|ClusterManager]] and the types of instances managed by it.
+
+^ Key^ Description^ Default Value^
+|//instancemanager.cluster.cleanupinterval//|The cleanup interval (in seconds). Instances that do not report via a heartbeat within the interval to the ClusterManager are removed. | //2 * 60 (2 min)//|
+|//instancemanager.cluster.defaulttype//|The index of the default instance type. | //1//|
+|//config.dir//|The config directory dir.| //null//|
+|//instancemanager.cluster.type.n// , with n: int > 0|n is an id for an instance type.\\ Instance types are defined as "instanceName,numComputeUnits,numCores,memorySize,diskCapacity,pricePerHour".\\ "m1.small,2,1,2048,10,10" describes an instance type named "m1.small" with 2 computational units, 1 CPU core, 2048 MB main memory and 10 GB disk capacity. It is charged 10 for running an instance of this type per hour.| //null//|
+
+
+
+==== nephele-hdfs ====
+
+These parameters configure the default HDFS used by Nephele.
+
+^ Key^ Description^ Default Value^
+|//fs.hdfs.hdfsdefault//|The absolute path of Hadoop's own configuration file "hdfs-default.xml".|//null//|
+|//fs.hdfs.hdfssite//|The absolute path of Hadoop's own configuration file "hdfs-site.xml".|//null//|
+
+
+==== nephele-profiling ====
+
+These parameters configure Nephele's profiling features.
+
+^ Key^ Description^ Default Value^
+|//jobmanager.profiling.enable//|Enables/disables the job manager's profiling component.|//"false"//|
+|//jobmanager.profiling.classname//|The class name of the the job manager's profiling component to load if profiling is enabled.|//null//|
+|//taskmanager.profiling.classname//|The class name of the task manager's profiling component to load if profiling is enabled.|//null//|
+|//taskmanager.profiling.rpc.numhandler//|Number of threads for the profiler.|//3//|
+|//taskmanager.profiling.reportinterval//|The interval in which a task manager is supposed to send profiling data to the job manager (s).|//2//|
+|//jobmanager.profiling.rpc.port//|The job manager's profiling RPC port.|//6124//|
+
+
+==== nephele-server ====
+
+The following parameters configure Nephele's JobManager, TaskManager, and runtime channel management.
+
+^ Key^ Description^ Default Value^
+
+|//discoveryservice.magicnumber//|The discovery service's magic number|//0//|
+
+
+
+|//jobclient.polling.interval//|The recommended client polling interval (seconds).|//5//|
+
+|//jobmanager.rpc.address//|The IP address of the JobManager.|//"127.0.0.1"//|
+|//jobmanager.rpc.port//|The port number of the JobManager.|//6123//|
+|//jobmanager.rpc.numhandler//|The number of RPC threads for the JobManager.|//3//|
+|//jobmanager.profiling.enable//|Decide whether the Profiler is used or not.|//false//|
+|//jobmanager.optimizer.enable//|Decide whether the Optimizer is used or not.|//false//|
+|//jobmanager.optimizer.classname//|The qualified name of the class which contains the implementation of the Optimizer.|//null//|
+
+
+
+|//taskmanager.rpc.port//|The task manager's IPC port.|//6122//|
+|//taskmanager.data.port//|The task manager's data port used for NETWORK channels.|//6121//|
+
+|//taskmanager.setup.usediscovery//|!Enables/Disables discovery service for the TaskManager. If enabled, the TaskManager will use discovery service to find the JobManager in the network.|//true//|
+|//taskmanager.setup.periodictaskinterval//|The interval of periodic tasks (Heartbeat, check Task Execution) by the TaskManager. The interval is measured in milliseconds.|//1000//|
+|//taskmanager.memory.size//|The amount of memory available for the task manager's memory manager, in megabytes. The memory manager distributes memory among the different tasks, which need it for sorting, hash tables, or result caching. If unspecified (-1), the memory manager will take a fixed ratio of the heap memory available to the JVM after all Nephele services have started.|//-1//|
+|//taskmanager.tmp.dir//|The directory for temporary files for the TaskManager. Used for network spilling files and IOManager files.|''The system's tmp dir''|
+
+|//channel.network.numberOfReadBuffers//|The default number of read buffers.|//256//|
+|//channel.network.numberOfWriteBuffers//|The default number of write buffers.|//256//|
+|//channel.network.bufferSizeInBytes//|The default number of read buffers.|//64 * 1024 (64 k)//|
+|//channel.network.numberOfOutgoingConnectionThreads//|The default number of outgoing connection threads.|//1//|
+|//channel.network.numgerOfIncomingConnectionThreads//|The default number of incoming connection threads.|//1//|
+
+
+|//channel.network.numberOfConnectionRetries//|The default number of connection retries.|//10//|
+|//channel.network.numberOfTransmissionRetries//|The default number of transmission retries.|//3//|
+|//channel.network.allowSpilling//|!Enables/Disables spilling of network channels. \\ Spilling happens if a task does not consume data as fast as it arrives on the network. \\ Spilling can prevent deadlocks but can cause bad performance. |//true//|
+|//channel.network.minimumQueueLengthForThrottling//|The minimum queue length for throttling.|//6//|
+|//channel.network.maximumQueueLengthForThrottling//|The maximum queue length for throttling.|//13//|
+
+|//channel.inMemory.numberOfBuffersPerChannel//|The number of buffers used per IN MEMORY channel.|//4//|
+|//channel.inMemory.bufferSizeInRecords//|The buffer size (number of records) for IN MEMORY channels.|//1024//|
+|//channel.inMemory.numberOfConnectionRetries//|The number of connection retries.|//30//|
+
+==== nephele-visualization ====
+
+These parameters configure Nephele's visualization client.
+
+^ Key^ Description^ Default Value^
+|//visualization.bottleneckDetection.enable//|Boolean: enable Bottleneck Detection|//false//|
