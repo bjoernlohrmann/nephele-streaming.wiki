@@ -1,0 +1,49 @@
+====== Documentation ======
+  * [[wiki:GettingStarted|Getting Started]]
+
+  * Setup & Configuration
+    * [[wiki:ClusterSetup|Cluster Setup]]
+    * [[wiki:CloudSetup|Cloud Setup]]
+    * [[wiki:InstancesAndScheduling|Instances and Parallel Scheduling]]
+    * [[wiki:ConfigReference|Configuration Reference]]
+    * [[wiki:NepheleCompression|Using Nephele with Channel Compression]]
+
+  * Writing PACT Programs
+    * [[wiki:PactPM|The PACT Programming Model]]
+    * [[wiki:WritePactProgram|Write a PACT Program]]
+    * [[wiki:PactExamples|Example PACT Programs]]
+    * [[wiki:ExecutePactProgram|Execute a Program]]
+    * [[wiki:TestPactProgram|Test a PACT Program]]
+    * [[wiki:AdvancedPactProgramming|Best Practices of PACT Programming]]
+    * [[wiki:AntDeployment|Deployment with Ant]]
+
+  * [[wiki:WritingNeheleJobs|Writing Nephele Jobs]]
+
+  * [[wiki:FAQ|FAQ]]
+
+  * Developing Stratosphere
+    * [[wiki:SystemArchitecture|The System's Architecture]]
+    * [[wiki:SourceCodeStructure|Source Code Structure]]
+    * [[wiki:BuildTheSystem|Build Stratosphere]]
+    * [[wiki:EclipseImport|Stratosphere Development with Eclipse]]
+    * [[wiki:TestTheSystem|Test Stratosphere]]
+    * [[wiki:CodingGuidelines|Coding Guidelines]]
+    * [[wiki:Licensing|Licensing]]
+
+  * Updates and Changes
+    * [[wiki:UpdateChangePolicy|Update and Change Policy]]
+    * [[wiki:ChangeLogs|Changelogs and Updates of Releases]]
+
+  * Accounts
+    * [[https://www.stratosphere.eu/register/register|Create TRAC Account]]
+    * [[https://www.stratosphere.eu/console/changepassword|Change TRAC Account Password]]
+    * [[https://lists.tu-berlin.de/mailman/listinfo/stratosphere-users|Subscribe to User Mailing List]]
+
+----
+
+====== Project Internals ======
+  * [[wiki:infrastructureOrganization| Infrastructure & Organization]]
+  * [[wiki:projectMeetings| Meetings]]
+  * [[wiki:workPackages| Work Packages]]
+  * [[wiki:publications| Publications]]
+  * [[wiki:releases| Releases]]
