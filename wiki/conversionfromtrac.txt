@@ -63,7 +63,6 @@ Here we will manage the manual conversion touch ups required to make the content
 [[sopremoimplementation]]\\
 [[sopremotopact]]\\
 [[sourcecodestructure]]\\
-[[syntax]]\\
 [[systemarchitecture]]\\
 [[taskmanager]]\\
 [[testconfiguration]]\\
