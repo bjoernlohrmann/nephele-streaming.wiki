@@ -4,6 +4,14 @@ Here we will manage the manual conversion touch ups required to make the content
 [[configreference]]\\
 [[cloudsetup]]\\
 [[clustersetup]]\\
+[[faq]]\\
+[[helpfulscripts]]\\
+[[licensing]]\\
+[[logos]]\\
+[[mailinglists]]\\
+[[publicationrepo]]\\
+[[publications]]\\
+[[releases]]\\
 
 Mostly nephele stuff:
 
@@ -33,6 +41,7 @@ Mostly PACT stuff:
 [[writepactprogram]]\\
 [[testpactprogram]]\\
 [[dataformats]]\\
+[[executepactprogram]]\\
 
 Examples:
 
@@ -55,44 +64,16 @@ For developers:
 [[antdeployment]]\\
 [[buildthesystem]]\\
 [[codingguidelines]]\\
-
-
-
-
-
 [[eclipseimport]]\\
 [[eclipsewarningsettings]]\\
-[[executepactprogram]]\\
-[[extensionsunderdevelopment]]\\
-[[faq]]\\
-[[futureissues]]\\
 [[gitworkflow]]\\
-[[helpfulscripts]]\\
-[[infrastructureorganization]]\\
-[[initialrelease]]\\
-[[initreleasechecklist]]\\
-[[initreleasetests]]\\
-[[integrationtests]]\\
-[[intermaptxt]]\\
 [[jenkins_maven]]\\
-[[licensing]]\\
-[[logos]]\\
-[[mailinglists]]\\
-[[monitoringandstatscollection]]\\
-[[openissues]]\\
-[[publicationrepo]]\\
-[[publications]]\\
-[[release011tests]]\\
-[[releases]]\\
-[[robustoptimization]]\\
+
+Sopremo:
+
 [[sopremo]]\\
 [[sopremoimplementation]]\\
 [[sopremotopact]]\\
-
-
-
-
-
 
 Internal stuff (ask stephan whether this gets to be removed from here):
 [[workpackages]]\\
@@ -104,3 +85,14 @@ Internal stuff (ask stephan whether this gets to be removed from here):
 [[changesrelease0.1.1]]\\
 [[changesrelease0.1.2]]\\
 [[codeownership]]\\
+[[extensionsunderdevelopment]]\\
+[[futureissues]]\\
+[[infrastructureorganization]]\\
+[[initialrelease]]\\
+[[initreleasechecklist]]\\
+[[initreleasetests]]\\
+[[integrationtests]]\\
+[[monitoringandstatscollection]]\\
+[[robustoptimization]]\\
+[[openissues]]\\
+[[release011tests]]\\
