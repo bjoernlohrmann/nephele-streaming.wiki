@@ -62,9 +62,9 @@ Currently, our SSL certificate does not have a valid signature chain. Git's chec
 
 Instead, you can issue pull and push commands using Git's default command line client. Sometimes, that irritates Eclipse so that you must refresh and manually clean your Eclipse projects. This is done as follow:
 
- Refresh:: Select all Stratosphere projects in your Package Explorer and hit the "F5" button.
+** Refresh ** Select all Stratosphere projects in your Package Explorer and hit the "F5" button.
 
- Clean:: Select all Stratosphere projects in your Package Explorer and select "Project" -> "Clean..." from the menu. Select "Clean all projects" and click the "Ok" button.
+** Clean: ** Select all Stratosphere projects in your Package Explorer and select "Project" -> "Clean..." from the menu. Select "Clean all projects" and click the "Ok" button.
 
 ===== Run and Debug Stratosphere via Eclipse =====
 
