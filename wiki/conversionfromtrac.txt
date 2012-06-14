@@ -10,10 +10,11 @@ Bits and pieces:
 [[helpfulscripts]]\\
 [[licensing]]\\
 [[logos]]\\
-[[mailinglists]]\\
-[[publicationrepo]]\\
-[[publications]]\\
-[[releases]]\\
+[[updatechangepolicy]]\\
+[[updateschangeson0.1]]\\
+[[changelogs]]\\
+[[changesrelease0.1.1]]\\
+[[changesrelease0.1.2]]\\
 
 Mostly nephele stuff:
 
@@ -69,32 +70,9 @@ For developers:
 [[eclipseimport]]\\
 [[eclipsewarningsettings]]\\
 [[gitworkflow]]\\
-[[jenkins_maven]]\\
 
 Sopremo:
 
 [[sopremo]]\\
 [[sopremoimplementation]]\\
 [[sopremotopact]]\\
-
-Internal stuff (ask stephan whether this gets to be removed from here):
-[[workpackages]]\\
-[[usecases]]\\
-[[upcomingreleases]]\\
-[[updatechangepolicy]]\\
-[[updateschangeson0.1]]\\
-[[changelogs]]\\
-[[changesrelease0.1.1]]\\
-[[changesrelease0.1.2]]\\
-[[codeownership]]\\
-[[extensionsunderdevelopment]]\\
-[[futureissues]]\\
-[[infrastructureorganization]]\\
-[[initialrelease]]\\
-[[initreleasechecklist]]\\
-[[initreleasetests]]\\
-[[integrationtests]]\\
-[[monitoringandstatscollection]]\\
-[[robustoptimization]]\\
-[[openissues]]\\
-[[release011tests]]\\
