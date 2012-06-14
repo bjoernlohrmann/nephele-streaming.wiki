@@ -4,12 +4,12 @@
 
 ===== Eclipse Plugins =====
 
-Developing Stratosphere with the [[http:%%//%%eclipse.org/|Eclipse IDE]] becomes more comfortable if a set of plugins is installed. 
+Developing Stratosphere with the [[http://eclipse.org/|Eclipse IDE]] becomes more comfortable if a set of plugins is installed. 
 The following plugins are helpful:
 
-  * Maven Eclipse Integration m2eclipse [[http:%%//%%eclipse.org/m2e/]] - Maven takes care of the project setup, dependency resolution, and code building.
-  * Eclipse EGit Plugin [[http:%%//%%www.eclipse.org/egit/]] - Integrates the Git version control system into Eclipse
-  * Eclipse JGit Plugin [[http:%%//%%www.eclipse.org/jgit/]] - A pure Java-based implementation of the Git version control system. Required by EGit.
+  * Maven Eclipse Integration m2eclipse [[http://eclipse.org/m2e/]] - Maven takes care of the project setup, dependency resolution, and code building.
+  * Eclipse EGit Plugin [[http://www.eclipse.org/egit/]] - Integrates the Git version control system into Eclipse
+  * Eclipse JGit Plugin [[http://www.eclipse.org/jgit/]] - A pure Java-based implementation of the Git version control system. Required by EGit.
 
 ===== Eclipse Code Style Configuration =====
 
