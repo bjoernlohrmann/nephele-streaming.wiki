@@ -34,7 +34,7 @@ Unfortunately, the SSL certificate of our server does not have a valid signature
 <code>
 
 export GIT_SSL_NO_VERIFY=true
-git clone https:%%//%%stratosphere.eu/stratosphere.git
+git clone https://stratosphere.eu/stratosphere.git
 </code>
 
 
