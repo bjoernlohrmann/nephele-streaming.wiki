@@ -58,10 +58,12 @@ Now, your finished with the source code import.
 
 ===== Eclipse and JGit =====
 
-Currently, our SSL certificate does not have a valid signature chain. Git's check for that must be disabled in order to be able to pull from and push to our repository. Unfortunately, JGit (the Git clients of EGit) does not support this suppression. Therefore, pulling from and pushing to the Stratosphere repository is not possible using Eclipse's Git plugin. \\
+Currently, our SSL certificate does not have a valid signature chain. Git's check for that must be disabled in order to be able to pull from and push to our repository. Unfortunately, JGit (the Git clients of EGit) does not support this suppression. Therefore, pulling from and pushing to the Stratosphere repository is not possible using Eclipse's Git plugin.
 
 Instead, you can issue pull and push commands using Git's default command line client. Sometimes, that irritates Eclipse so that you must refresh and manually clean your Eclipse projects. This is done as follow:
+
  Refresh:: Select all Stratosphere projects in your Package Explorer and hit the "F5" button.
+
  Clean:: Select all Stratosphere projects in your Package Explorer and select "Project" -> "Clean..." from the menu. Select "Clean all projects" and click the "Ok" button.
 
 ===== Run and Debug Stratosphere via Eclipse =====
