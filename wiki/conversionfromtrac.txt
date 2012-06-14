@@ -16,6 +16,7 @@ Mostly nephele stuff:
 [[iomanager]]\\
 
 Mostly PACT stuff:
+
 [[pact]]\\
 [[pactcompiler]]\\
 [[pactexamples]]\\
@@ -28,6 +29,7 @@ Mostly PACT stuff:
 [[advancedpactprogramming]]\\
 
 Examples:
+
 [[a2aspexample]]\\
 [[kmeansexample]]\\
 [[tpch-q3example]]\\
