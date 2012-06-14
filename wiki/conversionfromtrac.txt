@@ -2,7 +2,11 @@ Here we will manage the manual conversion touch ups required to make the content
 
 DokuWiki syntax: http://www.dokuwiki.org/syntax
 
+A name like this (Peter Pistol) means that this person should work on all following pages in the list.
+
 Bits and pieces:
+
+(Aljoscha Krettek)
 
 [[gettingstarted]]\\
 [[configreference]]\\
@@ -20,6 +24,8 @@ Bits and pieces:
 
 Mostly nephele stuff:
 
+(Stephan Ewen, evtl. Daniel)
+
 [[nephele]]\\
 [[nephelecompression]]\\
 [[nephelevisualization]]\\
@@ -32,6 +38,8 @@ Mostly nephele stuff:
 [[writingnehelejobs]]\\
 
 Mostly PACT stuff:
+
+(Fabian Hüske, evtl. Aljoscha)
 
 [[pact]]\\
 [[pactcompiler]]\\
@@ -50,11 +58,16 @@ Mostly PACT stuff:
 
 Examples:
 
+(Rico Bergmann)
+
 [[a2aspexample]]\\
 [[kmeansexample]]\\
 [[tpch-q3example]]\\
 [[triangleexample]]\\
 [[weblogexample]]\\
+
+(Mathias Peters)
+
 [[wordcountexample]]\\
 [[textmining]]\\
 
@@ -63,6 +76,8 @@ For developers:
 [[sourcecodestructure]]\\
 [[systemarchitecture]]\\
 [[testconfiguration]]\\
+
+(Astrid Rheinländer + student Jörg)
 [[testingguidelines]]\\
 [[testthesystem]]\\
 [[unittests]]\\
@@ -75,6 +90,7 @@ For developers:
 
 Sopremo:
 
+(Arvid Heise)
 [[sopremo]]\\
 [[sopremoimplementation]]\\
 [[sopremotopact]]\\
