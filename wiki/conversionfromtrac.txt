@@ -3,7 +3,7 @@ Here we will manage the manual conversion touch ups required to make the content
 [[gettingstarted]]\\
 [[configreference]]\\
 
-== Mostly nephele stuff ==
+Mostly nephele stuff:
 
 [[nephele]]\\
 [[nephelecompression]]\\
@@ -15,7 +15,7 @@ Here we will manage the manual conversion touch ups required to make the content
 [[memorymanager]]\\
 [[iomanager]]\\
 
-== Mostly PACT stuff ==
+Mostly PACT stuff:
 [[pact]]\\
 [[pactcompiler]]\\
 [[pactexamples]]\\
@@ -27,8 +27,14 @@ Here we will manage the manual conversion touch ups required to make the content
 [[pactstrategies]]\\
 [[advancedpactprogramming]]\\
 
-
+Examples:
 [[a2aspexample]]\\
+[[kmeansexample]]\\
+[[tpch-q3example]]\\
+[[triangleexample]]\\
+[[weblogexample]]\\
+[[wordcountexample]]\\
+
 [[antdeployment]]\\
 [[buildthesystem]]\\
 [[changelogs]]\\
@@ -54,7 +60,6 @@ Here we will manage the manual conversion touch ups required to make the content
 [[integrationtests]]\\
 [[intermaptxt]]\\
 [[jenkins_maven]]\\
-[[kmeansexample]]\\
 [[licensing]]\\
 [[logos]]\\
 [[mailinglists]]\\
@@ -75,16 +80,12 @@ Here we will manage the manual conversion touch ups required to make the content
 [[testpactprogram]]\\
 [[testthesystem]]\\
 [[textmining]]\\
-[[titleindex]]\\
-[[tpch-q3example]]\\
-[[triangleexample]]\\
 [[unittests]]\\
 [[upcomingreleases]]\\
 [[updatechangepolicy]]\\
 [[updateschangeson0.1]]\\
 [[usecases]]\\
-[[weblogexample]]\\
-[[wordcountexample]]\\
+
 [[workpackages]]\\
 [[writepactprogram]]\\
 [[writingnehelejobs]]\\
