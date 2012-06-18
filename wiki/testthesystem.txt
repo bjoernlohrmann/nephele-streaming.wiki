@@ -244,10 +244,10 @@ WordCountTest=local1TM
 
 ===== FAQ - If something goes wrong ...  =====
 
-**Why do I get a "Insufficient java heap space [[...]]"**
+**Why do I get a "Insufficient java heap space ..."**
 
 Increase the JVM heap-size - e.g. set option "-Xmx512m".
 
-**Why do I get a "IPv4 stack required [[...]]"**
+**Why do I get a "IPv4 stack required ..."**
 
 Disable IPv6 stack - e.g. set option "-Djava.net.preferIPv4Stack=true".
