@@ -79,7 +79,7 @@ For developers:
 (Astrid Rheinländer + student Jörg)
 
 [[testingguidelines]]--done\\
-[[testthesystem]]\\
+[[testthesystem]]--done\\
 [[unittests]]\\
 [[antdeployment]]\\
 [[buildthesystem]]\\
