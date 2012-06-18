@@ -2,7 +2,7 @@
 
 The guidelines cover code conventions, documentation requirements, and utilities for easing the development of Stratosphere in Java.
 
-We strongly recommend using [[http:%%//%%www.eclipse.org|Eclipse]] and primarily specify the guidelines through eclipse specific configurations and settings. If Eclipse is not the IDE of your choice, you might have to infer the coding guidelines by yourself. Please share the inferred configuration of your IDE with us.
+We strongly recommend using [[http://www.eclipse.org|Eclipse]] and primarily specify the guidelines through eclipse specific configurations and settings. If Eclipse is not the IDE of your choice, you might have to infer the coding guidelines by yourself. Please share the inferred configuration of your IDE with us.
 
 ===== Code Conventions =====
 
