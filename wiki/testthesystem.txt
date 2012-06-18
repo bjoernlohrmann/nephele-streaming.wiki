@@ -76,10 +76,9 @@ ReduceTest=local1TM
 
 ===== Skeleton - TestBase =====
 
-To simplify matters, the abstract base class "!TestBase" consolidates the previously described functionality and provides means to externalize test-case specific configurations.  
+To simplify matters, the abstract base class "TestBase" consolidates the previously described functionality and provides means to externalize test-case specific configurations.  
 
-<code>
-#!java
+<code java>
 public abstract class TestBase extends TestCase
 {
 	protected abstract void preSubmit();
@@ -91,18 +90,17 @@ public abstract class TestBase extends TestCase
 </code>
 
 
-Essentially, the "!TestBase" class performs the following four steps:
+Essentially, the "TestBase" class performs the following four steps:
 
    - Initialize the configured ClusterProvider (!FileSystem / JobManager)
-  2. Invoke preSubmit()
-  3. Get the user-defined job-graph and submit a job
-  4. Invoke postSubmit()
+   - Invoke preSubmit()
+   - Get the user-defined job-graph and submit a job
+   - Invoke postSubmit()
 
-Hence, the user-defined test case has to:
-  - Override the stubs "!preSubmit", "!getJobGraph" and "!postSubmit"
+Hence, the user-defined test case has to override the stubs **"preSubmit"**, **"getJobGraph"**, and **"postSubmit"**.
 
 If the same test should be executed with different parameters, additional steps are required:
-  - Annotate the test-class with '@!RunWith(Parameterized.class)'
+  - Annotate the test-class with '@RunWith(Parameterized.class)'
   - Define a constructor that passes the configuration to the TestBase
   - Define a 'getConfigurations()' method annotated by @Parameters
 
