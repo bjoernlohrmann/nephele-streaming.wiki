@@ -26,7 +26,7 @@ class ClassNameInCamelCase implements InterfaceAlsoInCamelCase {
 
 ===== Package Conventions =====
 
-All package names of the stratosphere project start with ''eu.stratosphere.'' and follow the [[http:%%//%%www.oracle.com/technetwork/java/codeconventions-135099.html#367|java naming convention]] for packages.
+All package names of the stratosphere project start with ''eu.stratosphere.'' and follow the [[http://www.oracle.com/technetwork/java/codeconventions-135099.html#367|java naming convention]] for packages.
 
 ===== Logging Conventions ===== 
 
