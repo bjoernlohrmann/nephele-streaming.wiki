@@ -18,7 +18,7 @@ The algorithm takes the adjacency matrix D of G and compares all possible path c
 </code>
 
 
-[[[Image(allPairs.png,|300px)]]]
+{{wiki:allPairs.png?300}}
 
 
 ===== Iterative approach =====
