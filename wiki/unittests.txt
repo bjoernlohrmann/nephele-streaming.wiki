@@ -41,24 +41,22 @@ the verify-call checks, whether the method getMaxNumberMachines() was called exa
 
 Note: To run the Testcase you should use the @RunWith(MockitoJUnitRunner.class) Annotation for the test class.
 
-==== local variables in PactCompiler.compile(.) ====
+===== local variables in PactCompiler.compile(.) =====
 
 A closer look to the compile()-method shows some "untestable" code. There are local variables instantiated, which can not be mocked with Mockito, since the instantiation is done in the method. To mock this local variables, we use Powermock:
 
 first we have to use the PowermockRunner as Testrunner:
-<code>
-#!java
+<code java>
 @RunWith(PowerMockRunner.class)
 @PrepareForTest(PactCompiler.class)
 public class TestPactCompiler {
 </code>
 
 
-The @!PrepareForTest annotation tells Powermock, that the class to test (!PactCompiler) has some local variables that we want to mock (same applies to static methods).
+The @PrepareForTest annotation tells Powermock, that the class to test (PactCompiler) has some local variables that we want to mock (same applies to static methods).
 
 Inside the test method we tell Powermock, that the instantiation of a class of type OptimizedPlan shall return a mocked object:
-<code>
-#!java
+<code java>
 whenNew(OptimizedPlan.class).withArguments(Matchers.any(Collection.class), Matchers.any(Collection.class),
 				Matchers.any(Collection.class), Matchers.any(String.class)).thenReturn(
 				this.mockedOP);
