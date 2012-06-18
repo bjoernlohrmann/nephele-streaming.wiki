@@ -2,7 +2,7 @@
 
 Known as Floyd-Warshall Algorithm, the following graph analysis algorithm finds the shortest path between all pairs of vertices in a weighted graph.
 
-A detailed description of the Floyd-Warshall algorithms can be found on [[http:%%//%%en.wikipedia.org/wiki/Floyd%E2%80%93Warshall_algorithm|wikipedia]].
+A detailed description of the Floyd-Warshall algorithms can be found on [[http://en.wikipedia.org/wiki/Floyd-Warshall_algorithm|wikipedia]].
 
 ===== Algorithm description =====
 
