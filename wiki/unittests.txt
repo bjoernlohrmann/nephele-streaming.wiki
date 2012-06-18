@@ -1,12 +1,11 @@
 ===== Unit Tests with Mockito and Powermock =====
 
 Readings:
-  * http:%%//%%mockito.org
-  * http:%%//%%code.google.com/p/powermock/
-  * http:%%//%%code.google.com/p/hamcrest/
+  * [[http://mockito.org]]
+  * [[http://code.google.com/p/powermock/]]
+  * [[http://code.google.com/p/hamcrest/]]
 
 Mockito is a Test Framework extending JUnit. It provides easy mechanism to mock objects in a unit test. Powermock extends Mockito with some features to test "untestable" code (e.g. static methods, local variables ...).
-
 ===== Example: test the PactCompiler.compile(.) method =====
 
 signature of the method:
