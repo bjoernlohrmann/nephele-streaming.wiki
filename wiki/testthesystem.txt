@@ -25,8 +25,8 @@ The central component **ClusterProvider** provides encapsulated access to two cr
 
 To ease the **Configuration**, we separated the settings into 
 
-(i) cluster profiles which specify the parameterized strategies and 
-(ii) test configurations intializing a test class with a set of pre-defined cluster profiles. 
+  - cluster profiles which specify the parameterized strategies and
+  - test configurations intializing a test class with a set of pre-defined cluster profiles. 
 
 Configurations are stored as *.properties files and thus can be easily overwritten (e.g. by maven).
 
@@ -39,8 +39,7 @@ We provide a set of specialized strategies for the FileSystem and Nephele compon
     - local: writes files to native file system (bypassing HDFS)
     - mini: writes files to a local HDFS file system (single-node HDFS)
     - external: writes files to a distributed HDFS file system (distributed HDFS)
-
- 2. Nephele
+  - Nephele
     - local: executes jobs on local JobManager and multiple [[[TaskManager|TaskManagers]]] (single JVM)
     - distributed: executes jobs on a distributed setup (multiple JVMs)
 
