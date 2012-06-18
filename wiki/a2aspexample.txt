@@ -18,7 +18,7 @@ The algorithm takes the adjacency matrix D of G and compares all possible path c
 </code>
 
 
-{{wiki:allPairs.png?300}}
+{{wiki:allpairs.png?300}}
 
 
 ===== Iterative approach =====
