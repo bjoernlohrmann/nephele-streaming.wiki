@@ -78,7 +78,7 @@ For developers:
 
 (Astrid Rheinländer + student Jörg)
 
-[[testingguidelines]]\\
+[[testingguidelines]]--done\\
 [[testthesystem]]\\
 [[unittests]]\\
 [[antdeployment]]\\
