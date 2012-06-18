@@ -129,19 +129,19 @@ When writing your first test case you will pursue one of two paths based on your
 
 Single configuration:
 
-  - Create a test class which extends "!TestBase"
- 2. Override "!preSubmit", "!getJobGraph" and "!postSubmit"
- 3. Define a cluster configuration and place it into the class-path folder "!ClusterConfigs"
- 4. Define a test configuration and place it into the class-path folder "!TestConfigs"
+  - Create a test class which extends "TestBase"
+  -  Override "preSubmit", "getJobGraph" and "postSubmit"
+  - Define a cluster configuration and place it into the class-path folder "ClusterConfigs"
+  - Define a test configuration and place it into the class-path folder "TestConfigs"
 
 Multiple configurations:
 
-  - Create a test class which extends "!TestBase"
- 2. Annotate the test class with "@!RunWith(Parameterized.class)"
- 3. Define "getConfigurations()"
- 4. Override "!preSubmit", "!getJobGraph" and "!postSubmit"
- 5. Define a cluster configuration and place it into the class-path folder "!ClusterConfigs"
- 6. Define a test configuration and place it into the class-path folder "!TestConfigs"
+  - Create a test class which extends "TestBase"
+  - Annotate the test class with "@RunWith(Parameterized.class)"
+  - Define "getConfigurations()"
+  - Override "preSubmit", "getJobGraph" and "postSubmit"
+  - Define a cluster configuration and place it into the class-path folder "ClusterConfigs"
+  - Define a test configuration and place it into the class-path folder "TestConfigs"
 
 ===== Sample - WordCount =====
 
