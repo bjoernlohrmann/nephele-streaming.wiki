@@ -83,7 +83,7 @@ For developers:
 [[unittests]]--done\\
 [[antdeployment]]--done\\
 [[buildthesystem]]\\
-[[codingguidelines]]\\
+[[codingguidelines]]--done\\
 [[eclipseimport]]\\
 [[eclipsewarningsettings]]\\
 [[gitworkflow]]\\
