@@ -147,14 +147,13 @@ Multiple configurations:
 
 The following WordCount example reads a string and counts how often words occur. The map task takes a line as input, breaks it into words and emits each word as a key-value pair (word, 1). Consecutively, a reduce task aggregates all pairs with the same key (word), sums up the values for each word and finally yields the "word counts".
 
-Note, that the WordCountTest class is annotated with @!RunWith(Parameterized.class) which tells JUnit to instantiate the test-case for each user-provided configuration. Therefore, the user has to define a method which returns a set of configurations - in our case this method is called "getConfigurations()" and uniquely identified by the @Parameters annotation. The method returns 5 configurations where each of them overrides the "!WordCountTest#!NoSubtasks" parameter with a specific value.
+Note, that the WordCountTest class is annotated with @RunWith(Parameterized.class) which tells JUnit to instantiate the test-case for each user-provided configuration. Therefore, the user has to define a method which returns a set of configurations - in our case this method is called "getConfigurations()" and uniquely identified by the @Parameters annotation. The method returns 5 configurations where each of them overrides the "WordCountTest#!NoSubtasks" parameter with a specific value.
 
-Further, the test configuration "!WordCountTest=local1TM" assigns the "local1TM" cluster profile to our WordCountTest class. Thus, JUnit will instantiate the WordCountTest five times. Remember that the cartesian product of associated cluster profiles and the configurations returned by "getConfigurations()" is formed; the test configuration "!WordCountTest=local1TM,local2TM,local3TM" would result in 15 WordCountTest instances.
+Further, the test configuration "WordCountTest=local1TM" assigns the "local1TM" cluster profile to our WordCountTest class. Thus, JUnit will instantiate the WordCountTest five times. Remember that the cartesian product of associated cluster profiles and the configurations returned by "getConfigurations()" is formed; the test configuration "WordCountTest=local1TM,local2TM,local3TM" would result in 15 WordCountTest instances.
 
 **Java source code:**
  
-<code>
-#!java
+<code java>
 package eu.stratosphere.pact.test;
 
 ...
@@ -224,9 +223,9 @@ public class WordCountTest extends TestBase
 
 **Cluster configuration:**
 
-"!ClusterConfigs/localConfig1TM.prop"
+"ClusterConfigs/localConfig1TM.prop"
 
-<code>
+<code java>
 ClusterProvider#clusterId=local1TM
 LocalClusterProvider#numTaskTrackers=1
 ClusterProvider#clusterProviderType=LocalClusterProvider
@@ -236,9 +235,9 @@ FilesystemProvider#filesystemType=local_fs
 
 **Test configuration:**
 
-"!TestConfigs/eu.stratosphere.pact.test.prop"
+"TestConfigs/eu.stratosphere.pact.test.prop"
 
-<code>
+<code java>
 WordCountTest=local1TM
 </code>
 
