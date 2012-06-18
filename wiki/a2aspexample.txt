@@ -45,7 +45,7 @@ Assuming that I(k) is the set of the shortest paths in the k-th iteration.
 The example PACT program implements one iteration step of the all pairs shortest path algorithm. \\
 The implementation resides in the following Java class: [[source:/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/graph/PairwiseSP.java|eu.stratosphere.pact.example.graph.PairwiseSP.java]] in the pact-examples module.
 
-[[[Image(all2all_sp_pactProgram.png,|600px)]]]
+{{wiki:all2all_sp_pactProgram.png?600px}}
 
   - The PACT program supports two data input formats, namely RDF triples with foaf:knows predicates and our custom path format. The single DataSourceContract of the program is configured with the appropriate InputFormat during plan construction via a parameter. From both input formats, key-value-pairs of the same type are generated. The keys consist of the source and target vertices of the paths. Values is the detailed path information: the source vertex, the target vertex, the path length and a list of all intermediate vertices (hops) between the source and target vertices. 
   - The following two Map contracts project the input paths on their source and target vertices by setting the keys. The values are not changed and simply forwarded.
