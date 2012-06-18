@@ -38,7 +38,7 @@ Assuming that I(k) is the set of the shortest paths in the k-th iteration.
    * dist(i,j) = min { dist(i,j) | dist(i,m)+dist(m,j) }.
 
 
-{{wiki:all2all_sp_taskDescription.png?400}}
+{{wiki:all2all_sp_taskDescription.png?700}}
 
 ===== PACT Program =====
 
