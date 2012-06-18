@@ -6,11 +6,10 @@ We strongly recommend using [[http://www.eclipse.org|Eclipse]] and primarily spe
 
 ===== Code Conventions =====
 
-We fully use the [[http:%%//%%java.sun.com/docs/codeconv/CodeConventions.pdf|standard code conventions]]. Following these conventions is straight-forward with Eclipse and our predefined settings for formatter, warnings, and templates.
+We fully use the [[http://java.sun.com/docs/codeconv/CodeConventions.pdf|standard code conventions]]. Following these conventions is straight-forward with Eclipse and our predefined settings for formatter, warnings, and templates.
 
 Be aware of the name conventions:
-<code>
-#!java
+<code java>
 
 class ClassNameInCamelCase implements InterfaceAlsoInCamelCase {
     private final static int CONSTANT_IN_ANSI_STYLE = 1;
