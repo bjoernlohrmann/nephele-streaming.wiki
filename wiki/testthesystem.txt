@@ -55,7 +55,7 @@ The test configuration consists of:
 
 Exemplary, the following configuration specifies the setting for the set of unit-tests defined in package 'eu.stratosphere.pact.test.contracts'.
 
-  * **cluster config - "ClusterConfigs/localConfig1TM.prop"**
+**cluster config - "ClusterConfigs/localConfig1TM.prop"**
 <code>
 ClusterProvider#clusterId=local1TM
 LocalClusterProvider#numTaskTrackers=1
@@ -64,7 +64,7 @@ FilesystemProvider#filesystemType=local_fs
 </code>
 
 
-  * **test config - "TestConfigs/eu.stratosphere.pact.test.contracts.prop"**
+**test config - "TestConfigs/eu.stratosphere.pact.test.contracts.prop"**
 <code>
 CoGroupTest=local1TM,local4TM
 CrossTest=local1TM
