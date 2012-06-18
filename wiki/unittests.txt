@@ -9,30 +9,26 @@ Mockito is a Test Framework extending JUnit. It provides easy mechanism to mock 
 ===== Example: test the PactCompiler.compile(.) method =====
 
 signature of the method:
-<code>
-#!java
+<code java>
 public OptimizedPlan compile(Plan pactPlan) throws CompilerException
 </code>
 
 
 first we have to mock the Plan object pactPlan:
-<code>
-#!java
+<code java>
 @Mock Plan myTestPlan;
 </code>
 
 
 To give the mocked object a desired behaviour we use the API of Mockito. E.g. we want, that the call to Plan.getMaxNumberMachines() returns 1:
-<code>
-#!java
+<code java>
 //return a valid maximum number of machines
 when(myTestPlan.getMaxNumberMachines()).thenReturn(1);
 </code>
 
 
 Finally, if all dependent objects are mocked, we want to test the method:
-<code>
-#!java
+<code java>
 PactCompiler toTest = new PactCompiler();
 
 // now the compile schould succeed
@@ -43,7 +39,7 @@ verify(myTestPlan, times(1)).getMaxNumberMachines();
 
 the verify-call checks, whether the method getMaxNumberMachines() was called exactly once. The times(1) is called a VerificationMode in Mockito. There are more VerificationModes available. See the Mockito Documentation for more modes and details.
 
-Note: To run the Testcase you should use the @!RunWith(MockitoJUnitRunner.class) Annotation for the test class.
+Note: To run the Testcase you should use the @RunWith(MockitoJUnitRunner.class) Annotation for the test class.
 
 ==== local variables in PactCompiler.compile(.) ====
 
