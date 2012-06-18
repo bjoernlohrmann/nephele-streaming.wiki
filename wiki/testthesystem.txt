@@ -111,17 +111,17 @@ In detail, the test mechanism performs the following steps:
    - JUnit invokes a user-defined static method (e.g. 'getConfigurations()') identified by the @Parameters annotation
    - The function 'getConfigurations()' passes a collection of user-defined test options to 'TestBase.toParameterList(...)'
    - The function 'TestBase.toParameterList(...)' performs:
-     - Read the test-configuration
-     - Read the cluster-configurations
-     - Form the cartesian product of the two sets (i) user-defined options and (ii) cluster-configurations
-     - Return the resulting product (all possible combinations)
+     * Read the test-configuration
+     * Read the cluster-configurations
+     * Form the cartesian product of the two sets (i) user-defined options and (ii) cluster-configurations
+     * Return the resulting product (all possible combinations)
    - JUnit instantiates the test-class for each config combination
    - The constructor of the test-class passed the current configuration to TestBase
    - The TestBase class initializes the configured ClusterProvider (FileSystem / Nephele)
    - The TestBase performs the following user functions defined in the test-class
-     - Invoke 'preSubmit()'
-     - Get the user-defined job-graph and submit a job
-     - Invoke 'postSubmit()'
+     * Invoke 'preSubmit()'
+     * Get the user-defined job-graph and submit a job
+     * Invoke 'postSubmit()'
 
 ===== Quickstart - Writing a Test Case =====
 
