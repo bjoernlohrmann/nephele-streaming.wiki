@@ -80,7 +80,7 @@ For developers:
 
 [[testingguidelines]]--done\\
 [[testthesystem]]--done\\
-[[unittests]]\\
+[[unittests]]--done\\
 [[antdeployment]]\\
 [[buildthesystem]]\\
 [[codingguidelines]]\\
