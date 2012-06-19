@@ -8,9 +8,9 @@ Bits and pieces:
 
 (Aljoscha Krettek)
 
-[[gettingstarted]]\\
-[[configreference]]\\
-[[cloudsetup]]\\
+[[gettingstarted]]--done\\
+[[configreference]]--done\\
+[[cloudsetup]]--done\\
 [[clustersetup]]\\
 [[faq]]\\
 [[helpfulscripts]]\\
