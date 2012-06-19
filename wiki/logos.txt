@@ -4,9 +4,9 @@
 
   * {{wiki:stratosphere_logo.pdf|Stratosphere Logo PDF}}
   * {{wiki:stratosphere_logo.svg|Stratosphere Logo SVG}}
-  * {{wiki:stratosphere_logo_small.png|Stratosphere Logo PNG Small}}
-  * {{wiki:stratosphere_logo_medium.png|Stratosphere Logo PNG Medium}}
-  * {{wiki:stratosphere_logo_large.png|Stratosphere Logo PNG Large}}
+  * [[wiki:stratosphere_logo_small.png|Stratosphere Logo PNG Small]]
+  * [[wiki:stratosphere_logo_medium.png|Stratosphere Logo PNG Medium]]
+  * [[wiki:stratosphere_logo_large.png|Stratosphere Logo PNG Large]]
 
 ===== Humboldt Logos =====
 
