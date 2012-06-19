@@ -11,7 +11,7 @@ Bits and pieces:
 [[gettingstarted]]--done (need to change src links)\\
 [[configreference]]--done\\
 [[cloudsetup]]--done\\
-[[clustersetup]]\\
+[[clustersetup]]--done\\
 [[faq]]\\
 [[helpfulscripts]]\\
 [[licensing]]\\
