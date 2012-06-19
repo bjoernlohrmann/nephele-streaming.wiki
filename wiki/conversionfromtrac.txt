@@ -8,7 +8,7 @@ Bits and pieces:
 
 (Aljoscha Krettek)
 
-[[gettingstarted]]--done\\
+[[gettingstarted]]--done (need to change src links)\\
 [[configreference]]--done\\
 [[cloudsetup]]--done\\
 [[clustersetup]]\\
