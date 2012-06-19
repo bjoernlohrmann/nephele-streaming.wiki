@@ -13,7 +13,7 @@ Bits and pieces:
 [[cloudsetup]]--done\\
 [[clustersetup]]--done\\
 [[faq]]--done (need to fix src links)\\
-[[helpfulscripts]]\\
+[[helpfulscripts]]--done\\
 [[licensing]]\\
 [[logos]]\\
 [[updatechangepolicy]]\\
