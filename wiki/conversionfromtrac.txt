@@ -15,7 +15,7 @@ Bits and pieces:
 [[faq]]--done (need to fix src links)\\
 [[helpfulscripts]]--done\\
 [[licensing]]--done\\
-[[logos]]\\
+[[logos]]--done\\
 [[updatechangepolicy]]--done\\
 [[updateschangeson0.1]]--done\\
 [[changelogs]]--done\\
