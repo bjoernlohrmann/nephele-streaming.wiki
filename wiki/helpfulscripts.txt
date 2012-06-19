@@ -31,5 +31,5 @@ Now you can call it with the command as parameter.
 </code>
 
 
-**Note:**Changes of the environment (e.g. exporting variables) does not work with this script, because the changes will only exists in the bash instance the ''ssh'' command starts on connection and stops after executing the given command. Hence **./forall.sh 'export foo=bar'** would not have any effect. Maybe **./forall.sh 'echo "export foo=bar" >> .profile'  ** will do the job. Irrespective of the ''ssh'' command, executing a bash-script forks the current bash, the bash executing the commands of the script is a child-process. Hence changes of the environment will not have any effect on the parent bash.
+**Note:**Changes of the environment (e.g. exporting variables) does not work with this script, because the changes will only exists in the bash instance the ''ssh'' command starts on connection and stops after executing the given command. Hence **./forall.sh 'export foo=bar'** would not have any effect. Maybe **./forall.sh 'echo "export foo=bar" %%>>%% .profile'  ** will do the job. Irrespective of the ''ssh'' command, executing a bash-script forks the current bash, the bash executing the commands of the script is a child-process. Hence changes of the environment will not have any effect on the parent bash.
 
