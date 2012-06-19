@@ -1,6 +1,6 @@
 ====== Helpful Scripts ======
 
-===== Execute commands on each cluster/cloud node ===== #commandoneachnode
+===== Execute commands on each cluster/cloud node =====
 Sometimes it is required to run one command on all nodes of the cluster/cloud. If the ssh access is configured properly as described in the [[ClusterSetup#sshaccess|cluster setup]] you are able to set up a small shell script to make this task easier.
 You need a file with the IP/host name of those nodes the command should be executed on. Each entry must be separated by a line break. (As that kind of list is needed to configure both HDFS and stratosphere you may have one already)
 <code>
