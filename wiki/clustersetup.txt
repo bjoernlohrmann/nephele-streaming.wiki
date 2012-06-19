@@ -1,6 +1,6 @@
 ====== Setting up Stratosphere on a Cluster ======
 
-This documentation is intended to provide instructions on how to run the Stratosphere system in a fully distributed fashion on a static (but possibly heterogeneous) cluster. Setting up Stratosphere on a cluster involves basically two steps. First, installing and configuring the Nephele execution engine and second installing and configuring the [[http:%%//%%hadoop.apache.org/hdfs/|Hadoop Distributed Filesystem]] (HDFS).
+This documentation is intended to provide instructions on how to run the Stratosphere system in a fully distributed fashion on a static (but possibly heterogeneous) cluster. Setting up Stratosphere on a cluster involves basically two steps. First, installing and configuring the Nephele execution engine and second installing and configuring the [[http://hadoop.apache.org/hdfs/|Hadoop Distributed Filesystem]] (HDFS).
 
 ===== Preparing the Cluster =====
 
@@ -8,7 +8,7 @@ This documentation is intended to provide instructions on how to run the Stratos
 
 Nephele, the execution engine of the Stratosphere system, expects the cluster to consists of one master node and one or more worker nodes. Before you start to setup the actual Stratosphere software, make sure you have the following software installed **on each node**:
 
-  * Java 1.6.x, preferably from [[http:%%//%%www.oracle.com/technetwork/java/javase/downloads/index.html|Oracle]]
+  * Java 1.6.x, preferably from [[http://www.oracle.com/technetwork/java/javase/downloads/index.html|Oracle]]
   * **ssh** (sshd must be running to use the Nephele scripts that manage remote components)
 
 If your cluster does not fulfill these software requirements you will need to install/upgrade it.
@@ -60,7 +60,7 @@ root       894  0.0  0.0  49260   320 ?        Ss   Jan09   0:13 /usr/sbin/sshd
 
 In order to start/stop the remote processes, the master node requires access via ssh to the worker nodes. It is most convenient to use ssh's public key authentication for this. To setup public key authentication, log on to the master as the user who will later execute all the Nephele components. **The same user (i.e. a user with the same user name) must also exist on all worker nodes**. For the remainder of this instruction we will refer to this user as //nephele//. Using the super user //root// is highly discouraged for security reasons.
 
-Once you logged in to the master node as the desired user, you must generate a new public/private key pair. The following command will create a new public/private key pair into the //.ssh// directory inside the home directory of the user //nephele//. See the ssh-keygen man page for more details. Note that the private key is not protected by a passphrase. If you have security concerns about this, you might want to consider tools like [[http:%%//%%www.funtoo.org/en/security/keychain/intro/|Keychain]].
+Once you logged in to the master node as the desired user, you must generate a new public/private key pair. The following command will create a new public/private key pair into the //.ssh// directory inside the home directory of the user //nephele//. See the ssh-keygen man page for more details. Note that the private key is not protected by a passphrase. If you have security concerns about this, you might want to consider tools like [[http://www.funtoo.org/en/security/keychain/intro/|Keychain]].
 
 <code>
 
@@ -127,17 +127,17 @@ $ /etc/init.d/ssh restart
 
 ===== Setting up the Hadoop Distributed Filesystem (HDFS) =====
 
-The Stratosphere system currently uses the Hadoop Distributed Filesystem (HDFS) to read and write data in a distributed fashion. The HDFS is an open implementation of the Google filesystem (see http:%%//%%labs.google.com/papers/gfs.html) and part of Apache's Hadoop project (see http:%%//%%hadoop.apache.org). Besides HDFS, the second major component of the Hadoop project is a MapReduce execution engine. Nephele/PACTs is an alternative to Hadoop's MapReduce engine but uses the same data storage, namely the HDFS. '''Currently, only versions 0.20.* of the HDFS are supported by the Stratosphere system.
+The Stratosphere system currently uses the Hadoop Distributed Filesystem (HDFS) to read and write data in a distributed fashion. The HDFS is an open implementation of the Google filesystem (see http://labs.google.com/papers/gfs.html) and part of Apache's Hadoop project (see http://hadoop.apache.org). Besides HDFS, the second major component of the Hadoop project is a MapReduce execution engine. Nephele/PACTs is an alternative to Hadoop's MapReduce engine but uses the same data storage, namely the HDFS. '''Currently, only versions 0.20.* of the HDFS are supported by the Stratosphere system.
 
 ==== Downloading, Installing, and Configuring HDFS ====
 
 Similar to the Stratosphere system HDFS runs in a distributed fashion. From an architectural point of view HDFS consists of one so called **!NameNode** which manages the distributed file system's meta data. The actual data is stored by one or more so called **!DataNodes**. For the remainder of this instruction we assume the HDFS's NameNode component runs on the master node while all the worker nodes run an HDFS DataNode.
 
-To start, log on to your master node and download Hadoop (which includes the HDFS) from [[http:%%//%%hadoop.apache.org/common/releases.html|Hadoop Common Releases]]. Next, extract the Hadoop archive.
+To start, log on to your master node and download Hadoop (which includes the HDFS) from [[http://hadoop.apache.org/common/releases.html|Hadoop Common Releases]]. Next, extract the Hadoop archive.
 
 <code>
 
-$ wget http:%%//%%ftp.halifax.rwth-aachen.de/apache//hadoop/core/hadoop-0.20.2/hadoop-0.20.2.tar.gz
+$ wget http://ftp.halifax.rwth-aachen.de/apache//hadoop/core/hadoop-0.20.2/hadoop-0.20.2.tar.gz
 $ tar xvfz hadoop-0.20.2.tar.gz
 </code>
 
@@ -159,7 +159,7 @@ export JAVA_HOME=/usr/lib/jvm/java-6-sun/
 </code>
 
 
-Save the changes and next open the HDFS configuration file //conf/hdfs-site.xml//. HDFS offers multiple configuration parameters which affect the behavior of the distributed file system in various ways. The following excerpt shows a minimal configuration which is required to make HDFS work. More information on how to configure HDFS can be found in the [[http:%%//%%hadoop.apache.org/common/docs/r0.20.0/quickstart.html|Hadoop Quick Start]] guide.
+Save the changes and next open the HDFS configuration file //conf/hdfs-site.xml//. HDFS offers multiple configuration parameters which affect the behavior of the distributed file system in various ways. The following excerpt shows a minimal configuration which is required to make HDFS work. More information on how to configure HDFS can be found in the [[http://hadoop.apache.org/common/docs/r0.20.0/quickstart.html|Hadoop Quick Start]] guide.
 
 <code>
 
@@ -226,16 +226,16 @@ $ bin/start-dfs.sh
 </code>
 
 
-If your HDFS setup is correct, you should be able to open the HDFS status website at //http:%%//%%<master>:50070//. In a matter of a seconds, all DataNodes should appear as live nodes. For troubleshooting we would like to point you to the [[http:%%//%%hadoop.apache.org/common/docs/r0.20.0/quickstart.html|Hadoop Quick Start]] guide.
+If your HDFS setup is correct, you should be able to open the HDFS status website at http://<master>:50070. In a matter of a seconds, all DataNodes should appear as live nodes. For troubleshooting we would like to point you to the [[http://hadoop.apache.org/common/docs/r0.20.0/quickstart.html|Hadoop Quick Start]] guide.
 
 
 ===== Setting up the Stratosphere System =====
 
-To obtain a version of the Stratosphere system you can either download a release from the [[http:%%//%%stratosphere.eu/downloads|Download Page]] or compile the system from source code. This document focuses on the first approach. If you want to compile the system on your own, please check the instructions on [[BuildTheSystem|building the Stratosphere system]].
+To obtain a version of the Stratosphere system you can either download a release from the [[http://stratosphere.eu/downloads|Download Page]] or compile the system from source code. This document focuses on the first approach. If you want to compile the system on your own, please check the instructions on [[BuildTheSystem|building the Stratosphere system]].
 
 ==== Downloading and Installing the Stratosphere System ====
 
-Download the latest release from the [[http:%%//%%stratosphere.eu/downloads|Download Page]], copy it to the home directory of the //nephele// user on the master node and extract it:
+Download the latest release from the [[http://stratosphere.eu/downloads|Download Page]], copy it to the home directory of the //nephele// user on the master node and extract it:
 
 <code>
 
