@@ -3,14 +3,14 @@
 ^ Attention:^
 |This is an experimental feature which is not yet officially supported by the Stratosphere team.|
 
-This documentation is intended to provide instructions on how to run the Stratosphere system in the so-called //cloud mode//. In contrast to the [[ClusterSetup|cluster mode]], the Stratosphere system does not work with a fixed number of worker nodes in cloud node. Instead, the system tries to allocate the worker nodes which are necessary to run a job //on demand// from an Infrastructure as a Service cloud. The general idea behind this mode is described in the [[http:%%//%%stratosphere.eu/files/Nephele_09.pdf|Nephele research paper]].
+This documentation is intended to provide instructions on how to run the Stratosphere system in the so-called //cloud mode//. In contrast to the [[ClusterSetup|cluster mode]], the Stratosphere system does not work with a fixed number of worker nodes in cloud node. Instead, the system tries to allocate the worker nodes which are necessary to run a job //on demand// from an Infrastructure as a Service cloud. The general idea behind this mode is described in the [[http://stratosphere.eu/files/Nephele_09.pdf | Nephele research paper]].
 
 ^ Attention:^
 |You must be aware that in this cloud mode the Stratosphere system will attempt to autonomically allocate virtual machines on your behalf. Depending on the cloud system, the cloud operate may charge you for the usage of the virtual machines. Please note that we do not take responsibility for any financial damage you might incur as a result of using this feature. There is no warranty for this program. Use it a your own risk!|
 
 ===== Register with an Infrastructure as a Service Cloud =====
 
-Since in cloud mode, Nephele, the runtime engine of the Stratosphere system, dynamically allocated the required worker nodes from an Infrastructure as a Service cloud, you first must register with such a cloud system. Currently, Nephele implements the [[http:%%//%%docs.amazonwebservices.com/AWSEC2/latest/APIReference/|Amazon EC2 API]], so you can either use [[http:%%//%%aws.amazon.com/de/ec2/|Amazon EC2]] or the [[http:%%//%%open.eucalyptus.com/|Eucalyptus]] cloud to run the system in this mode.
+Since in cloud mode, Nephele, the runtime engine of the Stratosphere system, dynamically allocated the required worker nodes from an Infrastructure as a Service cloud, you first must register with such a cloud system. Currently, Nephele implements the [[http://docs.amazonwebservices.com/AWSEC2/latest/APIReference/ | Amazon EC2 API]], so you can either use [[http://aws.amazon.com/de/ec2/ | Amazon EC2]] or the [[http://open.eucalyptus.com/ | Eucalyptus]] cloud to run the system in this mode.
 
 Once you have registered with one of the cloud systems above, you will obtain a set of credentials. These credentials must be later attached to the job to be submitted.
 
@@ -26,7 +26,7 @@ The JobManager is central management node of the Nephele system. It coordinates 
 
 ==== Obtaining the Stratosphere System ====
 
-To install the JobManager on a compute node, you must first download the Stratosphere system. You can download the latest release from the [[http:%%//%%stratosphere.eu/downloads|Download Page]]. Once you have downloaded the archive, you must extract it:
+To install the JobManager on a compute node, you must first download the Stratosphere system. You can download the latest release from the [[http://stratosphere.eu/downloads|Download Page]]. Once you have downloaded the archive, you must extract it:
 
 <code>
 $ tar xvfz stratosphere-dist-0.1.1-bin.tar.gz
