@@ -9,7 +9,7 @@ This page shows the important changes of the Stratosphere system introduced by r
 
 ==== Included Bug Fixes ====
 
-  * For a complete list of bug fixes, see the [[http:%%//%%www.stratosphere.eu/projects/Stratosphere/query?status=closed&groupdesc=1&order=changetime&col=id&col=summary&col=milestone&col=status&col=type&col=priority&col=component&milestone=Release+0.1.2|bug tracker]].
+  * For a complete list of bug fixes, see the [[http://dev.stratosphere.eu/query?status=closed&groupdesc=1&order=changetime&col=id&col=summary&col=milestone&col=status&col=type&col=priority&col=component&milestone=Release+0.1.2|bug tracker]].
 
 ===== Updates and Bug Fixes on Release 0.1.2 ===== 
 
