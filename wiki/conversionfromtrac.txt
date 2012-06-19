@@ -14,13 +14,13 @@ Bits and pieces:
 [[clustersetup]]--done\\
 [[faq]]--done (need to fix src links)\\
 [[helpfulscripts]]--done\\
-[[licensing]]\\
+[[licensing]]--done\\
 [[logos]]\\
-[[updatechangepolicy]]\\
-[[updateschangeson0.1]]\\
-[[changelogs]]\\
-[[changesrelease0.1.1]]\\
-[[changesrelease0.1.2]]\\
+[[updatechangepolicy]]--done\\
+[[updateschangeson0.1]]--done\\
+[[changelogs]]--done\\
+[[changesrelease0.1.1]]--done\\
+[[changesrelease0.1.2]]--done\\
 
 Mostly nephele stuff:
 
