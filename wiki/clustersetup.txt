@@ -56,7 +56,7 @@ root       894  0.0  0.0  49260   320 ?        Ss   Jan09   0:13 /usr/sbin/sshd
 </code>
 
 
-==== Configuring Remote Access with ssh ==== #sshaccess
+==== Configuring Remote Access with ssh ====
 
 In order to start/stop the remote processes, the master node requires access via ssh to the worker nodes. It is most convenient to use ssh's public key authentication for this. To setup public key authentication, log on to the master as the user who will later execute all the Nephele components. **The same user (i.e. a user with the same user name) must also exist on all worker nodes**. For the remainder of this instruction we will refer to this user as //nephele//. Using the super user //root// is highly discouraged for security reasons.
 
@@ -226,7 +226,7 @@ $ bin/start-dfs.sh
 </code>
 
 
-If your HDFS setup is correct, you should be able to open the HDFS status website at http://<master>:50070. In a matter of a seconds, all DataNodes should appear as live nodes. For troubleshooting we would like to point you to the [[http://hadoop.apache.org/common/docs/r0.20.0/quickstart.html|Hadoop Quick Start]] guide.
+If your HDFS setup is correct, you should be able to open the HDFS status website at //http:%%//%%<master>:50070//. In a matter of a seconds, all DataNodes should appear as live nodes. For troubleshooting we would like to point you to the [[http://hadoop.apache.org/common/docs/r0.20.0/quickstart.html|Hadoop Quick Start]] guide.
 
 
 ===== Setting up the Stratosphere System =====
@@ -244,7 +244,7 @@ $ cd stratosphere-0.1.1
 </code>
 
 
-==== Configuring the Cluster ====#clusterInstanceConfig
+==== Configuring the Cluster ====
 
 After having extracted the system files, you need to configure the cluster. Nephele offers support for heterogeneous worker nodes - in terms of hardware resources. Nephele can exploit information about different types of worker nodes during the scheduling process.
 
