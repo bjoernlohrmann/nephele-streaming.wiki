@@ -8,11 +8,11 @@ Bits and pieces:
 
 (Aljoscha Krettek)
 
-[[gettingstarted]]--done (need to change src links)\\
+[[gettingstarted]]--done (need to fix src links)\\
 [[configreference]]--done\\
 [[cloudsetup]]--done\\
 [[clustersetup]]--done\\
-[[faq]]\\
+[[faq]]--done (need to fix src links)\\
 [[helpfulscripts]]\\
 [[licensing]]\\
 [[logos]]\\
