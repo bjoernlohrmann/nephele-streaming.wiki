@@ -8,7 +8,7 @@
 
 ----
 
-===== Usage ===== #usage
+===== Usage =====
 
 ==== How do I assess the progress of a PACT program (or Nephele Job)? ====
 
@@ -29,7 +29,7 @@ The [[EclipseImport|Stratosphere Development with Eclipse]] guide explains how t
 
 ----
 
-===== Errors ===== #errors
+===== Errors =====
 
 ==== I tried to submit a PACT job via the web frontend and got an error message that did not help. How do I find out what went wrong? ====
 
@@ -127,7 +127,7 @@ Check the logging behavior of your jobs. You should not emit log statements on p
 
 ----
 
-===== Tuning ===== #tuning
+===== Tuning =====
 
 ==== My PACT or Nephele programs make very slow progress. What can I do? ====
 If you run Nephele in a massively parallel setting (100+ parallel threads), you should adapt the number of write buffers. As a rule-of-thumb, the number of write buffers should be \\
@@ -136,7 +136,7 @@ In addition,  you can try to disable Nephele's network spilling. However, this m
 
 ----
 
-===== Features ===== #features
+===== Features =====
 
 ==== What kind of fault-tolerance does Stratosphere provide? ====
 
