@@ -1,4 +1,4 @@
- = Memory Manager =
+ -= Memory Manager =-
 
 The MemoryManager is responsible for managing the Java memory available to client applications. Certain client code needs to collect a large amount of data. In order to prevent ''OutOfMemoryException''s Nephele provides the MemoryManager that organizes memory requests. \\
 PACT tasks such as Reduce or Match require large amounts of memory for sort-buffers or hash-tables. To ensure that these tasks do not allocate more memory than available, they request memory segments from the MemoryManager and store their data in a serialized form in those segments. \\
