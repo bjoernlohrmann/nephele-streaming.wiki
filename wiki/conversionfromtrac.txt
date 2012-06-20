@@ -4,15 +4,17 @@ DokuWiki syntax: http://www.dokuwiki.org/syntax
 
 A name like this (Peter Pistol) means that this person should work on all following pages in the list.
 
+We can now link to the source code on https://github.com/stratosphere-eu/stratosphere
+
 Bits and pieces:
 
 (Aljoscha Krettek)
 
-[[gettingstarted]]--done (need to fix src links)\\
+[[gettingstarted]]--done\\
 [[configreference]]--done\\
 [[cloudsetup]]--done\\
 [[clustersetup]]--done\\
-[[faq]]--done (need to fix src links)\\
+[[faq]]--done\\
 [[helpfulscripts]]--done\\
 [[licensing]]--done\\
 [[logos]]--done\\
