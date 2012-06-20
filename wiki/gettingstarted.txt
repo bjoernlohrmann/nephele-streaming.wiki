@@ -91,7 +91,7 @@ You will find all relevant resource for the WordCount example at the locations l
 ./examples/pact/pact-examples-0.1.1-WordCount.jar
 </code>
 
-  * Source Code: [[source:/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/wordcount/WordCount.java]]
+  * Source Code: [[https://github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/wordcount/WordCount.java | /pact/pact-examples/src/main/java/eu/stratosphere/pact/example/wordcount/WordCount.java]]
   * Documentation: [[WordCountExample|WordCount Example Documentation]]
 
 ===== Obtain and Store Test Data ===== 
@@ -148,7 +148,7 @@ You will find all relevant resources for the K-Means iteration example at the lo
 ./examples/pact/pact-examples-0.1.1-KMeansIteration.jar
 </code>
 
-  * Source Code: [[source:/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/datamining/KMeansIteration.java]]
+  * Source Code: [[https://github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/datamining/KMeansIteration.java | /pact/pact-examples/src/main/java/eu/stratosphere/pact/example/datamining/KMeansIteration.java]]
   * Documentation: [[KMeansExample|K-Means Example Documentation]]
 
 ===== Generate and Upload Test Data =====
