@@ -47,7 +47,7 @@ All data type classes must have a public nullary constructor (constructor with n
 
 Nephele's runtime visualization is a SWT application running. It requires the appropriate native library for SWT (Standard Widget Toolkit), specific to your platform. The one that is packaged with Stratosphere is for 64bit Linux GTK systems. If you have a different system, you need a different SWT library.
 
-To fix the problem, update the maven dependency in //[[https://github.com/stratosphere-eu/stratosphere/blob/master/nephele/nephele-visualization/pom.xml | /nephele/nephele-visualization/pom.xml]]// nephele/nephele-visualization/pom.xml to refer to your platform specific library.
+To fix the problem, update the maven dependency in //[[https://github.com/stratosphere-eu/stratosphere/blob/master/nephele/nephele-visualization/pom.xml | /nephele/nephele-visualization/pom.xml]]// to refer to your platform specific library.
 
 You can find a the list of available library versions under "http:%%//%%repo1.maven.org/maven2/org/eclipse/swt/". 
 
