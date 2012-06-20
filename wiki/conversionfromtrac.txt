@@ -24,7 +24,7 @@ Bits and pieces:
 
 Mostly nephele stuff:
 
-(Philipp Richter, Stephan Ewen, Fabian Hüske, evtl. Aljoscha, evtl. Daniel)
+(Stephan Ewen, Fabian Hüske, evtl. Aljoscha, evtl. Daniel, Philipp Richter for the Nephele part)
 (Wir teilen das bei uns auf)
 
 [[nephele]]\\
