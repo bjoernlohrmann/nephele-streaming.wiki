@@ -169,15 +169,15 @@ To assign this module to any of Nephele's different compression levels use the f
 
 ==== nephele-compression-zlib ====
 
-The module **nephele-compression-zlib** provides wrapper classes for the [[http:%%//%%zlib.net/|zlib compression library]]. The module is part of the official Stratosphere source tree. To enable the module, please take the following steps:
+The module **nephele-compression-zlib** provides wrapper classes for the [[http://www.zlib.net|zlib compression library]]. The module is part of the official Stratosphere source tree. To enable the module, please take the following steps:
 
-  - Download the zlib source tarball from [[http:%%//%%zlib.net/zlib-1.2.5.tar.gz|here]]
+  - Download the zlib source tarball from [[http://zlib.net/zlib-1.2.7.tar.gz|here]]
 
  2. Extract the downloaded archive to a temporary directory
 
 <code>
 
-$ tar xvfz zlib-1.2.5.tar.gz
+$ tar xvfz zlib-1.2.7.tar.gz
 </code>
 
 
@@ -185,7 +185,7 @@ $ tar xvfz zlib-1.2.5.tar.gz
 
 <code>
 
-$ cd zlib-1.2.5
+$ cd zlib-1.2.7
 $ cp -Rv * ~/stratosphere/nephele/nephele-compression-zlib/src/main/native/zlib/zlib
 </code>
 
