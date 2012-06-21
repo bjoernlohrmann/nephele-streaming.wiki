@@ -1,11 +1,9 @@
- -= Memory Manager =-
+===== Memory Manager =====
 
-The MemoryManager is responsible for managing the Java memory available to client applications. Certain client code needs to collect a large amount of data. In order to prevent ''OutOfMemoryException''s Nephele provides the MemoryManager that organizes memory requests. \\
-PACT tasks such as Reduce or Match require large amounts of memory for sort-buffers or hash-tables. To ensure that these tasks do not allocate more memory than available, they request memory segments from the MemoryManager and store their data in a serialized form in those segments. \\
 
  === Interface ===
 
-The MemoryManager interface is defined as part of the ''nephele-common'' project in the package //[[source:/nephele/nephele-common/src/main/java/eu/stratosphere/nephele/services/memorymanager/|eu.stratosphere.nephele.services.memorymanager]]//. Memory is allocated in //!MemorySegments//, which have a certain size. The memory segments can be accessed through different views, which provide methods to use the memory segment as a sink, a source, a data stream, or give random access to its contents.
+The MemoryManager interface is defined as part of the ''nephele-common'' project in the package //[[https://github.com/stratosphere-eu/stratosphere/tree/master/nephele/nephele-common/src/main/java/eu/stratosphere/nephele/services/memorymanager/|eu.stratosphere.nephele.services.memorymanager]]//. Memory is allocated in //MemorySegments//, which have a certain size. The memory segments can be accessed through different views, which provide methods to use the memory segment as a sink, a source, a data stream, or give random access to its contents.
 
 All memory that is allocated in a task is bound to that specific task. Once the task ends, no matter whether successful or not, the TaskManager releases all memory the task had allocated, clearing any internal references of the memory segments, such that any subsequent access to the memory results in a NullPointerException.
 
