@@ -56,7 +56,7 @@ public class ExampleTask extends AbstractTask {
 </code>
 
 
-The task //ExampleTask// defines one input and one output gate. Gates are typed to as specific data type and can only send or receive data of that type. The type of data is determined upon the initialization of the so-called //RecordReader// or //RecordWriter// objects, which represent the gate endpoints within the task. Nephele provides default record types for Strings, Integers and Files. See [[#customizingdatatypes|here]] for detail on implementing custom data types.
+The task //ExampleTask// defines one input and one output gate. Gates are typed to as specific data type and can only send or receive data of that type. The type of data is determined upon the initialization of the so-called //RecordReader// or //RecordWriter// objects, which represent the gate endpoints within the task. Nephele provides default record types for Strings, Integers and Files. For details on how to implement custom data types, see section below.
 
 Input and Output gates are identified by a gate ID. When connecting tasks with multiple Input and Output gates, this ID can be used to connect multiple gates accordingly. Each Task has two sets of gate IDs (Input/Output). The constructor of //RecordReader// allows to explicitly specify the gate ID. Gates must be numbered using Integers starting at zero. If (as in this case) the constructor is called without gate ID, the next free gate ID (starting at zero) will be assigned. 
 
