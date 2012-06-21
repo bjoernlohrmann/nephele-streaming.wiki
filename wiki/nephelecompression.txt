@@ -15,9 +15,9 @@ The following subsection illustrates how to compile the individual compression l
 
 The module **nephele-compression-bzip2** provides wrapper classes for the [[http://www.bzip.org|bzip2 compression library]]. The module is part of the official Stratosphere source tree. To enable the module, please take the following steps:
 
-  - Download the bzip2 source tarball from [[http://www.bzip.org/1.0.6/bzip2-1.0.6.tar.gz|here]]
-
- 2. Extract the downloaded archive to a temporary directory
+1. Download the bzip2 source tarball from [[http://www.bzip.org/1.0.6/bzip2-1.0.6.tar.gz|here]]
+  
+2. Extract the downloaded archive to a temporary directory
 
 <code>
 
@@ -60,7 +60,7 @@ To assign this module to any of Nephele's different compression levels use the f
 
 The module **nephele-compression-lzma** provides wrapper classes for the [[http://7-zip.org/sdk.html|LZMA compression library]]. The module is part of the official Stratosphere source tree. To enable the module, please take the following steps:
 
-  - Download the LZMA SDK from [[http://downloads.sourceforge.net/sevenzip/lzma920.tar.bz2|here]]
+ 1. Download the LZMA SDK from [[http://downloads.sourceforge.net/sevenzip/lzma920.tar.bz2|here]]
 
  2. Extract the downloaded archive to a temporary directory
 
@@ -104,7 +104,7 @@ To assign this module to any of Nephele's different compression levels use the f
 
 The module **nephele-compression-lzo** provides wrapper classes for the [[http://www.oberhumer.com/opensource/lzo/|LZO compression library]]. This module is under the GPL license. Therefore it is not part of the official Stratosphere source tree. It can be retrieved via the Stratosphere GPL repository. To do so, take the following steps:
 
-  - Checkout the Stratosphere GPL repository and change into the nephele-compression-lzo subdirectory
+ 1. Checkout the Stratosphere GPL repository and change into the nephele-compression-lzo subdirectory
 
 <code>
 
@@ -137,7 +137,7 @@ To assign this module to any of Nephele's different compression levels use the f
 
 The module **nephele-compression-quicklz** provides wrapper classes for the [[http://www.quicklz.com|QuickLZ compression library]]. This module is under the GPL license. Therefore it is not part of the official Stratosphere source tree. It can be retrieved via the Stratosphere GPL repository. To do so, take the following steps:
 
-  - Checkout the Stratosphere GPL repository and change into the nephele-compression-quicklz subdirectory
+ 1. Checkout the Stratosphere GPL repository and change into the nephele-compression-quicklz subdirectory
 
 <code>
 
@@ -171,7 +171,7 @@ To assign this module to any of Nephele's different compression levels use the f
 
 The module **nephele-compression-zlib** provides wrapper classes for the [[http://www.zlib.net|zlib compression library]]. The module is part of the official Stratosphere source tree. To enable the module, please take the following steps:
 
-  - Download the zlib source tarball from [[http://zlib.net/zlib-1.2.7.tar.gz|here]]
+ 1. Download the zlib source tarball from [[http://zlib.net/zlib-1.2.7.tar.gz|here]]
 
  2. Extract the downloaded archive to a temporary directory
 
