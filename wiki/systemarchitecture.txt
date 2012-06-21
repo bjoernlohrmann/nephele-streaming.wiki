@@ -1,5 +1,6 @@
 ====== System Architecture ======
-[[[Image(stratoarchitecture.png,|title="Architecture")]]]
+
+{{:wiki:stratoarchitecture.png|}}
 
 The first prototype of the Stratosphere system is a stack of the [[Nephele|Nephele]] execution engine and the [[PACT|PACT]] programming model and compiler. 
 
