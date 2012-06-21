@@ -29,15 +29,15 @@ Mostly nephele stuff:
 (Stephan Ewen, Fabian Hüske, evtl. Aljoscha, evtl. Daniel, Philipp Richter for the Nephele part)
 (Wir teilen das bei uns auf)
 
-[[nephele]]\\
+[[nephele]] done\\
 [[nephelecompression]]\\
 [[nephelevisualization]]\\
-[[jobmanager]]\\
-[[taskmanager]]\\
-[[instancemanager]]\\
+[[jobmanager]] done\\
+[[taskmanager]] done\\
+[[instancemanager]] done\\
 [[instancesandscheduling]]\\
-[[memorymanager]]\\
-[[iomanager]]\\
+[[memorymanager]] done\\
+[[iomanager]] done\\
 [[writingnehelejobs]]\\
 
 Mostly PACT stuff:
