@@ -1,17 +1,4 @@
-====== Developing Nephele Jobs ======
-
-**Contents**
-  * [[#writingbasictask|Writing a Basic Nephele Task]]
-  * [[#connectingtasks|Connecting Tasks to a Job Graph]]
-  * [[#customizing|Customizing Tasks]]
-    * [[#numberofsubtasks|Number of Subtasks]]
-    * [[#passingparameters|Passing Additional Configuration Parameters to a Task]]
-    * [[#configurationcheck|Configuration Check]]
-  * [[#understandingevents|Understanding Events]]
-    * [[#firingevents|Firing Events]]
-    * [[#subscribetoevents|Subscribing to Events]]
-  * [[writingnephelejobs#Parallelized File Reading|Parallelization of File Input/Output]]
-  * [[#customizingdatatypes|Customizing Data Types]]
+===== Developing Nephele Jobs =====
 Although //we// encourage programmers to use the PACT programming model for their data analysis jobs, it is also possible to define and develop programs at the Nephele layer. 
 
 At the Nephele layer, programs are defined as directed acyclic graphs (DAGs). Each vertex of the DAG represents a particular task of the overall processing job. Three types of vertices exist:
@@ -26,7 +13,7 @@ Consequently, writing a Nephele program requires two distinct steps: First, sele
 [[[Image(nephelejobgraphexample.png,|title="A simple Nephele JobGraph")]]]
 
 
-===== Writing a Basic Nephele Task ===== #writingbasictask
+==== Writing a Basic Nephele Task ====
 
 In general, each //Nephele// task is expected to constitute a separate Java class. In the following we will create an exemplary class with the name ''ExampleTask'' to illustrate the process. To be executed by the Nephele framework, the vertex class must extend either //!AbstractTask//, //!AbstractInputTask//, or //!AbstractOutputTask// (or one of their subtypes). The right parent class depends on the vertex of the job graph to which the task is attached later on. 
 
@@ -105,7 +92,7 @@ public class ExampleTask extends AbstractTask {
 
 The programming interface of input gates resembles classic iterators in Java. The method //hasNext// indicates whether further data can be read, the method //next// retrieves the data and increases the iterator.
 
-===== Connecting Tasks to a Job Graph ===== #connectingtasks
+==== Connecting Tasks to a Job Graph ====
 
 The following code illustrates how individual tasks can be connected to a so-called Job Graph. The Job Graph defines the actual dependencies of the overall job. It specifies the routes that records flow through the system at runtime.
 
@@ -169,13 +156,16 @@ jobGraph.addJar(new Path("file:///tmp/example.jar"));
 </code>
 
 
-is responsible for that. The user code is expected to be included in the JAR-file //file:///tmp/example.jar//.
+is responsible for that. The user code is expected to be included in the JAR-file ///tmp/example.jar//.
 
-===== Customizing Tasks ===== #customizing
+
+
+==== Customizing Tasks ====
+
 
 The previous example showed an easy example of a JobGraph without applying any further options. In this section, additional options that can be applied to a JobGraph are listed.
 
-==== Setting the Number of Subtasks ==== #numberofsubtasks
+=== Setting the Number of Subtasks ===
 Nephele allows a task vertex to be split (duplicated) to an arbitrary number of subtasks which are scheduled and executed in parallel. The number of subtasks can be set during creation of the JobGraph using the following method call:
  <code>
 #!java
@@ -184,7 +174,7 @@ forwarder.setNumberOfSubtasks(4);
 
 Nephele will split the String forwarder task into four subtasks and take care of the complex channel management.
 
-==== Limiting the Number of Subtasks ==== 
+=== Limiting the Number of Subtasks === 
 
 In some situations, the developer of a task must ensure, that the corresponding job vertex should //not// be split into more than one subtask. This might occur, when at a certain position in the JobGraph the ordering of input and output values must be kept in exact sequence. From the user-code, it is therefore possible to set a minimum/maximum value for the number of subtasks, the actual task must or must not be split into. This can be achieved by overriding the methods //getMinimumNumberofSubtasks()// resp. //getMaximumNumberofSubtasks()//. A violation of these constraints (setting a higher/lower number of subtasks when creating the JobGraph) will cause an error and prevent the Nephele job from being executed.
 
@@ -210,7 +200,7 @@ public class ExampleTask extends AbstractTask {
 
 
 
-==== Passing Additional Configuration Parameters to a Task ==== #passingparameters
+=== Passing Additional Configuration Parameters to a Task ===
 
 Parameterization significantly improves the reusability of source code. Nephele features configuration parameters for tasks. Parameters are set when assembling the JobGraph and used during execution time. In our simple example, we pass a String configuration parameter to all forwarder tasks. The parameter is as a filter constant such that only lines are forwarded that contain the provided String.
 
@@ -239,7 +229,7 @@ public class ExampleTask extends AbstractTask {
 The configuration is also available to the task at initialization time (within the constructor).
 
 
-==== Configuration Check ==== #configurationcheck
+=== Configuration Check ===
 In case a developer of a task wants to perform some configuration check //after// the user's class has been instantiated and the method //registerInputOutput()// was called, one can override the method //checkConfiguration//. The Nephele system will call this method always before the //invoke()// method.
  <code>
 #!java
@@ -258,14 +248,14 @@ public class ExampleTask extends AbstractTask {
 
 Throwing an //!IllegalConfigurationException// will prevent the code from being executed and cause the job to fail.
 
-====== Understanding Events ====== #understandingevents
+==== Understanding Events ====
 Job tasks in Nephele exchange data in the form of //Records// of a specified data type. This type of communication is intended to exchange actual user data. To exchange other types of information (primarily status information), Nephele offers an //Event// framework. Custom Events can be fired (sent) bidirectional between any job tasks that are connected to each other. Events are processed and transferred between tasks immediately.
 
 **Note:** Events fired across Channels that rely on a byte buffer (network and file channels) will always cause the whole buffer to be flushed in order to achieve immediate transmission. When using byte-buffered channels, Events should be used in a parsimonious manner. Frequent flushing of non-full buffers leads to lower throughput.
 
 Nephele provides two simple default implementations for Events: //!StringTaskEvent// and //!IntegerTaskEvent//. These events carry one value (Integer, String). Customized Events can be created by inheritance of the class //!AbstractTaskEvent// (see Section //Using customized data types//) 
 
-===== Firing Events ===== #firingevents
+=== Firing Events ===
 
 Events can be fired within the user code by simply calling an input or output gate's //publishEvent// method.
 
@@ -283,7 +273,7 @@ public class ExampleTask extends AbstractTask {
 </code>
 
 
-===== Subscribing to Events ===== #subscribetoevents
+=== Subscribing to Events ===
 In order to be able to receive events, and event listener implementing the interface //!EventListener// (**not java.util.!EventListener but the one from Nephele**: //[[source:/nephele/nephele-common/src/main/java/eu/stratosphere/nephele/event/task/EventListener.java|eu.stratosphere.nephele.event.task.EventListener]]//) must be provided.
  <code>
 #!java
@@ -319,22 +309,22 @@ public class ExampleTask extends AbstractTask {
 
 
 
-====== Parallelization of File Input/Output ====== #parallelio
+==== Parallelization of File Input/Output ====
 
 JobFileInput and JobFileOutput vertices can read and write data sets to files. The default classes for input and output are FileLineReader resp. FileLineWriter (as seen in the simple example above). The Record type used by these classes is StringRecord, which represents one line in a file.
 
-===== Parallelized File Reading =====
+=== Parallelized File Reading ===
 When reading from a local file system and a single file, no parallelization is possible. If the file path points to a directory (instead of a single file), Nephele will read all files contained in the directory (non-recursive). By increasing the number of subtasks of the corresponding JobFileInputVertex, Nephele will read from multiple files in parallel.
 
 When reading from a HDFS file system, both reading from a directory, as well as reading from a single file can be done concurrently by increasing the number of subtasks for the certain JobFileInputVertex.
 
-===== Parallelized File Writing =====
+=== Parallelized File Writing ===
 
 When writing to single file, no parallelization is possible. This applies both for local, as well as for distributed files. It is possible to parallelize file writing by pointing the file output path to a directory instead of a single file. In this case, Nephele will write to as many files as subtasks for the JobFileOutput vertex exist. Files will be named //file_NUMBEROFSUBTASK.txt//.
 
 
 
-====== Customizing Data Types ====== #customizingdatatypes
+==== Customizing Data Types ====
 
 Any objects in Nephele, that need to be transferred between two tasks via channels must be serializable even though no serialization takes place in case of //INMEMORY// channels.
 
