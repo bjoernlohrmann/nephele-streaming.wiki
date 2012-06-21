@@ -15,9 +15,9 @@ Consequently, writing a Nephele program requires two distinct steps: First, sele
 
 ==== Writing a Basic Nephele Task ====
 
-In general, each //Nephele// task is expected to constitute a separate Java class. In the following we will create an exemplary class with the name ''ExampleTask'' to illustrate the process. To be executed by the Nephele framework, the vertex class must extend either //!AbstractTask//, //!AbstractInputTask//, or //!AbstractOutputTask// (or one of their subtypes). The right parent class depends on the vertex of the job graph to which the task is attached later on. 
+In general, each //Nephele// task is expected to constitute a separate Java class. In the following we will create an exemplary class with the name ''ExampleTask'' to illustrate the process. To be executed by the Nephele framework, the vertex class must extend either //AbstractTask//, //AbstractInputTask//, or //AbstractOutputTask// (or one of their subtypes). The right parent class depends on the vertex of the job graph to which the task is attached later on. 
 
-Tasks derived from //!AbstractInputTask// or //!AbstractOutputTask// are only allowed to have either incoming or outgoing edges, respectively. Nephele provides default implementations for file I/O. Classes derived from //!AbstractTask// represent Task Vertices in a Nephele job graph and hence they must be attached to a vertex which has incoming and outgoing edges later on.
+Tasks derived from //AbstractInputTask// or //AbstractOutputTask// are only allowed to have either incoming or outgoing edges, respectively. Nephele provides default implementations for file I/O. Classes derived from //AbstractTask// represent Task Vertices in a Nephele job graph and hence they must be attached to a vertex which has incoming and outgoing edges later on.
 
 <code java>
 public class ExampleTask extends AbstractTask {
@@ -33,7 +33,7 @@ public class ExampleTask extends AbstractTask {
 </code>
 
 
-As a result of the inheritance from //!AbstractTask// two methods must be implemented: //registerInputOutput// and //invoke//. 
+As a result of the inheritance from //AbstractTask// two methods must be implemented: //registerInputOutput// and //invoke//. 
 The first method, //registerInputOutput//, is responsible for initializing the input and output gates the tasks will send and receive data from. These gates will later be connected via channels.
 The number of input gates must match the number of incoming and outgoing edges as defined for the corresponding vertex in the job graph.
 
@@ -56,11 +56,11 @@ public class ExampleTask extends AbstractTask {
 </code>
 
 
-The task //!ExampleTask// defines one input and one output gate. Gates are typed to as specific data type and can only send or receive data of that type. The type of data is determined upon the initialization of the so-called //!RecordReader// or //!RecordWriter// objects, which represent the gate endpoints within the task. Nephele provides default record types for Strings, Integers and Files. See [[#customizingdatatypes|here]] for detail on implementing custom data types.
+The task //ExampleTask// defines one input and one output gate. Gates are typed to as specific data type and can only send or receive data of that type. The type of data is determined upon the initialization of the so-called //RecordReader// or //RecordWriter// objects, which represent the gate endpoints within the task. Nephele provides default record types for Strings, Integers and Files. See [[#customizingdatatypes|here]] for detail on implementing custom data types.
 
-Input and Output gates are identified by a gate ID. When connecting tasks with multiple Input and Output gates, this ID can be used to connect multiple gates accordingly. Each Task has two sets of gate IDs (!Input/Output). The constructor of //!RecordReader// allows to explicitly specify the gate ID. Gates must be numbered using Integers starting at zero. If (as in this case) the constructor is called without gate ID, the next free gate ID (starting at zero) will be assigned. 
+Input and Output gates are identified by a gate ID. When connecting tasks with multiple Input and Output gates, this ID can be used to connect multiple gates accordingly. Each Task has two sets of gate IDs (Input/Output). The constructor of //RecordReader// allows to explicitly specify the gate ID. Gates must be numbered using Integers starting at zero. If (as in this case) the constructor is called without gate ID, the next free gate ID (starting at zero) will be assigned. 
 
-The second method a developer of a Nephele task must override the the //invoke// method. The //invoke// method resembles the //run// method of a Java thread. It contains the code that is executed at the task's runtime. Usually, Nephele tasks read data from at least one input gate, process it, and pass the processed data via one or more output gates. We extended the example below to continuously read incoming records of type //!StringRecord// and immediately pass them on the output gate.
+The second method a developer of a Nephele task must override the the //invoke// method. The //invoke// method resembles the //run// method of a Java thread. It contains the code that is executed at the task's runtime. Usually, Nephele tasks read data from at least one input gate, process it, and pass the processed data via one or more output gates. We extended the example below to continuously read incoming records of type //StringRecord// and immediately pass them on the output gate.
 
 
 <code java>
@@ -139,7 +139,7 @@ public class ExampleJob {
 
 The example Job Graph consists of three vertices, a data source task, a processing task, and a data sink task. 
   * The first vertex //input// reads the input file //file:///tmp/input.txt// line by line and emits each line as a separate string record. 
-  * The second vertex //forwarder// executes the example task //!ExampleTask// we have previously developed. 
+  * The second vertex //forwarder// executes the example task //ExampleTask// we have previously developed. 
   * The third task //output// writes the received string records to the output file //file:///tmp/output.txt//. 
 
 The method //connectTo// creates a directed edge between from a vertex and another vertex. In the example the vertex //input// is connected to the vertex //forwarder//. The vertex //forwarder//, is connected to the vertex //output//. Each edge will be transformed into one or more communication channels at runtime which physically transport the records from one task to the other. If multiple input and output gates are used, this method can also be parametrized with the corresponding gate IDs.
@@ -243,14 +243,14 @@ public class ExampleTask extends AbstractTask {
 }
 </code>
 
-Throwing an //!IllegalConfigurationException// will prevent the code from being executed and cause the job to fail.
+Throwing an //IllegalConfigurationException// will prevent the code from being executed and cause the job to fail.
 
 ==== Understanding Events ====
 Job tasks in Nephele exchange data in the form of //Records// of a specified data type. This type of communication is intended to exchange actual user data. To exchange other types of information (primarily status information), Nephele offers an //Event// framework. Custom Events can be fired (sent) bidirectional between any job tasks that are connected to each other. Events are processed and transferred between tasks immediately.
 
 **Note:** Events fired across Channels that rely on a byte buffer (network and file channels) will always cause the whole buffer to be flushed in order to achieve immediate transmission. When using byte-buffered channels, Events should be used in a parsimonious manner. Frequent flushing of non-full buffers leads to lower throughput.
 
-Nephele provides two simple default implementations for Events: //!StringTaskEvent// and //!IntegerTaskEvent//. These events carry one value (Integer, String). Customized Events can be created by inheritance of the class //!AbstractTaskEvent// (see Section //Using customized data types//) 
+Nephele provides two simple default implementations for Events: //StringTaskEvent// and //IntegerTaskEvent//. These events carry one value (Integer, String). Customized Events can be created by inheritance of the class //AbstractTaskEvent// (see Section //Using customized data types//) 
 
 === Firing Events ===
 
@@ -271,10 +271,12 @@ public class ExampleTask extends AbstractTask {
 
 
 === Subscribing to Events ===
-In order to be able to receive events, and event listener implementing the interface //!EventListener// (**not java.util.!EventListener but the one from Nephele**: //[[source:/nephele/nephele-common/src/main/java/eu/stratosphere/nephele/event/task/EventListener.java|eu.stratosphere.nephele.event.task.EventListener]]//) must be provided.
+In order to be able to receive events, and event listener implementing the interface //EventListener// (**not java.util.EventListener but the one from Nephele**)
+
+ //[[https://github.com/stratosphere-eu/stratosphere/blob/master/nephele/nephele-common/src/main/java/eu/stratosphere/nephele/event/task/EventListener.java|eu.stratosphere.nephele.event.task.EventListener]]// must be provided.
 
 <code java>
-import de.tu_berlin.cit.nephele.event.task.EventListener;
+import eu.stratosphere.nephele.event.task.EventListener;
 
 public class MyEventListener implements EventListener {
 
@@ -325,7 +327,7 @@ When writing to single file, no parallelization is possible. This applies both f
 
 Any objects in Nephele, that need to be transferred between two tasks via channels must be serializable even though no serialization takes place in case of //INMEMORY// channels.
 
-This is particularly of importance, if you plan to develop custom Record types or Events. All abstract classes/interfaces provided for custom Records (interface: //[[source:/nephele/nephele-common/src/main/java/eu/stratosphere/nephele/types/Record.java|eu.stratosphere.nephele.types.Record]]//) or custom Events (abstract class: //[[source:/nephele/nephele-common/src/main/java/eu/stratosphere/nephele/event/task/AbstractTaskEvent.java|eu.stratosphere.nephele.event.task.AbstractTaskEvent]]//) implement or inherit the interface //IOReadableWritable//. Hence, a //write(!DataOutput out)// and a //read(!DataInput in)// method must be implemented for custom Records and Events.
+This is particularly of importance, if you plan to develop custom Record types or Events. All abstract classes/interfaces provided for custom Records (interface: //[[https://github.com/stratosphere-eu/stratosphere/blob/master/nephele/nephele-common/src/main/java/eu/stratosphere/nephele/types/Record.java|eu.stratosphere.nephele.types.Record]]//) or custom Events (abstract class: //[[https://github.com/stratosphere-eu/stratosphere/blob/master/nephele/nephele-common/src/main/java/eu/stratosphere/nephele/event/task/AbstractTaskEvent.java|eu.stratosphere.nephele.event.task.AbstractTaskEvent]]//) implement or inherit the interface //IOReadableWritable//. Hence, a //write(DataOutput out)// and a //read(DataInput in)// method must be implemented for custom Records and Events.
 
 These two methods are used to serialize/deserialize any object and must be implemented by the developer itself. These methods must write/read all relevant object data (attributes) to/from the given data stream. See an example for and implementation of the StringTaskEvent:
 
@@ -377,7 +379,7 @@ public class StringTaskEvent extends AbstractTaskEvent {
 
 The above example shows a simple entity class, holding a String value in the attribute //message//. The //write/read// methods serialize and deserialize the members or fields of an object. The during deserialization, the type of the object is already determined and the (empty) object has already been created with a parameter-less (default) constructor which must be implemented as well. The call of the //read// method shall //fill// the (probably empty) object with the deserialized values.
 
-//!DataInput// and //!DataOutput// are binary streams. When //read/write// is called, you can expect that you start to read/write at the position in the stream that holds the serialized attribute data. //Read// and //write// must correspond, such that the same amount of data (number of bytes) is written as is read. A violation of this will cause in severe errors.
+//DataInput// and //DataOutput// are binary streams. When //read/write// is called, you can expect that you start to read/write at the position in the stream that holds the serialized attribute data. //Read// and //write// must correspond, such that the same amount of data (number of bytes) is written as is read. A violation of this will cause in severe errors.
 
 In the upper example, the data type we want to serialize is a String. Hence, the actual length (in terms of numbers of bytes) varies over different objects. We take care of this by first writing/reading the total number of bytes our payload consists of. An integer is a primitive data type (fixed size in terms of bytes). Therefore, it can be read and written it as fixed block. Then, we can read the arbitrary number of bytes that represent our String value. Using this, we can guarantee that when deserializing the object, we read the exact number of bytes as were written before.
 
