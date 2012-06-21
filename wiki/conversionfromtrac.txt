@@ -30,15 +30,15 @@ Mostly nephele stuff:
 (Wir teilen das bei uns auf)
 
 [[nephele]] done\\
-[[nephelecompression]]\\
+[[nephelecompression]] done\\
 [[nephelevisualization]]\\
 [[jobmanager]] done\\
 [[taskmanager]] done\\
 [[instancemanager]] done\\
-[[instancesandscheduling]]\\
+[[instancesandscheduling]] done\\
 [[memorymanager]] done\\
 [[iomanager]] done\\
-[[writingnehelejobs]]\\
+[[writingnehelejobs]] done\\
 
 Mostly PACT stuff:
 
