@@ -10,7 +10,7 @@ Input and Output Vertices are pure data sources resp. data sinks. These vertices
 
 Consequently, writing a Nephele program requires two distinct steps: First, selecting/writing the particular tasks of the overall processing job and second, assembling them to a so-called job graph.
 
-[[[Image(nephelejobgraphexample.png,|title="A simple Nephele JobGraph")]]]
+{{ :wiki:nephelejobgraphexample.png| }}
 
 
 ==== Writing a Basic Nephele Task ====
@@ -19,8 +19,7 @@ In general, each //Nephele// task is expected to constitute a separate Java clas
 
 Tasks derived from //!AbstractInputTask// or //!AbstractOutputTask// are only allowed to have either incoming or outgoing edges, respectively. Nephele provides default implementations for file I/O. Classes derived from //!AbstractTask// represent Task Vertices in a Nephele job graph and hence they must be attached to a vertex which has incoming and outgoing edges later on.
 
-<code>
-#!java
+<code java>
 public class ExampleTask extends AbstractTask {
 
     @Override
@@ -38,8 +37,7 @@ As a result of the inheritance from //!AbstractTask// two methods must be implem
 The first method, //registerInputOutput//, is responsible for initializing the input and output gates the tasks will send and receive data from. These gates will later be connected via channels.
 The number of input gates must match the number of incoming and outgoing edges as defined for the corresponding vertex in the job graph.
 
-<code>
-#!java
+<code java>
 public class ExampleTask extends AbstractTask {
 
     private RecordReader<StringRecord> input = null;
@@ -64,8 +62,8 @@ Input and Output gates are identified by a gate ID. When connecting tasks with m
 
 The second method a developer of a Nephele task must override the the //invoke// method. The //invoke// method resembles the //run// method of a Java thread. It contains the code that is executed at the task's runtime. Usually, Nephele tasks read data from at least one input gate, process it, and pass the processed data via one or more output gates. We extended the example below to continuously read incoming records of type //!StringRecord// and immediately pass them on the output gate.
 
-<code>
-#!java
+
+<code java>
 public class ExampleTask extends AbstractTask {
 
     private RecordReader<StringRecord> input = null;
@@ -96,8 +94,8 @@ The programming interface of input gates resembles classic iterators in Java. Th
 
 The following code illustrates how individual tasks can be connected to a so-called Job Graph. The Job Graph defines the actual dependencies of the overall job. It specifies the routes that records flow through the system at runtime.
 
-<code>
-#!java
+
+<code java>
 public class ExampleJob {
 
     public static void main(String [] args) {
@@ -146,12 +144,12 @@ The example Job Graph consists of three vertices, a data source task, a processi
 
 The method //connectTo// creates a directed edge between from a vertex and another vertex. In the example the vertex //input// is connected to the vertex //forwarder//. The vertex //forwarder//, is connected to the vertex //output//. Each edge will be transformed into one or more communication channels at runtime which physically transport the records from one task to the other. If multiple input and output gates are used, this method can also be parametrized with the corresponding gate IDs.
 
-Currently, Nephele supports three different channel types, //FILE//, //NETWORK//, and //INMEMORY// channels. Each channel type has different implications on Nephele's scheduling strategy. Please consider //[[http:%%//%%stratosphere.eu/files/Nephele_09.pdf|Nephele: Efficient Parallel Data Processing In The Cloud]]// for details on this subject.
+Currently, Nephele supports three different channel types, //FILE//, //NETWORK//, and //INMEMORY// channels. Each channel type has different implications on Nephele's scheduling strategy. Please consider //Nephele: Efficient Parallel Data Processing In The Cloud// for details on this subject.
 
 An important issue is to understand how Nephele deploys user code at runtime. In order to execute a job correctly, the required user code must be submitted with the Job Graph to Nephele.  The user code is expected to be packaged in a Java JAR-file and attached to the Job Graph. In the example above the line
 
-<code>
-#!java
+
+<code java>
 jobGraph.addJar(new Path("file:///tmp/example.jar"));
 </code>
 
@@ -167,8 +165,8 @@ The previous example showed an easy example of a JobGraph without applying any f
 
 === Setting the Number of Subtasks ===
 Nephele allows a task vertex to be split (duplicated) to an arbitrary number of subtasks which are scheduled and executed in parallel. The number of subtasks can be set during creation of the JobGraph using the following method call:
- <code>
-#!java
+
+<code java>
 forwarder.setNumberOfSubtasks(4);
 </code>
 
@@ -178,8 +176,8 @@ Nephele will split the String forwarder task into four subtasks and take care of
 
 In some situations, the developer of a task must ensure, that the corresponding job vertex should //not// be split into more than one subtask. This might occur, when at a certain position in the JobGraph the ordering of input and output values must be kept in exact sequence. From the user-code, it is therefore possible to set a minimum/maximum value for the number of subtasks, the actual task must or must not be split into. This can be achieved by overriding the methods //getMinimumNumberofSubtasks()// resp. //getMaximumNumberofSubtasks()//. A violation of these constraints (setting a higher/lower number of subtasks when creating the JobGraph) will cause an error and prevent the Nephele job from being executed.
 
- <code>
-#!java
+
+<code java>
 public class ExampleTask extends AbstractTask {
 ...
     @Override
@@ -205,15 +203,14 @@ public class ExampleTask extends AbstractTask {
 Parameterization significantly improves the reusability of source code. Nephele features configuration parameters for tasks. Parameters are set when assembling the JobGraph and used during execution time. In our simple example, we pass a String configuration parameter to all forwarder tasks. The parameter is as a filter constant such that only lines are forwarded that contain the provided String.
 
 Each Nephele Job has a //Configuration// class that can be accessed both from within the user-code as well as from the code that generates the JobGraph. The //Configuration// can be used to set and share values of common data types (Boolean, Integer, String). The configuration is realized as a map, a configuration parameter is identified by a //key// (String) and a corresponding value. From the code that generates the JobGraph, Configuration parameters can be set using:
- <code>
-#!java
-forwarder.getConfiguration().setString("key.lineswearelookingfor", "Foo");
+
+<code java>forwarder.getConfiguration().setString("key.lineswearelookingfor", "Foo");
 </code>
 
 
 From within the user code, configuration parameters can be accessed using the Method getRuntimeConfiguration():
- <code>
-#!java
+
+<code java>
 public class ExampleTask extends AbstractTask {
 ...
    public void invoke() throws Execution {
@@ -231,8 +228,8 @@ The configuration is also available to the task at initialization time (within t
 
 === Configuration Check ===
 In case a developer of a task wants to perform some configuration check //after// the user's class has been instantiated and the method //registerInputOutput()// was called, one can override the method //checkConfiguration//. The Nephele system will call this method always before the //invoke()// method.
- <code>
-#!java
+
+<code java>
 public class ExampleTask extends AbstractTask {
 ...
     @Override
@@ -259,8 +256,8 @@ Nephele provides two simple default implementations for Events: //!StringTaskEve
 
 Events can be fired within the user code by simply calling an input or output gate's //publishEvent// method.
 
- <code>
-#!java
+
+<code java>
 public class ExampleTask extends AbstractTask {
 ...
     @Override
@@ -275,8 +272,8 @@ public class ExampleTask extends AbstractTask {
 
 === Subscribing to Events ===
 In order to be able to receive events, and event listener implementing the interface //!EventListener// (**not java.util.!EventListener but the one from Nephele**: //[[source:/nephele/nephele-common/src/main/java/eu/stratosphere/nephele/event/task/EventListener.java|eu.stratosphere.nephele.event.task.EventListener]]//) must be provided.
- <code>
-#!java
+
+<code java>
 import de.tu_berlin.cit.nephele.event.task.EventListener;
 
 public class MyEventListener implements EventListener {
@@ -293,8 +290,8 @@ public class MyEventListener implements EventListener {
 **Note:** Make sure to include the event listener class in the .jars for deployment. Inner classes cannot be used here!
 
 Now, as we have our event listener, we can subscribe the desired type of event, we want to receive:
- <code>
-#!java
+
+<code java>
 public class ExampleTask extends AbstractTask {
 ...
     @Override
@@ -332,8 +329,8 @@ This is particularly of importance, if you plan to develop custom Record types o
 
 These two methods are used to serialize/deserialize any object and must be implemented by the developer itself. These methods must write/read all relevant object data (attributes) to/from the given data stream. See an example for and implementation of the StringTaskEvent:
 
- <code>
-#!java
+
+<code java>
 public class StringTaskEvent extends AbstractTaskEvent {
 
     private String message = null;
