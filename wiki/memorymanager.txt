@@ -11,7 +11,7 @@ In order to reduce memory fragmentation, the sizes of the memory requested from 
 
  === Default Memory Manager ===
 
-Nephele provides a //[[source:/nephele/nephele-server/src/main/java/eu/stratosphere/nephele/services/memorymanager/spi/DefaultMemoryManager.java|DefaultMemoryManager]]//. 
+Nephele provides a //[[https://github.com/stratosphere-eu/stratosphere/blob/master/nephele/nephele-server/src/main/java/eu/stratosphere/nephele/services/memorymanager/spi/DefaultMemoryManager.java|DefaultMemoryManager]]//. 
 It is started with a certain memory size. The size may be exactly specified (in megabytes) in the Nephele configuration via the parameter ''taskmanager.memory.size'' (see [[ConfigReference|Configuration Reference]]). If the ''taskmanager.memory.size'' parameter is not specified, the TaskManager instantiates the MemoryManager with a certain ratio of its remaining memory. That amount is determined after all other Nephele services have started and allocated their memory. 
 
 Internally, the memory manager reserves the memory by allocating large byte arrays. When a memory segment is requested, it searches for a suitable unused section in the byte arrays and creates a memory segment descriptor around it, and adds the input-, output-, and random access views. To find a suitable position in the arrays, it uses an elastic first-fit strategy, where it uses the freedom it has in exactly sizing the memory segments to reduce the fragmentation of the arrays.
