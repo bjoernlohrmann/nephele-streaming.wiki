@@ -8,9 +8,7 @@ You have two options to get the Stratosphere source code. Either you download th
 
   * Check out last release from public GIT repository. Unfortunately, our SSL certificate does not have a valid signature chain at the moment. You have to disable GIT's check for that.
 <code>
-
-export GIT_SSL_NO_VERIFY=true
-git clone https:%%//%%stratosphere.eu/public/stratosphere.git
+git clone git://github.com/stratosphere-eu/stratosphere.git
 </code>
 
 
@@ -53,4 +51,3 @@ The build resides in
 ./stratosphere-dist/target/stratosphere-dist-0.1-stratosphere-bin/stratosphere-0.1.1.zip
 ./stratosphere-dist/target/stratosphere-dist-0.1-stratosphere-bin/stratosphere-0.1.1.tar.gz
 </code>
-
