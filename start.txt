@@ -42,9 +42,3 @@
 
 ----
 
-====== Project Internals ======
-  * [[wiki:infrastructureOrganization| Infrastructure & Organization]]
-  * [[wiki:projectMeetings| Meetings]]
-  * [[wiki:workPackages| Work Packages]]
-  * [[wiki:publications| Publications]]
-  * [[wiki:releases| Releases]]
