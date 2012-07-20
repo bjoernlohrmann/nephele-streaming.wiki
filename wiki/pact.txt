@@ -1,9 +1,4 @@
-The Nephele engine runs independently and can be programmed directly, if desired. Nephele knows nothing of PACT; to Nephele, Pact programs are arbitrary user programs. The following graphic illustrates the process of translating Pact Programs into Nephele jobs.
-
-[[[Image(compilation.png,|800px)]]]
-
-Pact programs are written and assembled using the classes in the Pact-Common package. The Pact program describes the contracts and the structure of the dataflow, which must be acyclic.
-The pact program is translated by the PactCompiler, which determines the //Shipping Strategies// for the dataflow edges and the //Local Strategies// for the pacts. The shipping strategies define how the data is (re)distributed across the nodes in the cluster, while the local strategy defines how the local processing is done. The compiler also describes how the dataflow should behave when it is parallelized, meaning how many parallel instances are to be created for each Pact and how the parallel instances are connected to each other.
+PACT is a parallel [[PactPM|programming model]] and extends MapReduce. PACT provides a user API to write parallel data processing tasks. Programs written in the PACT programming model are translated by the [[PactCompiler| PACT Compiler]] into a Nephele job and and executed on [[Nephele|Nephele]]. In fact, Nephele considers PACT programs as regular Nephele jobs; to Nephele, PACT programs are arbitrary user programs. 
 
 ----
 
