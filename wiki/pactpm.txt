@@ -14,7 +14,7 @@ The user functions can be of arbitrary complexity. Both operate on independent s
 ==== PACT Programming Model ==== 
 
 The PACT programming model is based on the concept of Parallelization Contracts (PACTs). Similar to MapReduce, arbitrary user code is handed and executed by PACTs. However, PACT generalizes a couple of MapReduce's concepts:
-  - Second-order Functions: PACT provides more second-order functions. Currently, five SOF called Input Contracts are support[[[Image(cogroup.png)]]]ed. This set might be extended in the future.
+  - Second-order Functions: PACT provides more second-order functions. Currently, five SOF called Input Contracts are supported. This set might be extended in the future.
   - Program structure: PACT allows the composition of arbitrary acyclic data flow graphs. In contract, MapReduce programs have a static structure (Map -> Reduce).
   - Data Model: PACT's data model are records of arbitrary many fields of arbitrary types. MapReduce's KeyValue-Pairs can be considered as records with two fields.
 
@@ -31,7 +31,7 @@ The figure below shows how those components work together. Input Contracts split
 
 Optionally, the user code can be annotated with additional information. These annotations disclose some information on the behavior of the black-box user function. The [[PactCompiler|PACT Compiler]] can utilize the information to obtain more efficient execution plans. However, while a missing annotation will not change the result of the execution, an incorrect Output Contract produces wrong results.
 
-[[[Image(pact.png,|800px)]]]
+{{:wiki:pact.png?nolink&200|}}
 
 The currently supported Input Contracts and annotation are presented and discussed in the following.
  
