@@ -48,7 +48,7 @@ Mostly PACT stuff:
 [[pactmemorymanagement]]\\
 [[pactmodule]]\\
 [[pactoptimization]]\\
-[[pactpm]]\\
+[[pactpm]] done\\
 [[pactrewriting]]\\
 [[pactstrategies]]\\
 [[advancedpactprogramming]]\\
