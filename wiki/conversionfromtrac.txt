@@ -42,7 +42,7 @@ Mostly nephele stuff:
 
 Mostly PACT stuff:
 
-[[pact]]\\
+[[pact]] done\\
 [[pactcompiler]]\\
 [[pactexamples]]\\
 [[pactmemorymanagement]]\\
