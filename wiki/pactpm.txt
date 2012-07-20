@@ -1,47 +1,41 @@
 ====== The PACT Programming Model ======
 
-**Contents**
-  * [[#pactAndMapReduce|Pact and MapReduce]]
-    * [[#mapReduceProgrammingModel|MapReduce Programming Model]]
-    * [[#pactProgrammingModel|PACT Programming Model]]
-  * [[#whatIsAPACT|What is a PACT]]
-    * [[#inputContract|Input Contracts]]
-    * [[#outputContracts|Output Contracts]]
-  * [[#pactPrograms|PACT Programs]]
-  * [[#advantagesOfPactOverMapReduce|Advantages of PACT over MapReduce]]
-  * [[#references|References]]
+===== PACT and MapReduce ===== 
 
-===== PACT and MapReduce ===== #pactAndMapReduce
+The PACT programming model is a generalization of the MapReduce programming model ([[http://labs.google.com/papers/mapreduce.html|MapReduce]]). In the following, we briefly introduce the MapReduce programming model and highlight the main differences to the PACT programming model. \\
 
-The PACT programming model is a generalization of the MapReduce programming model ([[http:%%//%%labs.google.com/papers/mapreduce.html|MapReduce]]). In the following, we briefly introduce the MapReduce programming model and highlight the main differences to the PACT programming model. \\
+==== MapReduce Programming Model ==== 
 
-==== MapReduce Programming Model ==== #mapReduceProgrammingModel
+The goal of the MapReduce programming model is to ease the development of parallel data processing tasks by hiding the complexity of writing parallel and fault-tolerant code. To specify a MapReduce job, a developer needs to implement only two first-order functions. When a MapReduce job is executed by a MapReduce framework, these user functions are handed to the second-order functions ''map()'' and ''reduce()''. The framework takes care of executing the job in a distributed and fault-tolerant way. 
 
-The goal of the MapReduce programming model is to ease the development of parallel data processing tasks by hiding the complexity of writing parallel and fault-tolerant code. To specify a MapReduce job, a developer need to implement only two sequential first-order functions. When a MapReduce job is executed by a MapReduce framework, these user functions are handed to the second-order functions ''map()'' and ''reduce()''. The framework takes care of executing the job in a distributed and fault-tolerant way. 
-
-The user functions can be of arbitrary complexity. Both operate on independent subsets of the input data which are build by the second-order functions ''map()'' and ''reduce()'' (Data Parallelism). MapReduce's data model is based on pairs of keys and values. Both, key and value can be of any complex type and are interpreted only by the user code and not by the execution framework.
+The user functions can be of arbitrary complexity. Both operate on independent subsets of the input data which are build by the second-order functions (SOFs) ''map()'' and ''reduce()'' (Data Parallelism). MapReduce's data model is based on pairs of keys and values. Both, key and value can be of any complex type and are interpreted only by the user code and not by the execution framework.
 \\
 
-==== PACT Programming Model ==== #pactProgrammingModel
+==== PACT Programming Model ==== 
 
-The PACT programming model is based on the concept of Parallelization Contracts (PACTs). Similar to MapReduce, arbitrary user code is handed and executed by PACTs. In addition, the PACT programming model adopted MapReduce's key-value pair data model. In the following, the concept of Parallelization Contracts is discussed and how they are composed to PACT programs.
+The PACT programming model is based on the concept of Parallelization Contracts (PACTs). Similar to MapReduce, arbitrary user code is handed and executed by PACTs. However, PACT generalizes a couple of MapReduce's concepts:
+  - Second-order Functions: PACT provides more second-order functions. Currently, five SOF called Input Contracts are support[[[Image(cogroup.png)]]]ed. This set might be extended in the future.
+  - Program structure: PACT allows the composition of arbitrary acyclic data flow graphs. In contract, MapReduce programs have a static structure (Map -> Reduce).
+  - Data Model: PACT's data model are records of arbitrary many fields of arbitrary types. MapReduce's KeyValue-Pairs can be considered as records with two fields.
 
-===== What is a PACT ===== #whatIsAPACT
+In the following, the concept of Parallelization Contracts is discussed and how they are composed to PACT programs.
 
-Parallelization Contracts (PACTs) are data processing nodes in a data flow graph. Therefore, a PACT has one or more data inputs and one or more outputs. A PACT consists of basically three components:
+===== What is a PACT ===== 
+
+Parallelization Contracts (PACTs) are data processing operators in a data flow. Therefore, a PACT has one or more data inputs and one or more outputs. A PACT consists of two components:
   * Input Contract
   * User function
-  * Output Contracts (optional)
+  * User code annotations
 
 The figure below shows how those components work together. Input Contracts split the input data into independently processable subset. The user code is called for each of these independent subsets. All calls can be executed in parallel, because the subsets are independent. 
 
-Optionally, the user code can be annotated with an Output Contract. The Output Contract discloses some information on the behavior of the black-box user function. The [[PactCompiler|PACT Compiler]] can utilize the information to obtain more efficient execution plans. However, while a missing Output Contract will not change the result of the execution, an incorrect Output Contract produces wrong results.
+Optionally, the user code can be annotated with additional information. These annotations disclose some information on the behavior of the black-box user function. The [[PactCompiler|PACT Compiler]] can utilize the information to obtain more efficient execution plans. However, while a missing annotation will not change the result of the execution, an incorrect Output Contract produces wrong results.
 
 [[[Image(pact.png,|800px)]]]
 
-The currently supported Input and Output Contracts are presented and discussed in the following.
+The currently supported Input Contracts and annotation are presented and discussed in the following.
  
-==== Input Contracts ==== #inputContracts
+==== Input Contracts ==== 
 
 Input Contracts split the input data of a PACT into independently processable subsets that are handed to the user function of the PACT. 
 The Input Contracts vary in the number of data inputs and the way how independent subsets are generated. 
@@ -54,31 +48,31 @@ The second-order functions ''map()'' and ''reduce()'' of the MapReduce programmi
 
 The Map Input Contract works in the same way as in MapReduce. It has a single input and assigns each input key-value pair to its own subset. Hence, all pairs are processed independently from each other (see figure below). \\
 
-[[[Image(map.png)]]]
+{{:wiki:map.png?nolink&100|}}
 
 == REDUCE ==
 
 The Reduce Input Contract is also identical to the reduce function in MapReduce. It has a single input and groups together all key-value pairs that share the same key. Each of these groups is handed as a whole to the user code and processed by it (see figure below). The PACT Programming Model does also support optional Combiners, e.g. for partial aggregations. \\
 
-[[[Image(reduce.png)]]]
+{{:wiki:reduce.png?nolink&100|}}
 
-== CROSS ==#cross
+== CROSS ==
 
 The Cross Input Contract works on two inputs. It builds the Cartesian product of the key-value pairs of both inputs. Each element of the Cartesian product (pair of key-value pairs) is handed to the user code. \\
 
-[[[Image(cross.png)]]]
+{{:wiki:cross.png?nolink&160|}}
 
 == MATCH ==
 
 The Match Input Contract works on two inputs. From both inputs it matches those pairs together that share the same key and come from different inputs. Hence, it resembles an equality join where the keys of both inputs are the join attributes. Each match (pair of key-value pairs) is handed to the user code. \\
 
-[[[Image(match.png)]]]
+{{:wiki:match.png?nolink&160|}}
 
 == COGROUP ==
 
 The CoGroup Input Contract works on two inputs as well. It can be seen as a Reduce on two inputs. On each input, the key-value pairs are grouped by key (such as Reduce does) and handed to the user code. In contrast to Match, the user code is also called for a key if only one input has a pair with it (see blue key in example below).
 
-[[[Image(cogroup.png)]]]
+{{:wiki:cogroup.png?nolink&200|}}
 
 ==== Output Contract ==== #outputContracts
 
@@ -120,7 +114,7 @@ The figure below shows a PACT program with two data sources, four PACTs, and one
 
 For a more detailed comparison of the MapReduce and PACT programming models you can read our paper "!MapReduce and PACT - Comparing Data Parallel Programming Models" (see our [[http:%%//%%stratosphere.eu/drupal6/?q=node/3|publications page]]).
 
-===== References ===== #references
+===== References ===== 
 
 Please consult the following references for further information on the PACT programming model:
   * Battr
