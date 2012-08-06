@@ -3,7 +3,7 @@
 The Stratosphere system comes with different clients for PACT program submission. \\
 Currently, we have a command-line client, a web-client, and a Java library to submit PACT programs directly from within an arbitrary Java program (also called embedded client).
 
-**Notice:** Each client needs access at least to a minimal configuration. As the bare minimum, the connection information for Nephele's JobManager (host and port) must be set in the configuration that the client uses. The command-line client and the web-client share Nephele's configuration. Since Nephele requires those configuration values itself (unless automatic discovery is used), those two clients typically have a sufficient configuration available by default. The embedded client, however, must be passed a configuration with those values manually.
+**Note:** Each client needs access at least to a minimal configuration. As the bare minimum, the connection information for Nephele's JobManager (host and port) must be set in the configuration that the client uses. When started from the same directory, the command-line client and the web-client share Nephele's configuration. The embedded client, however, must be passed a configuration with those values manually. Keep in mind that the PACT compiler runs in the client, so it will operate using the configuration of the client.
 
 ===== Prepare a Program for Execution =====
 
@@ -27,7 +27,7 @@ The data for data sources must be specified as full paths. Data can be read from
 ----
 
 
-===== Use the PACT Command Line Client ===== #useCLIClient
+===== The PACT Command Line Client =====
 
 The PACT command-line client features actions to submit, cancel, list, and get information about PACT programs. \\
 
@@ -112,7 +112,7 @@ Refer to the [[ConfigReference|Configuration Reference]] for details.
 ----
 
 
-===== Use the PACT Web Interface ===== #useWebInterface
+===== The PACT Web Interface =====
 
 ==== Start the Web Interface ====
 To start the web interface execute:
@@ -182,11 +182,11 @@ Refer to the [[ConfigReference|Configuration Reference]] for details.
 ----
 
 
-===== Use the PACT Client API (Embedded Client) ===== #useClientAPI
+===== The PACT Client API (Embedded Client) =====
 
 For executing Pact programs from Java source code, a simplified Client API is provided. The API makes it possible to submit PACT programs from within any Java application. Both the command line client and the web client internally use that API. It consists of the following two classes:
 
- **eu.stratosphere.pact.client.nephele.api.!PactProgram**:: 
+ **eu.stratosphere.pact.client.nephele.api.PactProgram**:: 
    This class wraps all PACT program related code. The class has to be instantiated with the path to the jar file and the arguments for the program.
  **eu.stratosphere.pact.client.nephele.api.Client**::
    The client class wraps all code related to sending a program to the Nephele job manager. The relevant method is //run(!PactProgram)// method which accepts a pact program as argument and sends that to the job manager. More methods are provided, which allow for example only compilation without submission, or submission of a pre-compiled plan.
@@ -212,5 +212,5 @@ try {
 
 As mentioned before, the embedded client requires a configuration to be passed, describing how to reach the JobManager. As a minimum, the values //jobmanager.rpc.address// and //jobmanager.rpc.port// must be set. The parameters that define the behavior of the PactCompiler (such as the default parallelism, intra-node parallelism, and the limit to the number of instances to use) are also drawn from this configuration. Please refer to the [[ConfigReference|Configuration Reference]] for details.
 
-As an alternative, the client can be started with a Java [[http:%%//%%download.oracle.com/javase/6/docs/api/java/net/InetSocketAddress.html|InetSocketAddress]], that describes the connection to the JobManager. The configuration for the compiler is assumed empty in that case, causing the default parameters to be used for compilation. Currently, the default assumption lead to parallelization over as many instances as are currently available, with an intra-node parallelism of one.
+As an alternative, the client can be started with a Java [[http:%%//%%download.oracle.com/javase/6/docs/api/java/net/InetSocketAddress.html|InetSocketAddress]], that describes the connection to the JobManager. The configuration for the compiler is assumed empty in that case, causing the default parameters to be used for compilation.
 
