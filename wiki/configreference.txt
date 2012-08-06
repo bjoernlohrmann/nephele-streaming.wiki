@@ -18,9 +18,10 @@ This section lists the most common options that are configured.
 
 ==== Most Common PACT Options ====
 
-^ Key^ Description^ Default Value^
-|//pact.parallelization.degree//|The default degree of parallelism to use for pact programs that have no degree of parallelism specified. A value of -1 indicates no limit, in which the degree of parallelism is set to the number of available instances at the time of compilation.|//-1//|
-|//pact.parallelization.intra-node-degree//|The default number of parallel instances of the user function that are assigned to a single computing instance.|//1//|
+^ Key                                             ^ Description                                                                                                                                                                                                                                                                                                                                         ^ Default Value  ^
+| //pact.parallelization.degree//                 | The default degree of parallelism to use for pact programs that have no degree of parallelism specified. A value of -1 indicates no limit, in which the degree of parallelism is set to the number of available instances (at the time of compilation) times the intra-node parallelism of each instance.                                           | //-1//         |
+| //pact.parallelization.max-intra-node-degree//  | The maximal number of parallel instances of the user function that are assigned to a single computing instance. A value of -1 indicates no limit. If the desired degree of parallelism is not achievable with the given number of instances and the given upper limit per instance, then the degree of parallelism may be reduced by the compiler.  | //-1//         |
+
 
 ----
 
