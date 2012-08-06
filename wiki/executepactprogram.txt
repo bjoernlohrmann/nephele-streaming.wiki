@@ -1,20 +1,11 @@
 ====== Execute PACT Programs ======
 
-**Contents:**
-  * [[#prepareProgram|Prepare a Program for Execution]]
-  * [[#specifyDataPaths|Specify Data Paths]]
-  * [[#useCLIClient|Use the PACT Command Line Client]]
-  * [[#useWebInterface|Use the PACT Web Interface]]
-  * [[#useClientAPI|Use the PACT Client API]]
-
 The Stratosphere system comes with different clients for PACT program submission. \\
 Currently, we have a command-line client, a web-client, and a Java library to submit PACT programs directly from within an arbitrary Java program (also called embedded client).
 
 **Notice:** Each client needs access at least to a minimal configuration. As the bare minimum, the connection information for Nephele's JobManager (host and port) must be set in the configuration that the client uses. The command-line client and the web-client share Nephele's configuration. Since Nephele requires those configuration values itself (unless automatic discovery is used), those two clients typically have a sufficient configuration available by default. The embedded client, however, must be passed a configuration with those values manually.
 
-
-
-===== Prepare a Program for Execution ===== #prepareProgram
+===== Prepare a Program for Execution =====
 
 In order to execute a PACT program on a Nephele cluster it must be packaged into a JAR file. That file needs to contain all necessary class files for execution. The JAR typically has a Manifest file with a special entry "//Pact-Assembler-Class: [[class]]//" which defines the plan assembler class. \\
 **Example manifest file:**
@@ -23,10 +14,9 @@ Manifest-Version: 1.0
 Pact-Assembler-Class: eu.stratosphere.pact.example.wordcount.WordCount
 </code>
 
-
 If the plan assembler class is not described within the manifest, its fully qualified name must be passed as a parameter to the client.
 
-===== Specify Data Paths ===== #specifyDataPaths
+===== Specify Data Paths =====
 
 The data for data sources must be specified as full paths. Data can be read from single files or directories. For more detail consult the Tutorial on [[WritePactProgram|How to write a Pact Program]].
 
