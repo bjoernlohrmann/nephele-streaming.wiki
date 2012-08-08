@@ -6,6 +6,38 @@ This page provides a brief overview of insights and strategies that we learned d
   * You should consider that your stub methods usually are called extremely often. A //map(...)// function is called once per processed record.
   * As a (very) general guideline, implement your methods with the least possible overhead you can think of. Move any invariant code out of the function. The //open(Configuration)// and //close()// methods are places for initialization and tear-down logic.
 
+===== Object Instantiations and Modifications =====
+  * Avoid instantiation of objects as much as possible. Recall that many method calls happen in the course of a program. Even though the object instantiation itself is pretty cheap in Java, it will eventually cause many short-lived objects to be created. The tracing of a plethora of dead objects as well as the eventual reclamation of their memory space by the garbage collector has a cost that is often underestimated. Careless object instantiation is a major cause for bad performance.
+  * Reuse object instances. Once an data type object and a record are emitted to the Collector, their instances are safe to be reused, because the data will have been serialized at this point. The following code illustrates that at the example of the line tokenizing mapper in the WordCount example. The map function reuses all object instances. The PactString containing the next token is reused after it has been emitted to the Collector. <code>
+public static class TokenizeLine extends MapStub
+{
+	// initialize reusable mutable objects
+	private final PactRecord outputRecord = new PactRecord();
+	private final PactString word = new PactString();
+	private final PactInteger one = new PactInteger(1);
+
+	private final AsciiUtils.WhitespaceTokenizer tokenizer = new AsciiUtils.WhitespaceTokenizer();
+
+	@Override
+	public void map(PactRecord record, Collector<PactRecord> collector){
+		// get the first field (as type PactString) from the record
+		PactString line = record.getField(0, PactString.class);
+
+		// normalize the line
+		AsciiUtils.replaceNonWordChars(line, ' ');
+		AsciiUtils.toLowerCase(line);
+		
+		// tokenize the line
+		this.tokenizer.setStringToTokenize(line);
+		while (tokenizer.next(this.word)) {
+			// we emit a (word, 1) pair 
+			this.outputRecord.setField(0, this.word);
+			this.outputRecord.setField(1, this.one);
+			collector.collect(this.outputRecord);
+		}
+	}
+}</code>
+
 ===== Implement your own efficient Data Types =====
   * Use Java's primitive types (int, double, boolean, char, ...) as much as possible when implementing your own data types and try to avoid using objects. 
   * The provided data types are fine for rapid prototyping, but you should avoid composing them to more complex data types and rather use primitives, if you aim for performance.
@@ -20,13 +52,6 @@ This page provides a brief overview of insights and strategies that we learned d
   * Using //static// objects, can cause unpredictable behavior, if the statically referenced objects (or any methods of those objects) are not thread-safe. In the worst case, that can lead to exceptions and cause the job to fail repeatedly.
   * Using state-free or thread-safe processing objects (such as Formatter, Parser, and so on) in your stub methods is fine. These objects should be created during instantiation (within the constructor) or using //configure()// method of the stub.
 
-===== Object Instantiations and Modifications =====
-  * Avoid instantiation of objects as much as possible. Recall that many method calls happen in the course of a program. Even though the object instantiation itself is pretty cheap in Java, it will eventually cause many short-lived objects to be created. The tracing of a plethora of dead objects as well as the eventual reclamation of their memory space by the garbage collector has a cost that is often underestimated. Careless object instantiation is a major cause for bad performance.
-  * Try to reuse object instances. **Warning:** Never modify keys and values you have already emitted! That may causes unpredictable behavior, because the objects may still be cached.
-  * Note: Due to the initial design of the In-Memory Channels and the Input and Output Gates, the PACT runtime currently creates many short-lived objects. We plan to eradicate that with the next update of the system.
-  * Note: In contrast to Hadoop, you can be sure all objects you receive (even from iterators) in your stub implementations have been freshly initialized. Instances are not reused for input objects. Warning: We plan to change this behavior for performance reasons in a future release.
-
 ===== Use OutputContract and Compiler Hints =====
   * OutputContracts give the optimizer information about the behavior of your stub methods. The optimizer can frequently exploit that information to generate execution plans that avoid expensive operations such as data shipping and sorting. Be sure to attach only valid output contracts to your function. An OutputContract that the function violates may cause incorrect results. Refer to the [[PactPM#outputContracs|list of OutputContracts]] for an overview of available contracts, and to the [[WritePactProgram|programming tutorial]] to learn how to attach them. Our [[PactExamples|examples]] also show how to correctly use OutputContracts.
   * Give the optimizer as much information as possible. Average-records-per-stub-call, average-record-width, key-cardinality, and values-per-key are important numbers for the optimizer that help generating better estimates consequently saving costs. See the [[WritePactProgram#compilerHints|Compiler Hints]] section for the supported compiler hints and how to set them.
-
