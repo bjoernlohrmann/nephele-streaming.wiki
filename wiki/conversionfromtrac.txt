@@ -46,10 +46,10 @@ Mostly PACT stuff:
 [[pactcompiler]] done\\
 [[pactexamples]] done\\
 [[pactmemorymanagement]] done\\
-[[pactmodule]]\\
-[[pactoptimization]]\\
+[[pactmodule]] -- SOPREMO \\
+[[pactoptimization]] -- not public / remove\\
 [[pactpm]] done\\
-[[pactrewriting]]\\
+[[pactrewriting]] -- not public / remove\\
 [[pactstrategies]] done\\
 [[advancedpactprogramming]] done\\
 [[writepactprogram]]\\
