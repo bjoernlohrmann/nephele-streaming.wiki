@@ -74,9 +74,9 @@ Examples:
 
 For developers:
 
-[[sourcecodestructure]]\\
+[[sourcecodestructure]] done\\
 [[systemarchitecture]] done\\
-[[testconfiguration]]\\
+[[testconfiguration]] internal and only draft -- remove\\
 
 (Astrid Rheinländer + student Jörg)
 
