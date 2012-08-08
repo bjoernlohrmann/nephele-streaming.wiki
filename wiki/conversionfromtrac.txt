@@ -51,7 +51,7 @@ Mostly PACT stuff:
 [[pactpm]] done\\
 [[pactrewriting]]\\
 [[pactstrategies]]\\
-[[advancedpactprogramming]]\\
+[[advancedpactprogramming]] done\\
 [[writepactprogram]]\\
 [[testpactprogram]]\\
 [[dataformats]]\\
