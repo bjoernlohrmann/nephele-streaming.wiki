@@ -54,7 +54,7 @@ Mostly PACT stuff:
 [[advancedpactprogramming]] done\\
 [[writepactprogram]]\\
 [[testpactprogram]]\\
-[[dataformats]]\\
+[[dataformats]] done\\
 [[executepactprogram]] done\\
 
 Examples:
