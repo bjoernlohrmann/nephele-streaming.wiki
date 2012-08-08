@@ -111,7 +111,7 @@ First, you should check whether your program consumed too much memory and try to
 
 If your user code simply has a large memory requirement, you can decrease the size of the memory managed by the MemoryManager using the parameter ''taskmanager.memory.size''. This will leave more memory to JVM heap. See the [[ConfigReference|Configuration Reference]] for details. 
 
-**Why do the task manager log files become so huge?**
+**Why do the TaskManager log files become so huge?**
 
 Check the logging behavior of your jobs. You should not emit log statements on pair or tuple level. Although, this might be helpful to debug jobs in small setups with tiny data sets, it becomes very inefficient and disk space consuming if used for large input data. 
 
