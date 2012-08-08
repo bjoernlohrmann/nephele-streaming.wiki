@@ -66,7 +66,7 @@ public FileInputSplit[] createInputSplits(int minNumSplits) throws IOException {
 }
 </code>
 
-
+----
 
 ** A Data Generating Input Format**
 
