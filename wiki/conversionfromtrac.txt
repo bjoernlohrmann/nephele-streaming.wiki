@@ -75,7 +75,7 @@ Examples:
 For developers:
 
 [[sourcecodestructure]]\\
-[[systemarchitecture]] (nephele part done)\\
+[[systemarchitecture]] done\\
 [[testconfiguration]]\\
 
 (Astrid Rheinländer + student Jörg)
