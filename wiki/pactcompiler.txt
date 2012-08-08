@@ -21,7 +21,7 @@ Note that the optimizer contains no algorithm for the enumeration of join orders
 
 In our implementation, the optimization process has three phases, which are schematically depicted in the following picture:
 
-[[[Image(optimization_process.png,|640)]]]
+{{:wiki:optimization_process.png?640|}}
 
 All phases happen as a traversal of the graph defined by the Pact Plan. The traversals start at the data sinks and proceed depth-first, with certain rules. For example, nodes that have more than one successor (which is possible, because we support DAGs rather than trees) traverse only deeper when they have been visited coming from all successors.
 
