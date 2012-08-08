@@ -1,28 +1,14 @@
-
 ====== PACT Task Execution Strategies ======
 
-**Contents:**
-  * [[#shippingStrategies|Shipping Strategies]]
-    * [[#forward|Forward]]
-    * [[#repartition|Repartition]]
-    * [[#broadcast|Broadcast]]
-  * [[#localStrategies|Local Strategies]]
-    * [[#sort|Sort]]
-    * [[#combSort|Combining Sort]]
-    * [[#sortMerge|Sort Merge]]
-    * [[#sortSelfNL|Sort Self-Nested-Loop]]
-    * [[#blockedNL|Blocked Nested-Loop]]
-    * [[#streamNL|Streamed Nested-Loop]]
-
-Data analysis tasks implemented with the [[PactPM|PACT programming model]] are declaratively specified with respect to data parallelism. The [[PactCompiler|PACT Compiler]] optimizes PACT programs and chooses strategies to execute the program that guarantee that all Parallelization Contract are fulfilled. Execution strategies can be divided into [[#shippingStrategies|Shipping Strategies]] that define how data is shipped over the network and [[#localStrategies|Local Strategies]] that define how the data is processed within a Nephele subtask. \\
+Data analysis tasks implemented with the [[PactPM|PACT programming model]] are declaratively specified with respect to data parallelism. The [[PactCompiler|PACT Compiler]] optimizes PACT programs and chooses strategies to execute the program that guarantee that all Parallelization Contract are fulfilled. Execution strategies can be divided into [[pactstrategies#Shipping Strategies|Shipping Strategies]] that define how data is shipped over the network and [[pactstrategies#Local Strategies|Local Strategies]] that define how the data is processed within a Nephele subtask. \\
 The [[ExecutePactProgram#pactWebFrontend|PACT Web Frontend]] and the [[ExecutePactProgram#pactCLIClient|PACT Command-Line Client]] feature the displaying of compiled PACT programs, such that the chosen execution strategies can be checked. \\
 This page describes the execution strategies which are currently available to the PACT Compiler. 
 
-===== Shipping Strategies ===== #shippingStrategies
+===== Shipping Strategies =====
 
 Shipping Strategies define how data is shipped between two PACT tasks.
 
-==== Forward ==== #forward
+=== Forward ===
 
 The //Forward// strategy is used to simply forward data from one tasks to another. The data is neither partitioned nor replicated. If the degree of parallelism is equal for the sending and receiving task, in-memory channels are used. In-memory channels are also used, if the same number of computing instances are used for the sending and receiving task. For example if five computing instances are used, the sender task has five parallel instances (one per computing instance), and the receiver task has 10 parallel instances (2 per computing instance), in-memory channels are also applicable. Otherwise, the compiler will use network channels. The connection pattern used for those channels is point-wise (a sending tasks is connected to max(1,(dop,,receiver,, / dop,,sender,,)) receiving tasks and a receiving tasks is connected to max(1,(dop,,sender,, / dop,,receiver,,)) sending tasks. \\
 The //Forward// is usually used in the following cases:
@@ -31,32 +17,31 @@ The //Forward// is usually used in the following cases:
   * reuse an existing partitioning (e.g., for //Reduce//, //Match//, and //!CoGroup//)
   * connect the non-broadcasting input of an //Match// or //Cross//
 
-==== Repartition ==== #repartition
+=== Repartition ===
 
 The //Repartition// shipping strategy is used to distribute data among subtasks. Thereby, each data record is shipped to exactly one subtask (data is not replicated). The //Repartition// strategy uses a partitioning function that is applied to the //Key// of an //!KeyValuePair// to distinguish to which subtask the pair is shipped. Different partitioning functions have different characteristics that can be exploited to improve data processing. The most commonly used partitioning functions are:
 
- **hash-based**:: Pairs with equal keys are shipped to the same subtask. Good hash-based partitioning functions frequently provide good load balancing with low effort.
- **range-based**:: Ranges over a sorted key domain are used to group Pairs. "Neighboring" pairs are send to the same subtask. In order to ensure good load balancing, the distribution of the keys must be known. Unknown distributions are usually approximated with sampling which produces a certain overhead.
- **round-robin**:: Pairs are evenly distributed of all subtasks. That produces //perfect// load balancing, with respect to the number of records, but no further usable properties on the data are generated.
+  * **hash-based**: Pairs with equal keys are shipped to the same subtask. Good hash-based partitioning functions frequently provide good load balancing with low effort.
+  * **range-based**: Ranges over a sorted key domain are used to group Pairs. "Neighboring" pairs are send to the same subtask. In order to ensure good load balancing, the distribution of the keys must be known. Unknown distributions are usually approximated with sampling which produces a certain overhead.
+  * **round-robin**: Pairs are evenly distributed of all subtasks. That produces //perfect// load balancing, with respect to the number of records, but no further usable properties on the data are generated.
 
-Currently, the Stratosphere system supports only hash-based partitioning with a fixed hash function and round-robin partitioning. Range-based partitioning is currently under development and will be available in the next release.
 The //Repartition// strategy is realized using a bipartite distribution pattern (each sending subtask is connected to each receiving subtask) and network channels. \\
 
-The //Repartition// strategy is usually used to:
-  * connect a //Reduce// contract
-  * connect a //!CoGroup// contract
-  * connect a //Match// contract
+The //Repartition// strategy is typically used to establish a partitioning such as for:
+  * a //Reduce// contract
+  * a //!CoGroup// contract
+  * a //Match// contract
 
-==== Broadcast ==== #broadcast
+=== Broadcast ===
 
 The //Broadcast// shipping strategy is used to fully replicate data among all subtasks. Each data record is shipped to each receiving subtask. Obviously, this is a very network intensive strategy. \\
 The //Broadcast// strategy is realized through network channels and a bipartite distribution pattern (each sending subtask is connected to each receiving subtask). \\
 
-A //Broadcast// is used for the following cases:
+A //Broadcast// is used for example in the following cases:
   * connect one side of a //Cross// contract. The other side is connected with a //Forward// strategy.
   * connect one side of a //Match// contract. The other side is connected with a //Forward// strategy.
 
-===== Local Strategies ===== #localStrategies
+===== Local Strategies =====
 
 Local Strategies define how data is processed within a Nephele subtask.
 
