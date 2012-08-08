@@ -6,8 +6,3 @@ In the Stratosphere system, the [[PactCompiler|PACT Compiler]] is responsible fo
   * All memory consuming strategies are enumerated. A strategy has a fixed weight that represents its requirements (for example, //SORT_BOTH_MERGE// which sorts both inputs requires twice as much memory as //SORT_FIRST_MERGE// which sorts only the first input).
   * Minimum amount of available available memory among all instances / TaskManagers is determined.
   * The memory is split among all memory consuming local strategies according to their weight.
-
-In the future, we plan improve the memory assignment of the PACT compiler:
-  * Consider memory assignment in cost model.
-  * Consider dams in plans to improve memory usage.
-  * Adapt the amount of assigned memory during execution for flexible performance improvement at runtime.
