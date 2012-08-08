@@ -1,26 +1,22 @@
- = The Pact Compiler =
+====== The Pact Compiler =====
 
 The Pact Compiler is the component that takes a [[WritePactProgram|Pact Program]] and translates it into a Nephele DAG. The Pact Programming Model specifies the parallelism in a declarative way: What are dependencies for parallelization, rather than how to do it exactly. Due to that fact, the process of the translation has certain degrees of freedom in the selection of the algorithms and strategies that are to be used to prepare the inputs for the user functions. Among the different alternatives, it selects the cheapest one with respect to the cost model.
 
-The compiler is found in the project //pact-compiler// and consist of two main components:
+The compiler is found in the project //[[https://github.com/stratosphere-eu/stratosphere/tree/master/pact/pact-compiler|pact-compiler]]// and consist of two main components:
   - The [[PactCompiler#optimizer|Optimizer]], which evaluates the different alternatives and selects the cheapest one. The optimizer works on an internal representation of the program DAG and returns its selected best plan in that representation. It is inspired by database optimizers such as the System-R Optimizer, or the Volcano Optimizer Framework.
- 2. The [[PactCompiler#jobGraphGenerator|Job Graph Generator]], which takes the optimizer's representation and turns it into a Nephele DAG, specifying all parameters according to the optimizer's chosen plan.
+  - The [[PactCompiler#job graph generator|Job Graph Generator]], which takes the optimizer's representation and turns it into a Nephele DAG, specifying all parameters according to the optimizer's chosen plan.
 
+===== Optimizer =====
 
-----
+The optimizer is contained in the package [[https://github.com/stratosphere-eu/stratosphere/tree/master/pact/pact-compiler/src/main/java/eu/stratosphere/pact/compiler|eu.stratosphere.pact.compiler]]. The central class is [[https://github.com/stratosphere-eu/stratosphere/tree/master/pact/pact-compiler/src/main/java/eu/stratosphere/pact/compiler/PactCompiler.java|PactCompiler]], providing the //compile()// method that acts as the main entry point for the compilation process. It accepts an instance of a [[https://github.com/stratosphere-eu/stratosphere/tree/master//pact/pact-common/src/main/java/eu/stratosphere/pact/common/plan/Plan.java|Pact Plan]] and returns an instance of [[https://github.com/stratosphere-eu/stratosphere/tree/master/pact/pact-compiler/src/main/java/eu/stratosphere/pact/compiler/plan/OptimizedPlan.java|OptimizedPlan]].
 
+The optimizer uses an internal representation of the plan, which is a DAG of nodes as the original Pact Plan. The nodes contain a large set of properties, such as size estimates, cardinalities, cost estimates, known properties of the data at a certain point in the plan, etc. In most cases, the optimizer's nodes correspond directly to nodes in the Pact Plan; however, additional nodes may be inserted, for example for combiners and artificial dams. The classes for the internal representation can be found in [[https://github.com/stratosphere-eu/stratosphere/tree/master/pact/pact-compiler/src/main/java/eu/stratosphere/pact/compiler/plan|eu.stratosphere.pact.compiler.plan]].
 
- == Optimizer ==#optimizer
-
-The optimizer is contained in the package [[source:/pact/pact-compiler/src/main/java/eu/stratosphere/pact/compiler|eu.stratosphere.pact.compiler]]. The central class is [[source:/pact/pact-compiler/src/main/java/eu/stratosphere/pact/compiler/PactCompiler.java|PactCompiler]], providing the //compile()// method that acts as the main entry point for the compilation process. It accepts an instance of a [[source:/pact/pact-common/src/main/java/eu/stratosphere/pact/common/plan/Plan.java|Pact Plan]] and returns an instance of [[source:/pact/pact-compiler/src/main/java/eu/stratosphere/pact/compiler/plan/OptimizedPlan.java|OptimizedPlan]].
-
-The optimizer uses an internal representation of the plan, which is a DAG of nodes as the original Pact Plan. The nodes contain a large set of properties, such as size estimates, cardinalities, cost estimates, known properties of the data at a certain point in the plan, etc. In most cases, the optimizer's nodes correspond directly to nodes in the Pact Plan; however, additional nodes may be inserted, for example for combiners and artificial dams. The classes for the internal representation can be found in [[source:/pact/pact-compiler/src/main/java/eu/stratosphere/pact/compiler/plan|eu.stratosphere.pact.compiler.plan]].
-
- === Optimization Process ===
+==== Optimization Process ====
 
 The optimization process starts with a preparatory phase, where the optimizer connects to the JobManager and requests information about the available instances. It selects a suitable instance type for the program's tasks and records the amount of memory that the instances have available. Refer to [[InstancesAndScheduling|Instances and Scheduling]] for more information on how instances and resources are managed.
 
-The actual optimization process is inspired by the design of the System-R Optimizer, or the Volcano Optimizer Framework. It is similar to System-R, because it uses a bottom-up approach to enumerate candidates, and it is similar to Volcano, because it uses a generalized notion of so called //interesting orders//. To understand these concepts, please refer to the papers "[[http:%%//%%citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.71.3735&rep=rep1&type=pdf|Access path selection in a relational database management system]]" and "[[http:%%//%%citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.21.2197&rep=rep1&type=pdf|The Volcano optimizer generator: Extensibility and efficient search]]".
+The actual optimization process is inspired by the design of the System-R Optimizer, or the Volcano Optimizer Framework. It is similar to System-R, because it uses a bottom-up approach to enumerate candidates, and it is similar to Volcano, because it uses a generalized notion of so called //interesting orders//. To understand these concepts, please refer to the papers "[[http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.71.3735&rep=rep1&type=pdf|Access path selection in a relational database management system]]" and "[[http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.21.2197&rep=rep1&type=pdf|The Volcano optimizer generator: Extensibility and efficient search]]".
 Note that the optimizer contains no algorithm for the enumeration of join orders, because a similar degree of freedom is not expressible in the programming model. Currently, the structure of the Pact Plan is fixed and the degrees of freedom are in the different shipping strategies and the local strategies.
 
 In our implementation, the optimization process has three phases, which are schematically depicted in the following picture:
@@ -40,7 +36,7 @@ All phases happen as a traversal of the graph defined by the Pact Plan. The trav
  **Phase 3:**
  The final phase generates alternative plan candidates, where the [[PactStrategies#shippingStrategies|Shipping Strategies]] and [[PactStrategies#localStrategies|Local Strategies]] are selected. The candidates are generated bottom-up, starting at the data sources. To create the candidates for a node, all predecessors are taken (or all combinations of predecessors, if the node corresponds to a Pact with multiple inputs), and are combined with the different possibilities for shipping strategies and local strategies. Out of all the candidates, the cheapest one is selected, plus all that produce additional properties on the data, that correspond to interesting properties defined in phase 2. That way, it is possible to get plans that are more expensive at earlier stages, but where reusing certain properties makes them overall cheaper.
 
- === Example === 
+==== Example ====
 
 The example below shows two different plans for the simplified [[TPCH-Q3Example|TPC-H Query Example]]. The first candidate represents the optimizer's choice to realize the //Match// contract though re-partitioning of both inputs. The presence of the //Super-Key// [[PactPM#outputContracts|Output Contract]] lets the optimizer infer that the partition still exists after the user function. The succeeding //Reduce// contract can hence be realized without repartitioning the data. Because no network is involved, the system decides not to use an extra combiner here. The //Reduce// contract does have to re-sort the data, because the optimizer cannot infer that any order of the Key/value pairs within a partition would be preserved in this case.
 
@@ -48,26 +44,25 @@ The second candidate shows a variant, where the //Match// contract was realized 
 
 [[[Image(alternative_candidates.png,|800)]]]
 
- === Cost Model ===
+==== Cost Model ====
 
 To compare a plan candidate against others, each plan is attributed with certain costs. Costs are attributed to each node, in order to make sub-plans comparable. Currently, the costs consist of total network traffic and total disk I/O bytes. Because network traffic is typically the major factor in distributed systems, we compare costs primarily by the network traffic, and secondarily by disk I/O. It is possible that costs are unknown, because the estimates they are based on, are unknown. Unknown costs are always larger than known costs, wheres two unknown costs are equally expensive.
 
 Each optimizer node contains values for the costs that it contributes itself, as well as the cumulative costs of itself and all of its predecessors. In the case that some nodes are predecessors on multiple paths in the DAG, their costs contribute only once to the cumulative costs.
 
-----
 
- == Job Graph Generation ==#jobGraphGenerator 
+===== Job Graph Generation =====
 
-The [[source:/pact/pact-compiler/src/main/java/eu/stratosphere/pact/compiler/jobgen/JobGraphGenerator.java|eu.stratosphere.pact.compiler.jobgen.JobGraphGenerator]] takes an optimized plan and translates it into a Nephele [[WritingNeheleJobs#connectingtasks|JobGraph]].
+The [[https://github.com/stratosphere-eu/stratosphere/tree/master/pact/pact-compiler/src/main/java/eu/stratosphere/pact/compiler/jobgen/JobGraphGenerator.java|eu.stratosphere.pact.compiler.jobgen.JobGraphGenerator]] takes an optimized plan and translates it into a Nephele [[WritingNeheleJobs#connectingtasks|JobGraph]].
 
-In a first step, a JobGraph Vertex is created for each optimizer node. The pact-runtime class for the input contract is set as the vertex' code to run. That pact-runtime class executes the [[PactStrategies#localStrategies|Local Strategy]] that the compiler selected for that Pact. Parameters like the stub class name, or the amount of memory to use for the runtime algorithms, are set in the task's configuration.
+In a first step, a JobGraph Vertex is created for each optimizer node. The pact-runtime class for the input contract is set as the vertex' code to run. That pact-runtime class executes the [[PactStrategies#local strategies|Local Strategy]] that the compiler selected for that Pact. Parameters like the stub class name, or the amount of memory to use for the runtime algorithms, are set in the task's configuration.
 
-The [[PactStrategies#shippingStrategies|Shipping Strategies]] selected by the compiler are expressed in the wiring of Job Vertices. In a second step, the Job Graph Generator connects the vertices through channels as described in the optimized plan. Three parameters are set here:
+The [[PactStrategies#shipping strategies|Shipping Strategies]] selected by the compiler are expressed in the wiring of Job Vertices. In a second step, the Job Graph Generator connects the vertices through channels as described in the optimized plan. Three parameters are set here:
   - The channel type (in-memory or network) is assigned based on the co-location of tasks. In general, in-memory channels are used to connect two job vertices whenever the optimizer picked the //forward// shipping strategy, and the number of computing instances is the same for both of them. In that case, the vertices also share the same computing instance. In all other cases, namely when a connection re-partitions the data, broadcasts it, or redistributes it in any way over a different number of machines, a network channel is used.
- 2. The behavior of the channels during parallelization is defined. For some channels, it is sufficient if they connect the ''i'th// parallel instance of one vertex to the //i'th// instance of the other vertex. That is called a //pointwise pattern// and is typically used for //forward// shipping strategies. For strategies like partitioning and broadcasting, the channels need to connect every parallel instance of one job vertex with every parallel instance of the other job vertex. That is called a //bipartite pattern''. The type of connection pattern is also written into the task configuration.
- 3. The strategy with which a task selects the channel it wants to send a datum to, like round-robin distribution, hash-partitioning, range-partitioning, or broadcasting.
+  - The behavior of the channels during parallelization is defined. For some channels, it is sufficient if they connect the ''i'th// parallel instance of one vertex to the //i'th// instance of the other vertex. That is called a //pointwise pattern// and is typically used for //forward// shipping strategies. For strategies like partitioning and broadcasting, the channels need to connect every parallel instance of one job vertex with every parallel instance of the other job vertex. That is called a //bipartite pattern''. The type of connection pattern is also written into the task configuration.
+  - The strategy with which a task selects the channel it wants to send a datum to, like round-robin distribution, hash-partitioning, range-partitioning, or broadcasting.
 
- === Example ===
+==== Example ====
 
 [[[Image(JobGraph.png,|800)]]]
 
