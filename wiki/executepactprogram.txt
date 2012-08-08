@@ -128,28 +128,23 @@ The PACT web client has two views:
 
 The client is started with the submission view. The following screenshot shows the client's submission view:
 
-[[[Image(pactWebClient_submit.png,|800px)]]]
+{{:wiki:pactwebclient_submit.png?800|}}
 
 **Features of the submission view**
 
- **Upload a new PACT program as JAR file**:: Use the form in the right bottom corner.
- **Delete a PACT program**:: Click on the red cross of the program to be deleted in the left hand side program list.
- **Preview a PACT program**:: Check the checkbox of the program to preview in the left hand side program list. If the JAR file has a valid Manifest with assembler-class entry, the program's preview is shown on the right pane.
- **Run a PACT program and show optimizer plan**:: Check the program to execute in the left hand side program list. Give all required parameters in the input field "Arguments" and click on the "Run job" button. After hitting the "Run job" button, the explain view will be displayed. To run the job from there, click on the "Run" button in the right bottom corner.
-  * If the plan assembler class implements the //!PlanAssemblerDescription// interface, its returned string is displayed when the program is checked.
-  * If the PACT program has no Manifest file with a valid assembler-class entry, you can specify the assembler class in the "Arguments" input file before any program arguments with:
-<code>
-
-assembler <assemblerClass> <programArgs...>
-</code>
-
- **Run a PACT program directly**:: Uncheck the option "Show optimizer plan" and follow the instructions as before. After hitting the "Run job" button, the job will be directly submitted to the Nephele JobManager and scheduled for execution.
+  * **Upload a new PACT program as JAR file**: Use the form in the right bottom corner.
+  * **Delete a PACT program**: Click on the red cross of the program to be deleted in the left hand side program list.
+  * **Preview a PACT program**: Check the checkbox of the program to preview in the left hand side program list. If the JAR file has a valid Manifest with assembler-class entry, the program's preview is shown on the right pane.
+  * **Run a PACT program and show optimizer plan**: Check the program to execute in the left hand side program list. Give all required parameters in the input field "Arguments" and click on the "Run job" button. After hitting the "Run job" button, the explain view will be displayed. To run the job from there, click on the "Run" button in the right bottom corner.
+  * If the plan assembler class implements the //PlanAssemblerDescription// interface, its returned string is displayed when the program is checked.
+  * If the PACT program has no Manifest file with a valid assembler-class entry, you can specify the assembler class in the "Arguments" input file before any program arguments with <code>assembler <assemblerClass> <programArgs...></code>
+  * **Run a PACT program directly**: Uncheck the option "Show optimizer plan" and follow the instructions as before. After hitting the "Run job" button, the job will be directly submitted to the Nephele JobManager and scheduled for execution.
 
 == Explain View ==
 
 The following screenshot shows the web client's explain view:
 
-[[[Image(pactWebClient_explain.png,|1024px)]]]
+{{:wiki:pactwebclient_explain.png?1024|}}
 
 The view displays a compiled PACT program before it is submitted to Nephele for execution and is horizontally split two parts:
   * A plan view on the upper half.
@@ -205,4 +200,3 @@ try {
 As mentioned before, the embedded client requires a configuration to be passed, describing how to reach the JobManager. As a minimum, the values //jobmanager.rpc.address// and //jobmanager.rpc.port// must be set. The parameters that define the behavior of the PactCompiler (such as the default parallelism, intra-node parallelism, and the limit to the number of instances to use) are also drawn from this configuration. Please refer to the [[ConfigReference|Configuration Reference]] for details.
 
 As an alternative, the client can be started with a Java [[http://download.oracle.com/javase/6/docs/api/java/net/InetSocketAddress.html|InetSocketAddress]], that describes the connection to the JobManager. The configuration for the compiler is assumed empty in that case, causing the default parameters to be used for compilation.
-
