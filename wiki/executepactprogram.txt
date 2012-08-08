@@ -5,9 +5,9 @@ Currently, we have a command-line client, a web-client, and a Java library to su
 
 **Note:** Each client needs access at least to a minimal configuration. As the bare minimum, the connection information for Nephele's JobManager (host and port) must be set in the configuration that the client uses. When started from the same directory, the command-line client and the web-client share Nephele's configuration. The embedded client, however, must be passed a configuration with those values manually. Keep in mind that the PACT compiler runs in the client, so it will operate using the configuration of the client.
 
-===== Prepare a Program for Execution =====
+====== Prepare a Program for Execution ======
 
-In order to execute a PACT program on a Nephele cluster it must be packaged into a JAR file. That file needs to contain all necessary class files for execution. The JAR typically has a Manifest file with a special entry "//Pact-Assembler-Class: [[class]]//" which defines the plan assembler class. \\
+In order to execute a PACT program on a Nephele cluster it must be packaged into a JAR file. That file needs to contain all necessary class files for execution. The JAR typically has a Manifest file with a special entry \\ "//Pact-Assembler-Class: <your-plan-assember-class>//" which defines the plan assembler class. \\
 **Example manifest file:**
 <code>
 Manifest-Version: 1.0
@@ -20,14 +20,11 @@ If the plan assembler class is not described within the manifest, its fully qual
 
 The data for data sources must be specified as full paths. Data can be read from single files or directories. For more detail consult the Tutorial on [[WritePactProgram|How to write a Pact Program]].
 
-  * HDFS Path hdfs://host:port/path/to/data/in/hdfs
-  * Local Path (for local setup) file:///path/to/data/in/local/fs 
+  * HDFS Path hdfs:%%//%%host:port/path/to/data/in/hdfs
+  * Local Path (for local setup) file:%%///%%path/to/data/in/local/fs
 
 
-----
-
-
-===== The PACT Command Line Client =====
+====== The PACT Command Line Client ======
 
 The PACT command-line client features actions to submit, cancel, list, and get information about PACT programs. \\
 
@@ -109,10 +106,8 @@ The command-line client is configured in //./conf/pact-user.xml//. The configura
 The JobManager to which PACT programs are submitted is configured by specifying host and port in //./conf/nephele-user.xml//. \\
 Refer to the [[ConfigReference|Configuration Reference]] for details.
 
-----
 
-
-===== The PACT Web Interface =====
+====== The PACT Web Interface ======
 
 ==== Start the Web Interface ====
 To start the web interface execute:
@@ -179,16 +174,14 @@ The web interface is configured in //./conf/pact-user.xml//. Values like the ser
 The JobManager to which PACT programs are submitted is configured by specifying host and port in //./conf/nephele-user.xml//. \\
 Refer to the [[ConfigReference|Configuration Reference]] for details.
 
-----
 
-
-===== The PACT Client API (Embedded Client) =====
+====== The PACT Client API (Embedded Client) ======
 
 For executing Pact programs from Java source code, a simplified Client API is provided. The API makes it possible to submit PACT programs from within any Java application. Both the command line client and the web client internally use that API. It consists of the following two classes:
 
 **eu.stratosphere.pact.client.nephele.api.PactProgram**: This class wraps all PACT program related code. The class has to be instantiated with the path to the jar file and the arguments for the program.
 
-**eu.stratosphere.pact.client.nephele.api.Client**: The client class wraps all code related to sending a program to the Nephele job manager. The relevant method is //run(!PactProgram)// method which accepts a pact program as argument and sends that to the job manager. More methods are provided, which allow for example only compilation without submission, or submission of a pre-compiled plan.
+**eu.stratosphere.pact.client.nephele.api.Client**: The client class wraps all code related to sending a program to the Nephele job manager. The relevant method is //Client#run(PactProgram)// method which accepts a pact program as argument and sends that to the job manager. More methods are provided, which allow for example only compilation without submission, or submission of a pre-compiled plan.
 
 A minimal example for sending a readily packaged pact program to the job manager is:
 <code>
