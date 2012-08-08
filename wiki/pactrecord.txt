@@ -90,6 +90,20 @@ public void reduce(Iterator<PactRecord> records, Collector<PactRecord> out) {
 }
 </code>
 
+===== Cached Fields =====
+
+To save de-serialization effort, the Pact Record caches deserialized fields. That means a successive access to the fields (possibly in a succeeding function) may be a lot cheaper. The implication of that caching mechanism is that you must be careful modifying instances that you obtained from the record. In any case, any object may be reused across different function calls or records obtained from an iterator. The following example shows a possible error source:
+<code>
+public void map(PactRecord record, Collector<PactRecord> out) {
+	PactInteger i = record.getField(0, PactInteger.class); // deserialized the value and cached the object instance
+	System.out.println(i); // prints the original value
+	i.setValue(42); // sets the value to the object that is also cached
+
+	PactInteger k = record.getField(1, PactInteger.class); // returns the cached object
+	System.out.println(k); // prints the 42
+}
+</code>
+
 ===== Sparsity =====
 
 The record may have null fields between fields that are actually set. If a certain field is set, all yet unset fields before that field are considered //null//. IN the following example, fields 2 and 5 are set, while fields 1, 3, 4 are //null//.
