@@ -52,7 +52,7 @@ Mostly PACT stuff:
 [[pactrewriting]] -- not public / remove\\
 [[pactstrategies]] done\\
 [[advancedpactprogramming]] done\\
-[[writepactprogram]]\\
+[[writepactprogram]] done\\
 [[testpactprogram]]\\
 [[dataformats]] done\\
 [[executepactprogram]] done\\
