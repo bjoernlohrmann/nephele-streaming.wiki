@@ -61,11 +61,18 @@ The //Combining Sort// strategy is similar to the //Sort// strategy. However, in
 
 ==== Sort Merge ====
 
-The //Sort Merge// strategy operates on two inputs. Usually, both inputs are sorted by key and finally aligned by key (merged). The //Sort Merge// strategy comes in  multiple variations: //Sort Both Merge//, //Sort First Merge//, //Sort Second Merge//, and //Merge//. Those variations are applied if none, the second, the first, or both inputs are already sorted. The [[PactCompiler|PACT Compiler]] derives existence of the sorting property from existing properties (resulting from former sorts), Output Contracts, applied Shipping Strategies. \\
+The //Sort Merge// strategy operates on two inputs. Usually, both inputs are sorted by key and finally aligned by key (merged). The //Sort Merge// strategy comes in  multiple variations, depending on whether none, the second, the first, or both inputs are already sorted. The [[PactCompiler|PACT Compiler]] derives existence of the sorting property from existing properties (resulting from former sorts), Output Contracts, applied Shipping Strategies. \\
 
 The //Sort Merge// strategy is applied for:
   * //Match// tasks: When merging both inputs, all combinations of pairs with the same key from both inputs are built and passed to the //match()// method.
   * //CoGroup// tasks: When merging both inputs, all values that share the same key from both inputs are passed to the //coGroup()// method.
+
+==== Hybrid-Hash ====
+
+The //Hybrid Hash// strategy is a classical Hybrid Hash Join as in Relational Database Systems. It reads one input into a partitioned hash table and probes the other side against that hash table. If the hash table grows larger than the available memory, partitions are gradually spilled to disk and recursively hashed and joined.
+
+The strategy is used for:
+  * //Match// in most cases when no inputs are pre-sorted.
 
 ==== Block-Nested-Loops ====
 
