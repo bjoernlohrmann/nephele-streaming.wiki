@@ -1,10 +1,11 @@
 ====== Source Code Structure ======
 
 The source code of the Stratosphere project is structured in Maven modules. The project consists of four main modules:
+  * **build-tools:** Contains tools for building Eucalyptus images and other related tools.
   * **nephele:** Contains the source code of the Nephele system. Described in detail below.
   * **pact:** Contains the source code of the PACT components. Described in detail below.
+  * **sopremo:** Contains the source code of the Sopremo higher level language components.
   * **stratosphere-dist:** Meta-Module used for building and packaging, does also contain Stratosphere shell-scripts.
-  * **build-tools:** Contains tools for building Eucalyptus images and other related tools.
 
 In the following we describe the Maven modules of Nephele and PACT in detail. Both consist again of multiple Maven sub-modules.
 
@@ -95,4 +96,3 @@ Similar to Nephele, the PACT project also consists of multiple Maven modules:
     * A flexible, configurable test environment (incl. locally started HDFS and Nephele)
     * Test cases for individual PACTs (''eu.stratosphere.pact.test.contracts'').
     * Test cases for more complex jobs based on the examples in the pact-examples module (''eu.stratosphere.pact.test.pactPrograms'').
-
