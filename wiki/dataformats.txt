@@ -44,7 +44,7 @@ Note that the same instance of the input format is used for multiple splits, if 
 
 A simple change to the file input format is to create only one split per file. That is useful, if for example the data is encoded in a fashion that does not permit a read to start in the middle of the file. To enforce such split generation, simply override the split creation method as shown below:
 
-<code>
+<code java>
 public FileInputSplit[] createInputSplits(int minNumSplits) throws IOException {
 	final Path path = this.filePath;
 	final FileSystem fs = path.getFileSystem();
@@ -72,7 +72,7 @@ public FileInputSplit[] createInputSplits(int minNumSplits) throws IOException {
 
 You can easily create an input format that runs a data generator rather than reading the data with the help of the //[[https://github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-common/src/main/java/eu/stratosphere/pact/common/io/GenericInputFormat.java|eu.stratosphere.pact.common.io.GenericInputFormat]]//. It uses a generic input split type that holds no information except its partition number. The example below shows a minimal example:
 
-<code>
+<code java>
 public class GeneratorFormat extends GenericInputFormat
 {
 	private Random random;
