@@ -73,7 +73,7 @@ public void reduce(Iterator<PactRecord> records, Collector<PactRecord> out) {
 }
 </code>
 
-A more efficient version would be the version below. The code saves any unnecessary copying and, depending on a clever implementation of the //IntList//, code might run without ever instantiating an object inside the reduce function.
+A correct and also more efficient version would be the version below. The code saves any unnecessary copying and, depending on a clever implementation of the //IntList//, code might run without ever instantiating an object inside the reduce function.
 
 <code java>
 private final IntList list = new IntList();
@@ -88,7 +88,7 @@ public void reduce(Iterator<PactRecord> records, Collector<PactRecord> out) {
 
 	// do something with the list
 }
-<code>
+</code>
 
 ===== Sparsity =====
 
