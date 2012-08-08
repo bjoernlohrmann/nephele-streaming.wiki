@@ -44,7 +44,7 @@ Mostly PACT stuff:
 
 [[pact]] done\\
 [[pactcompiler]]\\
-[[pactexamples]]\\
+[[pactexamples]] done\\
 [[pactmemorymanagement]]\\
 [[pactmodule]]\\
 [[pactoptimization]]\\
