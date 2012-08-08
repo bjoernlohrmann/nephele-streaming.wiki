@@ -50,7 +50,7 @@ Mostly PACT stuff:
 [[pactoptimization]]\\
 [[pactpm]] done\\
 [[pactrewriting]]\\
-[[pactstrategies]]\\
+[[pactstrategies]] done\\
 [[advancedpactprogramming]] done\\
 [[writepactprogram]]\\
 [[testpactprogram]]\\
