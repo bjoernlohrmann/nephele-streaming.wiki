@@ -18,7 +18,7 @@ The figure above shows how the algorithm works to achieve that:
 
 ===== PACT Program =====
 
-The triangle enumeration example PACT program is implemented in the following Java class: [[source:/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/graph/EnumTriangles.java|eu.stratosphere.pact.example.graph.EnumTriangles.java]] in the pact-examples module.
+The triangle enumeration example PACT program is implemented in the following Java class: [[https://github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/graph/EnumTriangles.java|eu.stratosphere.pact.example.graph.EnumTriangles.java]] in the pact-examples module.
 
 {{triangleEnum_pactProgram.png?600}}
 
@@ -27,7 +27,6 @@ The triangle enumeration example PACT program is implemented in the following Ja
   - The Match contract builds triads by combining all edges that share the same smaller node. Since both inputs of the Match originate from the same contract (Map), the Match is essentially a self-Match. A triad is build by combining both input edges, given that both edges are distinct. In order to avoid duplicate triads, the first edge must be lexicographically smaller than the second edge. The output key-value-pair is built as follows: The key is set to the missing edge of the triad. The lexicographically smaller node becomes the first part of the edge, the greater one the second part. The value is the complete triad (the two edges that the triad consists of).
   - The Match contract takes all generated triads and all original edges as input. Both input keys are edges //(A-B), A<B//. The key of the triad input is the missing edge, the key of the original edge input are the edges themselves. Therefore, Match closes all triads for which a closing edge exists in the original edge set.
   - Finally, a DataSink contract writes out all triangles.
-
 ===== Program Arguments =====
 
 Three arguments must be provided to the ''getPlan()'' method of the example job:
