@@ -16,7 +16,7 @@ The analysis task computes the ranking information of all documents that contain
 
 The weblog analysis example PACT program is implemented in the following Java class: [[source:/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/relational/WebLogAnalysis.java|eu.stratosphere.pact.example.relational.WebLogAnalysis.java]] in the pact-examples module.
 
-[[[Image(weblog_pactProgram.png)]]]
+{{weblog_pactProgram.png}}
 
   - Each relation is read by a separate DataSource contract. Each line is converted into a key-value-pair.
   - The local predicates on each relation are applied by a Map contract.
