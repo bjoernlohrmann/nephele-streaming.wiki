@@ -76,7 +76,7 @@ For developers:
 
 [[sourcecodestructure]] done\\
 [[systemarchitecture]] done\\
-[[testconfiguration]] internal and only draft -- remove\\
+[[testconfiguration]] internal and only draft -- DELETED\\
 
 (Astrid Rheinländer + student Jörg)
 
