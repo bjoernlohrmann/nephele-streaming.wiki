@@ -61,11 +61,11 @@ Examples:
 
 (Rico Bergmann)
 
-[[a2aspexample]]\\
-[[kmeansexample]]\\
-[[tpch-q3example]]\\
-[[triangleexample]]\\
-[[weblogexample]]\\
+[[a2aspexample]] done\\
+[[kmeansexample]] done\\
+[[tpch-q3example]] done\\
+[[triangleexample]] done\\
+[[weblogexample]] done\\
 
 (Mathias Peters)
 
