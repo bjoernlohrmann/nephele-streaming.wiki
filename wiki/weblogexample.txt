@@ -14,7 +14,7 @@ The analysis task computes the ranking information of all documents that contain
 
 ===== PACT Program =====
 
-The weblog analysis example PACT program is implemented in the following Java class: [[source:/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/relational/WebLogAnalysis.java|eu.stratosphere.pact.example.relational.WebLogAnalysis.java]] in the pact-examples module.
+The weblog analysis example PACT program is implemented in the following Java class: [[https://github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/relational/WebLogAnalysis.java|eu.stratosphere.pact.example.relational.WebLogAnalysis.java]] in the pact-examples module.
 
 {{weblog_pactProgram.png}}
 
@@ -23,7 +23,6 @@ The weblog analysis example PACT program is implemented in the following Java cl
   - The Match contract performs the equality join between the docs and ranks relations.
   - The anti join between the (docs JOIN ranks) and visits relations is performed by the CoGroup contract. Tuples of the ranks relation are forwarded if no tuple of the visits relation has the same key (url).
   - The result is written by the final DataSink contract.
-
 ===== Program Arguments =====
 
 Five arguments must be provided to the ''getPlan()'' method of the example job:
