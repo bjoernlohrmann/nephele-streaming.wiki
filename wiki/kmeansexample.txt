@@ -23,7 +23,7 @@ A detailed discussion of the K-Means clustering algorithm can be found here: [[h
 ===== PACT Program =====
 
 The example PACT program implements one iteration step (steps 2,3, and 4) of the k-means algorithm.
-The implementation resides in the following Java class: [[source:/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/datamining/KMeansIteration.java|eu.stratosphere.pact.example.datamining.KMeansIteration.java]] in the pact-examples module.
+The implementation resides in the following Java class: [[https://github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/datamining/KMeansIteration.java|eu.stratosphere.pact.example.datamining.KMeansIteration.java]] in the pact-examples module.
 All required classes (data types, data formats, PACT stubs, etc.) are contained in this class as static inline classes.
 
 The PACT program that implements the k-means iteration is shown in the figure below. The implementation follows the same steps as presented above. We discuss the program top-down in "flow direction" of the data.
@@ -42,7 +42,6 @@ The PACT program that implements the k-means iteration is shown in the figure be
 {{k-means_pactProgram.png}}
 
 As already mentioned, the PACT program only covers steps 2, 3, and 4. The evaluation of the termination criterion and the iterative call of the PACT program can be done by an external control program.
-
 ===== Program Arguments =====
 
 Four arguments must be provided to the ''getPlan()'' method of the example job:
