@@ -16,15 +16,14 @@ A detailed description of the implementation of the WordCount algorithm for Hado
 
 ===== PACT Program =====
 
-The [[source:/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/wordcount/WordCount.java|example PACT program]] implements the above described algorithm.
+The [[https://github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/wordcount/WordCount.java | example PACT program]] implements the above described algorithm.
 
   - The PACT program starts with an input data source. The DataSourceContract produces a list of key-value pairs. Each line of the input file becomes a value. The key is not used here and hence set to ''NULL''.
   - The Map PACT is used to split each line into single words. The user code tokenizes the line by whitespaces (''' ''', '''\t''', ...) into single words. Each word is emitted in an independent key-value pair, where the key is the word itself and the value is an Integer "1". 
   - The Reduce PACT implements the reduce and combine methods. The ReduceStub is annotated with ''@Combinable'' to use the combine method. The combine method computes partial sums over the "1"-values emitted by the Map contract, the reduce method sums these partial sums and obtains the final count for each word.
   - The final DataSink contract writes the results back.
 
-[[[Image(wordcount_pactProgram.png,|440px)]]]
-
+{{wiki:wordcount_pactProgram.png?440}}
 ===== Program Arguments =====
 
 Three arguments must be provided to the ''getPlan()'' method of the example job:
