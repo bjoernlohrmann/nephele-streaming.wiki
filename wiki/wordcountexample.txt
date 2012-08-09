@@ -1,7 +1,7 @@
 ====== WordCount ======
 
 Counting words is the classic example to introduce parallelized data processing with MapReduce. It demonstrates how the frequencies of words in a document collection are computed. \\
-The source code of this example can be found [[source:/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/wordcount/WordCount.java|here]].
+The source code of this example can be found [[https://github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/wordcount/WordCount.java|here]].
 
 ===== Algorithm description =====
 
@@ -43,5 +43,4 @@ wget -O ~/hamlet.txt http:%%//%%www.gutenberg.org/cache/epub/1787/pg1787.txt
 </code>
 
 will download Hamlet and put the text into a file called ''hamlet.txt'' in your home directory.
-
 
