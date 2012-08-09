@@ -47,9 +47,9 @@ Mostly PACT stuff:
 [[pactexamples]] done\\
 [[pactmemorymanagement]] done\\
 [[pactmodule]] -- SOPREMO \\
-[[pactoptimization]] -- not public / remove\\
+[[pactoptimization]] -- not public / DELETED\\
 [[pactpm]] done\\
-[[pactrewriting]] -- not public / remove\\
+[[pactrewriting]] -- not public / DELETED\\
 [[pactstrategies]] done\\
 [[advancedpactprogramming]] done\\
 [[writepactprogram]] done\\
