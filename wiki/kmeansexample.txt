@@ -40,7 +40,7 @@ The PACT program that implements the k-means iteration is shown in the figure be
 
   * Finally, the DataSink (new ClusterCenters) writes the results back into the HDFS.
 
-[[[Image(k-means_pactProgram.png)]]]
+{{k-means_pactProgram.png}}
 
 As already mentioned, the PACT program only covers steps 2, 3, and 4. The evaluation of the termination criterion and the iterative call of the PACT program can be done by an external control program.
 
