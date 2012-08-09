@@ -32,7 +32,7 @@ For this example job, four arguments must be provided to the ''getPlan()'' metho
 See //!ExecutePactProgram// or details on how to specify paths for Nephele.
 
 ===== Data Generation =====
-The TPC-H benchmark suite provides a data generator tool (DBGEN) for generating sample input data (see http:%%//%%www.tpc.org/tpch/). To use it together with PACT, take the following steps: 
+The TPC-H benchmark suite provides a data generator tool (DBGEN) for generating sample input data (see http://www.tpc.org/tpch/). To use it together with PACT, take the following steps: 
 
   - Download and unpack DBGEN
   - Make a copy of //makefile.suite// called //Makefile// and perform the following changes:
