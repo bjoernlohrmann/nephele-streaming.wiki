@@ -17,7 +17,7 @@ The algorithm operates in five steps (see figure below):
  5. Check Termination Criterion: There are multiple different termination criteria such as a fixed number of iterations, a limit on the average distance the cluster centers have moved, or a combination of both. \\
     If the termination criteria was met, the algorithm terminates. Otherwise, it goes back to step 2 and uses the new cluster centers as input.
 
-[[[Image(k-means_taskDescription.png)]]]
+{{wiki:k-means_taskDescription.png}}
 
 A detailed discussion of the K-Means clustering algorithm can be found here: http:%%//%%en.wikipedia.org/wiki/K-means_clustering
 
