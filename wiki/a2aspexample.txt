@@ -43,7 +43,7 @@ Assuming that I(k) is the set of the shortest paths in the k-th iteration.
 ===== PACT Program =====
 
 The example PACT program implements one iteration step of the all pairs shortest path algorithm. \\
-The implementation resides in the following Java class: [[source:/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/graph/PairwiseSP.java|eu.stratosphere.pact.example.graph.PairwiseSP.java]] in the pact-examples module.
+The implementation resides in the following Java class: [[https://github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/graph/PairwiseSP.java|eu.stratosphere.pact.example.graph.PairwiseSP.java]] in the pact-examples module.
 
 {{wiki:all2all_sp_pactProgram.png?600px}}
 
@@ -52,7 +52,6 @@ The implementation resides in the following Java class: [[source:/pact/pact-exam
   - The outputs of both Map contracts are fed into the following Match contract. The Match concatenates all two paths if the start vertex of one path is the end vertex of the other one. The key of the output key-value pair is built from the newly constructed paths' from- and to-vertex. The value is the detailed information of the new path including the updated length and hop-list. 
   - The CoGroup contract operates on the output set of the Match (recently combined paths) and the original (incoming) paths. The emitted set contains the shortest path (with minimal length) between each pair of from-vertex and to-vertex.
   - Finally, a DataSink contract writes the data into the HDFS for the next iteration.
-
 ===== Program Arguments =====
 
 Four arguments must be provided to the ''getPlan()'' method of the example job:
