@@ -12,7 +12,7 @@ The WordCount algorithm works as follows:
   - Each word is paired with a partial count of "1".
   - All pairs are grouped by the word and the total group count is computed by summing up partial counts.
 
-A detailed description of the implementation of the WordCount algorithm for Hadoop MapReduce can be found at [[http:%%//%%hadoop.apache.org/common/docs/r0.20.2/mapred_tutorial.html#Example%3A+WordCount+v1.0|Hadoop's Map/Reduce Tutorial]].
+A detailed description of the implementation of the WordCount algorithm for Hadoop MapReduce can be found at [[http://hadoop.apache.org/common/docs/r0.20.2/mapred_tutorial.html#Example%3A+WordCount+v1.0|Hadoop's Map/Reduce Tutorial]].
 
 ===== PACT Program =====
 
