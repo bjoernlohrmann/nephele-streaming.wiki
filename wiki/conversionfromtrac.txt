@@ -67,10 +67,10 @@ Examples:
 [[triangleexample]] done\\
 [[weblogexample]] done\\
 
-(Mathias Peters)
+(Aljoscha Krettek)
 
-[[wordcountexample]]\\
-[[textmining]]\\
+[[wordcountexample]] done\\
+[[textmining]] done\\
 
 For developers:
 
