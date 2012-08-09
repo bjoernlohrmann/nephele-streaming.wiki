@@ -10,7 +10,7 @@ The picture below gives the schema of the the data to be analyzed and the corres
   * Visits (IP address, URL, date, advertising revenue, ...)
 The analysis task computes the ranking information of all documents that contain a certain set of keywords, have at least a certain rank, and have not been visited in a certain year.
 
-[[[Image(weblog_taskDescription.png)]]]
+{{weblog_taskDescription.png}}
 
 ===== PACT Program =====
 
