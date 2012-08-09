@@ -58,5 +58,5 @@ Please consult the in-line JavaDocs for further information on the generator.
 
 ==== Distributed Generator ====
 
-For generating larger data sets in a distributed environment, you can use a generator provided by [[http:%%//%%database.cs.brown.edu/projects/mapreduce-vs-dbms/|Brown University]] (see Section "Analysis Benchmarks Data Sets").
+For generating larger data sets in a distributed environment, you can use a generator provided by [[http://database.cs.brown.edu/projects/mapreduce-vs-dbms/|Brown University]] (see Section "Analysis Benchmarks Data Sets").
 
