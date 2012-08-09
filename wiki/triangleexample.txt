@@ -8,7 +8,7 @@ A MapReduce variant of this task was published by J. Cohen in "Graph Twiddling i
 
 The goal of the triangle enumeration algorithm is to identify all triples of nodes, which are pair-wise connected with each other. \\
 
-[[[Image(triangleEnum_taskDescription.png)]]]
+{{triangleEnum_taskDescription.png}}
 
 The figure above shows how the algorithm works to achieve that:
   - The algorithms receives as input the edge set of an undirected graph.
