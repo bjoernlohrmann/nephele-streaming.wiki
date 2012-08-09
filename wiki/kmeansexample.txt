@@ -1,7 +1,6 @@
 ====== K-Means Iteration ======
 
-The source code of this example can be found [[source:/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/datamining/KMeansIteration.java|here]].
-
+The source code of this example can be found [[https://github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/datamining/KMeansIteration.java|here]].
 ===== Task description =====
 
 The k-means cluster algorithm is a well-known algorithm to group data points in to clusters of similar points. 
