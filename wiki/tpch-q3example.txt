@@ -9,7 +9,7 @@ The picture below shows the schema of the data to be analyzed and the correspond
 {{tpch3_taskDescription.2.png}}
 
 ===== PACT Program =====
-The example PACT program implements the SQL Query given above in the Java class [[source:/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/relational/TPCHQuery3.java|eu.stratosphere.pact.example.relational.TPCHQuery3]] in the pact-examples module. 
+The example PACT program implements the SQL Query given above in the Java class [[https://github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/relational/TPCHQuery3.java|eu.stratosphere.pact.example.relational.TPCHQuery3]] in the pact-examples module. 
 
 {{tpch3_pactProgram.2.png}}
 
@@ -20,7 +20,6 @@ The example PACT program implements the SQL Query given above in the Java class 
   - The join is realized in a //Match// contract. The join condition (i.e., equality of orderkey attributes) is ensured by //Match//. Hence, the user code only concatenates the attributes of both tuples and builds a new key by concatenating orderkey and shippriority. The new key is a super key of the input key. Therefore, a //!SuperKey// Output Contract is attached.
   - The //Reduce// step realizes the grouping by orderkey and shippriority and calculates the sum on the extended price. Partial sums are calculated in the combine step.
   - The result is written back to a data sink.
-
 ===== Program Arguments =====
 
 For this example job, four arguments must be provided to the ''getPlan()'' method. Namely:
