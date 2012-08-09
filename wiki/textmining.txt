@@ -1,9 +1,9 @@
 ====== Examples ======
 
-[[[Image(SimpleTmPipeline.jpg)]]] 
+{{wiki:SimpleTmPipeline.jpg}}
 
 
-[[[Image(AdvancedTmPipeline.jpg)]]] 
+{{wiki:AdvancedTmPipeline.jpg}}
 
 
-[[[Image(ComplexTmPipeline.jpg)]]]
+{wiki:ComplexTmPipeline.jpg}}
