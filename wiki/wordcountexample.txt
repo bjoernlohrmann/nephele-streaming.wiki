@@ -38,7 +38,7 @@ See [[ExecutePactProgram|here]] for details on how to specify paths for Nephele.
 Any plain text file can be used as input for the the WordCount example. If you do not have a text file at hand, you can download some literature from the [[http://www.gutenberg.org|Gutenberg Project]]. For example
 <code>
 
-wget -O ~/hamlet.txt http:%%//%%www.gutenberg.org/cache/epub/1787/pg1787.txt
+wget -O ~/hamlet.txt http://www.gutenberg.org/cache/epub/1787/pg1787.txt
 </code>
 
 will download Hamlet and put the text into a file called ''hamlet.txt'' in your home directory.
