@@ -4,29 +4,11 @@
 
 You have two options to get the Stratosphere source code. Either you download the source code bundle of the latest release or you check out the most recently published revision from the public GIT repository.
 
-==== Latest Revision ====
+==== Latest Release ====
 
   * Check out last release from public GIT repository. Unfortunately, our SSL certificate does not have a valid signature chain at the moment. You have to disable GIT's check for that.
 <code>
 git clone git://github.com/stratosphere-eu/stratosphere.git
-</code>
-
-
-==== Lastest Release ====
-
-  * Download source code distribution of current release from [[http://www.stratosphere.eu/downloads|Downloads]].
-  * Unpack the source code archive
-    * TAR archives:
-<code>
-
-tar xvfz stratosphere-0.1.1-src.tar.gz
-</code>
-
- **OR**
-    * ZIP archive:
-<code>
-
-unzip stratosphere-0.1.1-src.zip
 </code>
 
 
@@ -47,7 +29,7 @@ mvn -DskipTests clean package
 The build resides in 
 <code>
 
-./stratosphere-dist/target/stratosphere-dist-0.1-stratosphere-bin/stratosphere-0.1.1
-./stratosphere-dist/target/stratosphere-dist-0.1-stratosphere-bin/stratosphere-0.1.1.zip
-./stratosphere-dist/target/stratosphere-dist-0.1-stratosphere-bin/stratosphere-0.1.1.tar.gz
+./stratosphere-dist/target/stratosphere-dist-0.1-stratosphere-bin/stratosphere-0.1.2
+./stratosphere-dist/target/stratosphere-dist-0.1-stratosphere-bin/stratosphere-0.1.2.zip
+./stratosphere-dist/target/stratosphere-dist-0.1-stratosphere-bin/stratosphere-0.1.2.tar.gz
 </code>
