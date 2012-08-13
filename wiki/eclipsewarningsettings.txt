@@ -38,52 +38,52 @@
 |Interface method conflicts with protected 'Object' method:|Warning| |
 ^ Deprecated and restricted API^
 |Deprecated API:|Warning| |
-|   Signal use of deprecated API inside deprecated code|Off| |
-|   Signal overriding or implementing deprecated method|Off| |
+|Signal use of deprecated API inside deprecated code|Off| |
+|Signal overriding or implementing deprecated method|Off| |
 |Forbidden reference (access rules):|Error| |
 |Discouraged reference (access rules):|Warning| |
 ^ Unnecessary code^
 |Local variable is never read:|Warning| |
-|Parameter is never read:^ Warning|More concise APIs in my experience|
-|   Ignore in overriding and implementing methods^ On| |
-|   Ignore parameters documented with '@param' tag^ On| |
+|Parameter is never read: Warning|More concise APIs in my experience|
+|Ignore in overriding and implementing methods |On| |
+|Ignore parameters documented with '@param' tag |On| |
 |Unused import:|Warning| |
 |Unused local or private member:|Warning| |
 |Redundant null check:^ Warning| |
-|Unnecessary else statement:^ Warning|More consice code|
-|Unnecessary cast or 'instanceof' operation:^ Warning| |
-|Unnecessary declaration of thrown checked exception:^ Warning| |
-|   Ignore overriding and implementing methods^ On| |
-|   Ignore exceptions documented with '@throws' or '@exception' tags^ On| |
-|   Ignore 'Exception' and 'Throwable'^ On| |
-|Unused break/continue label:^ Warning| |
+|Unnecessary else statement:| Warning|More consice code|
+|Unnecessary cast or 'instanceof' operation:| Warning| |
+|Unnecessary declaration of thrown checked exception:| Warning| |
+|Ignore overriding and implementing methods| On| |
+|Ignore exceptions documented with '@throws' or '@exception' tags| On| |
+|Ignore 'Exception' and 'Throwable'| On| |
+|Unused break/continue label:| Warning| |
 |Redundant super interface:|Ignore| |
 ^ Generic types^
 |Unchecked generic type operation|Warning| |
 |Usage of a raw type|Warning| |
 |Generic type parameter declared with a final type bound|Warning| |
 ^ Annotations^
-|Missing '@Override' annotation^ Warning| |
-|  Include implementations of interface methods (1.6 or higher)|On| |
+|Missing '@Override' annotation| Warning| |
+|Include implementations of interface methods (1.6 or higher)|On| |
 |Missing '@Deprecated' annotation^ Warning| |
 |Annotation is used as super interface|Warning| |
 |Unhandled token in '@!SuppressWarnings'|Warning| |
-|  Enable '@!SuppressWarnings' annotations|On| |
-|Unused '@!SuppressWarnings' token^ Warning| |
-|   Suppress optional errors with '@!SuppressWarnings'^ On| |
+|Enable '@!SuppressWarnings' annotations|On| |
+|Unused '@!SuppressWarnings' token| Warning| |
+|Suppress optional errors with '@!SuppressWarnings'| On| |
 
 ===== Javadoc =====
 |Setting|Value|Comment|
 |Process Javadoc comments (includes search and refactoring)|On| |
-|Malformed Javadoc comments^ Protected| |
-|   Only consider members as visible as|Public| |
-|   Validate tag arguments (@param, @throws, @exception, @see, @link)|Off| |
-|     Report non visible references^ On| |
-|     Report deprecated references|Off| |
+|Malformed Javadoc comments| Protected| |
+|Only consider members as visible as|Public| |
+|Validate tag arguments (@param, @throws, @exception, @see, @link)|Off| |
+|Report non visible references| On| |
+|Report deprecated references|Off| |
 |Missing tag descriptions|'Validate @return tags'| |
 |Missing Javadoc tags|Ignore| |
-|   Only consider members as visible as^ Protected| |
-|   Check overriding and implementing methods^ On| |
+|Only consider members as visible as| Protected| |
+|Check overriding and implementing methods| On| |
 |Missing Javadoc comments|Ignore| |
-|   Only consider members as visible as^ Protected| |
-|   Check overriding and implementing methods^ On| |
+|Only consider members as visible as| Protected| |
+|Check overriding and implementing methods| On| |
