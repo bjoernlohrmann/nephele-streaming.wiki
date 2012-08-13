@@ -88,7 +88,7 @@ For developers:
 [[codingguidelines]]--done\\
 [[eclipseimport]]\\
 [[eclipsewarningsettings]]\\
-[[gitworkflow]]\\
+[[gitworkflow]]--done\\
 
 Sopremo:
 
