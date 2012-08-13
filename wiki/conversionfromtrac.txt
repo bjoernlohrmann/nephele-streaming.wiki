@@ -84,7 +84,7 @@ For developers:
 [[testthesystem]]--done\\
 [[unittests]]--done\\
 [[antdeployment]]--done\\
-[[buildthesystem]]\\
+[[buildthesystem]]--done\\
 [[codingguidelines]]--done\\
 [[eclipseimport]]\\
 [[eclipsewarningsettings]]\\
