@@ -86,8 +86,8 @@ For developers:
 [[antdeployment]]--done\\
 [[buildthesystem]]--done\\
 [[codingguidelines]]--done\\
-[[eclipseimport]]\\
-[[eclipsewarningsettings]]\\
+[[eclipseimport]]--done\\
+[[eclipsewarningsettings]]--done\\
 [[gitworkflow]]--done\\
 
 Sopremo:
