@@ -2,11 +2,7 @@
 
 ===== Get the Source Code =====
 
-You have two options to get the Stratosphere source code. Either you download the source code bundle of the latest release or you check out the most recently published revision from the public GIT repository.
-
-==== Latest Release ====
-
-  * Check out last release from public GIT repository. Unfortunately, our SSL certificate does not have a valid signature chain at the moment. You have to disable GIT's check for that.
+The latest source code is available in our Git repository. Unfortunately, our SSL certificate does not have a valid signature chain at the moment. You have to disable GIT's check for that. To check out the code execute: 
 <code>
 git clone git://github.com/stratosphere-eu/stratosphere.git
 </code>
