@@ -29,7 +29,7 @@ mvn -DskipTests clean package
 The build resides in 
 <code>
 
-./stratosphere-dist/target/stratosphere-dist-0.1-stratosphere-bin/stratosphere-0.1.2
-./stratosphere-dist/target/stratosphere-dist-0.1-stratosphere-bin/stratosphere-0.1.2.zip
-./stratosphere-dist/target/stratosphere-dist-0.1-stratosphere-bin/stratosphere-0.1.2.tar.gz
+./stratosphere-dist/target/stratosphere-dist-0.2-stratosphere-bin/stratosphere-0.2
+./stratosphere-dist/target/stratosphere-dist-0.2-stratosphere-bin/stratosphere-0.2.zip
+./stratosphere-dist/target/stratosphere-dist-0.2-stratosphere-bin/stratosphere-0.2.tar.gz
 </code>
