@@ -49,7 +49,7 @@
 |Ignore parameters documented with '@param' tag |On| |
 |Unused import:|Warning| |
 |Unused local or private member:|Warning| |
-|Redundant null check:^ Warning| |
+|Redundant null check:| Warning| |
 |Unnecessary else statement:| Warning|More consice code|
 |Unnecessary cast or 'instanceof' operation:| Warning| |
 |Unnecessary declaration of thrown checked exception:| Warning| |
@@ -65,7 +65,7 @@
 ^ Annotations^
 |Missing '@Override' annotation| Warning| |
 |Include implementations of interface methods (1.6 or higher)|On| |
-|Missing '@Deprecated' annotation^ Warning| |
+|Missing '@Deprecated' annotation| Warning| |
 |Annotation is used as super interface|Warning| |
 |Unhandled token in '@!SuppressWarnings'|Warning| |
 |Enable '@!SuppressWarnings' annotations|On| |
