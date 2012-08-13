@@ -88,8 +88,11 @@ User code annotation are optional in the PACT programming model. They allow the 
 
 == Constant Fields ==
 
-The constant fields annotation marks fields that have not been modified by the user code function. Pact provides also a all-constant-except annotation, that indicates which fields the user function modifies. 
-In case of binary second-order functions such as Cross, Match, and CoGroup, the user can specify one annotation per input. 
+The **Constant Fields** annotation marks fields that are not modified by the user code function. Note that for every input record a constant field may not change its content and position in any output record! In case of binary second-order functions such as Cross, Match, and CoGroup, the user can specify one annotation per input.
+
+== Constant Fields Except ==
+
+The **Constant Fields Except** annotation is inverse to the **Constant Fields** annotation. It annotates all fields which might be modified by the annotated user-function, hence the optimizer considers **any not annotated field as constant**. This annotation should be used very carefully! Again, for binary second-order functions (Cross, Match, CoGroup), one annotation per input can be defined. Note that either the Constant Fields or the Constant Fields Except annotation may be used for an input.
 
 ===== PACT Programs =====
 
