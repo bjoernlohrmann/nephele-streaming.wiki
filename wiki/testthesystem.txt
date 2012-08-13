@@ -4,7 +4,7 @@
 
 ===== Overview - How it works =====
 
-The drive for efficiency and cost reduction is rapdily transforming the shape and nature of the software industry. Modern software engineering methodologies - e.g. agile development - are based on iterative and incremental development. For example, in **test-driven development** (TDD) the developer first writes an automated test cast (unit-test) that defines the desired contract or specification of a function, then encodes the actual function code to pass that test. Inspired by the context of TDD, we designed and implemented the means for effective unit-testing with respect to:
+Modern software engineering methodologies are based on iterative and incremental development. In **test-driven development** (TDD) the developer first writes an automated test case (unit-test) that defines the desired contract or specification of a function, then encodes the actual function code to pass that test. Inspired by the context of TDD, we designed and implemented the means for effective unit-testing with respect to:
 
   * Isolation/Encapsulation: Mockups and HDFS / Nephele "local modes" ("almost" isolating code)
   * External configuration: Tests are parameterized by external files (development or release builds)
@@ -13,44 +13,26 @@ The drive for efficiency and cost reduction is rapdily transforming the shape an
 
 A user-defined **Test-Case** extends the provided TestBase class which in turn is based on JUnit. The TestBase class acts as a "facade" and mainly reads the configuration, initialized a ClusterProdiver instance and runs the test case. 
 
-The central component **ClusterProvider** provides encapsulated access to two crucial components: the filesystem (normally HDFS) and the job execution engine (Nephele). Each component can be configured to run in different modes - following the intuition of the well-known "strategy pattern" we call these configurations "strategies". The following strategies are supported at the time of this writing:
+The central component **ClusterProvider** provides encapsulated access to two crucial components of an execution environment: the filesystem (local or HDFS) and the job execution engine (Nephele). Each component can be configured to run in different execution modes. The following execution modes are supported:
 
-  - FileSystem
-    - local: writes files to native file system (bypassing HDFS)
-    - mini: writes files to a local HDFS file system (single-node HDFS)
-    - external: writes files to a distributed HDFS file system (distributed HDFS)
-  - Nephele
-    - local: executes jobs on local jobmanager and multiple tasktrackers (sinlge JVM)
-    - distributed: executes jobs on a distributed setup (multiple JVMs)
-
-To ease the **Configuration**, we separated the settings into 
-
-  - cluster profiles which specify the parameterized strategies and
-  - test configurations intializing a test class with a set of pre-defined cluster profiles. 
-
-Configurations are stored as *.properties files and thus can be easily overwritten (e.g. by maven).
-
-
-===== Strategies - Local/Distributed Execution =====
-
-We provide a set of specialized strategies for the FileSystem and Nephele component. Keep in mind that strategies cannot be mixed arbitrarily, e.g. running the FileSystem in mini/single-node mode and Nephele in a distributed setup will fail.
-
-  - FileSystem
-    - local: writes files to native file system (bypassing HDFS)
-    - mini: writes files to a local HDFS file system (single-node HDFS)
-    - external: writes files to a distributed HDFS file system (distributed HDFS)
-  - Nephele
-    - local: executes jobs on local JobManager and multiple [[[TaskManager|TaskManagers]]] (single JVM)
-    - distributed: executes jobs on a distributed setup (multiple JVMs)
+  * Filesystem
+    * local: writes files to native file system (bypassing HDFS)
+    * external HDFS: reads and writes files from/to a running (distributed) HDFS
+  * Nephele
+    * local: starts a jobmanager and a tasktrackers locally within a single JVM and runs the test on them.
+    * distributed: connects to a running (distributed) Nephele setup (jobmanager + taskmanager(s)) and runs the test on it.
 
 ===== Configuration - Cluster/Test =====
 
-Test configurations are defined in external property files. As a beneficial side effect, the configuration can be replaced (e.g. by maven depending on the current build profile) without modifying the underlying source-code. The test configuration is twofold and specified by 
-  * one or more cluster configurations which define the FileSystem and Nephele strategies and 
-  * test configurations which associate a user-defined test-class with one or more cluster profiles.
+To ease the **Configuration**, we separated the settings into 
 
-The test configuration consists of:
-  * Cluster configuration -> classpath "ClusterConfigs/_config_name_", directory can contain multiple configurations 
+  * cluster profiles which specify execution environments (Filesystem + Nephele), and
+  * test configurations which initialize a test class with a set of pre-defined cluster profiles. 
+
+Configurations are stored as *.properties files and thus can be easily overwritten (e.g. by maven depending on the current build profile) without modifying the underlying source-code. Note that execution modes cannot be mixed arbitrarily, e.g., running the filesystem in local mode and Nephele in a distributed setup will fail.
+
+The property files of the test configuration are located at:
+  * Cluster profile -> classpath "ClusterConfigs/_config_name_", directory can contain multiple configurations 
   * Test configuration -> classpath "TestConfigs/_package_name_", a test can be associated with multiple cluster configurations
 
 Exemplary, the following configuration specifies the setting for the set of unit-tests defined in package 'eu.stratosphere.pact.test.contracts'.
@@ -76,7 +58,7 @@ ReduceTest=local1TM
 
 ===== Skeleton - TestBase =====
 
-To simplify matters, the abstract base class "TestBase" consolidates the previously described functionality and provides means to externalize test-case specific configurations.  
+The abstract base class "TestBase" consolidates the previously described functionality and provides means to externalize test-case specific configurations.  
 
 <code java>
 public abstract class TestBase extends TestCase
@@ -92,12 +74,12 @@ public abstract class TestBase extends TestCase
 
 Essentially, the "TestBase" class performs the following four steps:
 
-   - Initialize the configured ClusterProvider (!FileSystem / JobManager)
+   - Initialize the configured ClusterProvider (Filesystem + Nephele)
    - Invoke preSubmit()
-   - Get the user-defined job-graph and submit a job
+   - Obtain the user-defined JobGraph and submit the job
    - Invoke postSubmit()
 
-Hence, the user-defined test case has to override the stubs **"preSubmit"**, **"getJobGraph"**, and **"postSubmit"**.
+Hence, the user-defined test case has to override the stub methods **"preSubmit"**, **"getJobGraph"**, and **"postSubmit"**.
 
 If the same test should be executed with different parameters, additional steps are required:
   - Annotate the test-class with '@RunWith(Parameterized.class)'
@@ -125,12 +107,12 @@ In detail, the test mechanism performs the following steps:
 
 ===== Quickstart - Writing a Test Case =====
 
-When writing your first test case you will pursue one of two paths based on your requirements at hand. If you don't want to run a test-case multiple times with different configurations or parameters, then follow the steps described in "single configuration". However, in some cases it makes sense to run the same test code with different parameters (e.g. different job config settings).
+When writing your first test case you will pursue one of two paths based on your requirements. If it is sufficient to run the test-case once, follow the steps described in "single configuration". If you need to run the test-case multiple times with varying parameters, follow the multiple configurations description.
 
 Single configuration:
 
   - Create a test class which extends "TestBase"
-  -  Override "preSubmit", "getJobGraph" and "postSubmit"
+  - Override "preSubmit", "getJobGraph" and "postSubmit"
   - Define a cluster configuration and place it into the class-path folder "ClusterConfigs"
   - Define a test configuration and place it into the class-path folder "TestConfigs"
 
@@ -149,7 +131,7 @@ The following WordCount example reads a string and counts how often words occur.
 
 Note, that the WordCountTest class is annotated with @RunWith(Parameterized.class) which tells JUnit to instantiate the test-case for each user-provided configuration. Therefore, the user has to define a method which returns a set of configurations - in our case this method is called "getConfigurations()" and uniquely identified by the @Parameters annotation. The method returns 5 configurations where each of them overrides the "WordCountTest#!NoSubtasks" parameter with a specific value.
 
-Further, the test configuration "WordCountTest=local1TM" assigns the "local1TM" cluster profile to our WordCountTest class. Thus, JUnit will instantiate the WordCountTest five times. Remember that the cartesian product of associated cluster profiles and the configurations returned by "getConfigurations()" is formed; the test configuration "WordCountTest=local1TM,local2TM,local3TM" would result in 15 WordCountTest instances.
+Further, the test configuration "WordCountTest=local1TM" assigns the "local1TM" cluster profile to our WordCountTest class. Thus, JUnit will instantiate the WordCountTest five times. Remember that the Cartesian product of associated cluster profiles and the configurations returned by "getConfigurations()" is formed; the test configuration "WordCountTest=local1TM,local2TM,local3TM" would result in 15 WordCountTest instances.
 
 **Java source code:**
  
