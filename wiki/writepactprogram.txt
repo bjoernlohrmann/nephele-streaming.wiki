@@ -88,17 +88,31 @@ See the ''FilterO'' Map stub of the [[https://github.com/stratosphere-eu/stratos
 
 ==== Compiler Hints ====
 
-During optimization, the compiler must estimate costs for all generated execution plans. The costs of a plan are derived from size estimations of intermediate results. Due to the nature of black-box stub code, the optimizer can only make rough conservative estimations. Later stages in the plan often have no estimates at all. In this case the compiler chooses robust default strategies that behave well for large result sizes. The accuracy of these estimates can be significantly improved by supplying compiler hints to the optimizer. \\
+During optimization, the compiler estimates costs for all generated execution plans. The costs of a plan are derived from size estimations of intermediate results. Due to the nature of black-box stub code, the optimizer can only make rough conservative estimations. Later stages in the plan often have no estimates at all. In this case the compiler chooses robust default strategies that behave well for large result sizes. The accuracy of these estimates can be significantly improved by supplying compiler hints to the optimizer. \\
 
-Compiler hints can be given to the optimizer by setting them at the contracts during plan construction. This is done by first fetching the contract's //CompilerHints// object (//[[https://github.com/stratosphere-eu/stratosphere/tree/master/pact/pact-common/src/main/java/eu/stratosphere/pact/common/contract/CompilerHints.java|eu.stratosphere.pact.common.contract.CompilerHints]]//) using the contract's //getCompilerHints()// method. Compiler hints can then be set on the contract's //CompilerHints// object. The following compiler hints are currently supported:
+Compiler hints can be given to the optimizer by setting them at the contracts during plan construction. This is done by first fetching the contract's [[https://github.com/stratosphere-eu/stratosphere/tree/master/pact/pact-common/src/main/java/eu/stratosphere/pact/common/contract/CompilerHints.java|eu.stratosphere.pact.common.contract.CompilerHints]] object:
+<code java>Contract.getCompilerHints()</code>
+ Compiler hints can then be set on the CompilerHints object. The following compiler hints are currently supported:
 
-  * **Average Number of Records Emitted Per Stub Call**: Specifies the average number of emitted records per stub call. If not set, "1.0f" is used as default value. \\ Set by //!CompilerHints.getAvgRecordsEmittedPerStubCall(float)//. AvgRecordsEmittedPerStubCall must be >= 0.
+  * **Distinct Count**: Specifies the number of distinct values for a set of fields. Set by:
+<code java>CompilerHints.setDistinctCount(FieldSet fields, long card)</code> 
+Cardinality must be > 0.
 
-  * **Average Bytes per Record**: Specifies the average width of emitted records in bytes. The width is the sum of the sizes of the serialized key and value. \\ Set by //!CompilerHints.setAvgBytesPerRecord(float)//. AvgBytesPerRecord must be >= 0.
+  * **Average Number of Records per Distinct Fields**: Specifies the average number of records that share the same values for the specified set of fields. Set by: 
+<code java>CompilerHints.setAvgNumRecordsPerDistinctFields(FieldSet fields, float avgNumRecords)</code> 
+Average number of records must be > 0.
 
-  * **Key Cardinality**: Specifies the absolute number of emitted distinct keys. \\ Set by //!CompilerHints.setKeyCardinality(long)//. KeyCardinality must be > 0.
+  * **Unique Fields**: Specifies that a set of fields has unique values. Set by:
+<code java>CompilerHints.setUniqueField(FieldSet uniqueFieldSet)</code> 
 
-  * **Average Number of Values per Key**: Specifies the average number of values that have the same key. \\ Set by //!CompilerHints.setAvgNumValuesPerKey(float)//. AvgNumValuesPerKey must be >= 0.
+  * **Average Bytes per Record**: Specifies the average width of emitted records in bytes. The width is the sum of the sizes of all serialized fields. Set by:
+<code java>CompilerHints.setAvgBytesPerRecord(float avgBytes)</code>
+Average bytes per record must be >= 0.
+
+  * **Average Number of Records Emitted Per Stub Call**: Specifies the average number of emitted records per stub call. If not set, "1.0f" is used as default value. Set by:
+<code java>CompilerHints.setAvgRecordsEmittedPerStubCall(float avgRecordsEmittedPerStubCall)</code>
+Average records emitted per stub call must be >= 0.
+
 
 ==== Best Practices ====
 
