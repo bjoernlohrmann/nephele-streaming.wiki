@@ -44,17 +44,11 @@ Aside from operators, each Sopremo package may also contain [[#functions|functio
 
 Meteor differs quite heavily from most script languages because the syntax of operators are not defined statically. All operators follow the same syntax rules that are shown as an excerpt in the form of an EBNF.
 
-{{{#!html
-<div class="code">
-<pre>
-<span style="background-color: #E0E080">operator</span>   ::= name+ inputs? properties? ';'
-<span style="background-color: #C0E0C0">inputs</span>     ::= (alias 'in')? variable (',' inputs)?
-properties ::= property properties?
-property   ::= <span style="background-color: #E0C0C0">property_name</span> <span style="background-color: #C0C0E0">expression</span>
-variable   ::= '$' name
-</pre>
-</div>
-}}}
+> operator   ::= name+ inputs? properties? ';'
+> inputs     ::= (alias 'in')? variable (',' inputs)?
+> properties ::= property properties?
+> property   ::= property_name expression
+> variable   ::= '$' name
 
 When we apply this grammar rule to the ''remove duplicates'' operator, we extract the following fragments that have matching colors to the syntax rules.
  
