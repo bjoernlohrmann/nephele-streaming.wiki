@@ -103,26 +103,20 @@ When only one operator or function from a package is used, they can be directly 
 ==== Functions ====
 
 Functions can be defined in three ways:
- * Packages may include functions
- * Sopremo functions may be directly defined in the script and basically act as macros
- * User-defined functions written in Java and imported with ''javaudf''
+  * Packages may include functions
+  * Sopremo functions may be directly defined in the script and basically act as macros
+  * User-defined functions written in Java and imported with //javaudf//
 
-We already saw an example for the first function (''levenshtein'' in ''cleansing'').
+We already saw an example for the first function (''levenshtein'' in //cleansing//).
 
 The next snippets show how the other two function types are defined.
 
-{{{#!html
-<div class="code">
-<pre>
-square = fn(x) x * x;
-sumudf= javaudf('packageName.JavaClass.sum');
-</pre>
-</div>
-}}}
+> square = fn(x) x * x;
+> sum_udf= javaudf('packageName.JavaClass.sum');
 
 The corresponding Java definition must satisfy a special format. We strongly favor object reusage in Stratosphere and thus use a passthrough return parameter. The first parameter of a UDF must be the previous result of the function. Then there may be an arbitrary number of parameters.
 
-{{{#!java
+<code java>
 public static IJsonNode sum(final IJsonNode oldResult, final IntNode node1, final IntNode node2) {
     IJsonNode result = oldResult;
     if(!(oldResult instanceof IntNode))
@@ -131,14 +125,14 @@ public static IJsonNode sum(final IJsonNode oldResult, final IntNode node1, fina
     else result.setValue(node1.getIntValue() + node2.getIntValue());
     return result;
 }
-}}}
+</code>
 
 As can be seen, all parameters must be subclasses of ''IJsonNode''. Overloaded methods are resolved at ''runtime'' by invoking the most specific method.
 
 Finally, there if the return type is always of the same type, the method may also be shortened to
 
-{{{#!java
+<code java>
 public static void sum(final IntNode result, final IntNode node1, final IntNode node2) {
     result.setValue(node1.getIntValue() + node2.getIntValue());
 }
-}}}
+</code>
