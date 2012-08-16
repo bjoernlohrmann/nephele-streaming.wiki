@@ -20,6 +20,17 @@
 
   * [[wiki:WritingNeheleJobs|Writing Nephele Jobs]]
 
+  * Querying in Meteor
+    * [[wiki:MeteorQuery|Formulating a Query]]
+    * [[wiki:MeteorExecution|Executing a Query]]
+
+  * Writing Sopremo Packages
+    * [[wiki:SopremoOM|The Sopremo Operator Model]]
+    * [[wiki:SopremoOperators|Writing Custom Operators]]
+    * [[wiki:SopremoExpressions|Evaluation Expressions]]
+    * [[wiki:SopremoPackages|Existing Sopremo Packages and Guidelines for Custom Packages]]
+    * [[wiki:SopremoSerialization|Serialization to PactRecords]]
+
   * [[wiki:FAQ|FAQ]]
 
   * Developing Stratosphere
