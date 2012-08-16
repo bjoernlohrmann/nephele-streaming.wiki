@@ -27,9 +27,9 @@ In the following, we add a duplicate removal step to the script.
 
 > <wrap hi>using cleansing;</wrap>
 > **$students** = read //from// <nowiki>'hdfs://server/path/students.json';</nowiki>
-> <wrap hi>**$students** = remove duplicates **$students**
->     //where// average(levenshtein(name), dateSim(birthDay)) > 0.95
->     //retain// maxDate(enrollmentDate);</wrap>
+> <wrap hi>**$students** = remove duplicates **$students**</wrap>
+> <wrap hi>    //where// average(levenshtein(name), dateSim(birthDay)) > 0.95</wrap>
+> <wrap hi>    //retain// maxDate(enrollmentDate);</wrap>
 > **$teens** = filter **$students**
 >     //where// (now()-**$student**.birthDay).year < 20;
 > write **$teens** //to// <nowiki>'hdfs://server/path/result.json'</nowiki>; 
