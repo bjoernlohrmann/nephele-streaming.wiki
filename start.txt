@@ -26,9 +26,9 @@
 
   * Writing Sopremo Packages
     * [[wiki:SopremoOM|The Sopremo Operator Model]]
-    * [[wiki:SopremoOperators|Writing Custom Operators]]
+    * [[wiki:SopremoOperators|Writing Custom Operators And Packages]]
     * [[wiki:SopremoExpressions|Evaluation Expressions]]
-    * [[wiki:SopremoPackages|Existing Sopremo Packages and Guidelines for Custom Packages]]
+    * [[wiki:SopremoPackages|Existing Sopremo Packages]]
     * [[wiki:SopremoSerialization|Serialization to PactRecords]]
 
   * [[wiki:FAQ|FAQ]]
