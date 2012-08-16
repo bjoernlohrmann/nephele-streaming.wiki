@@ -100,7 +100,6 @@ The additional operators coexist with the data cleansing operators. In fact, bot
 
 When only one operator or function from a package is used, they can be directly referenced via namespacing. ''cleansing:remove duplicates'' has the same effect in this context even when ''using cleansing'' is omitted. Namespacing also helps when packages have conflicting operator names.
 
-[=#functions]
 ==== Functions ====
 
 Functions can be defined in three ways:
