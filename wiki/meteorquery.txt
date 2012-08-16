@@ -44,23 +44,17 @@ Aside from operators, each Sopremo package may also contain [[#functions|functio
 
 Meteor differs quite heavily from most script languages because the syntax of operators are not defined statically. All operators follow the same syntax rules that are shown as an excerpt in the form of an EBNF.
 
-> operator   ::= name+ inputs? properties? ';'
-> inputs     ::= (alias 'in')? variable (',' inputs)?
+> operator   ::= <wrap warning>name+</wrap> inputs? properties? ';'
+> <wrap hi>inputs</wrap>     ::= (alias 'in')? variable (',' inputs)?
 > properties ::= property properties?
-> property   ::= property_name expression
+> property   ::= <wrap safety>property_name</wrap> <wrap box>expression</wrap>
 > variable   ::= '$' name
 
 When we apply this grammar rule to the ''remove duplicates'' operator, we extract the following fragments that have matching colors to the syntax rules.
- 
-{{{#!html
-<div class="code">
-<pre>
-<span style="background-color: #E0E080">remove duplicates</span> <span style="background-color: #C0E0C0"><b>$students</b></span>
-  <span style="background-color: #E0C0C0"><i>where</i></span> <span style="background-color: #C0C0E0">average(levenshtein(name), dateSim(birthDay)) > 0.95</span>
-  <span style="background-color: #E0C0C0"><i>retain</i></span> <span style="background-color: #C0C0E0">maxDate(enrollmentDate)</span>;
-</pre>
-</div>
-}}}
+
+> <wrap warning>remove duplicates</wrap> <wrap hi>**$students**</wrap>
+>     <wrap safety>//where//</wrap> <wrap box>average(levenshtein(name), dateSim(birthDay)) > 0.95</wrap>
+>     <wrap safety>//retain//</wrap> <wrap box>maxDate(enrollmentDate);</wrap>
 
 The configuration of the operators resembles the message passing concepts of Smalltalk and similar programming languages. Operators are first-class citizens and they validate the property values by themselves. 
 
