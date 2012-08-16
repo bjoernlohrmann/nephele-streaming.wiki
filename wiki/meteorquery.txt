@@ -7,18 +7,13 @@ This article briefly outlines how a meteor query looks and guides users to manag
 Meteor is a query language specifically designed for complex data analysis tasks. Thus, the inputs and outputs of a query are usually files that reside within the hdfs. Meteor resembles Jaql but is at the same time simpler in the grammatical features and more powerful in the overall usage as we will show throughout this article.
 
 The following Meteor query performs a selection of all students that are teen-aged and writes the result out to the HDFS.
-<html>
-<div class="code">
-<pre>
-<b>$students</b> = read <i>from</i> 'hdfs://server/path/students.json';
-<b>$teens</b> = filter <b>$students</b>
-  <i>where</i> (now()-<b>$student</b>.birthDay).year < 20;
-write <b>$teens</b> <i>to</i> 'hdfs://server/path/result.json';
-</pre>
-</div>
-</html>
 
-In the first line, the data set that is read from the 'students.json' is associated with the ''variable'' '''$students'''. Variables always start with a '''$''' in Meteor.
+> **$students** = read //from// <nowiki>'hdfs://server/path/students.json';</nowiki>
+> **$teens** = filter **$students**
+>     //where// (now()-**$student**.birthDay).year < 20;
+> write **$teens** //to// <nowiki>'hdfs://server/path/result.json'</nowiki>; 
+
+In the first line, the data set that is read from the 'students.json' is associated with the //variable// //'$students//'. Variables always start with a //'$//' in Meteor.
 
 The next two lines filter the data by a boolean expression that only retains students whose age is less than 20. The boolean expression is parsed to an expression tree that evaluates all incoming tuples to a boolean value.
 
