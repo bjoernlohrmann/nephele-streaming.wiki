@@ -1,0 +1,8 @@
+===== Sopremo Package =====
+
+==== Current Packages ====
+
+  * [[wiki:SopremoCleansing|Data quality]] improving operators
+  * [[wiki:SopremoIE|Information Extraction]] operators
+
+==== Developing Custom Packages ====
