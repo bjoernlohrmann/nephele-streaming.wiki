@@ -4,7 +4,7 @@ Stratosphere incorporates a test harness for unit tests of PACT stub implementat
 
 The test harness is located in the ''pact-client'' Maven module in the package [[https://github.com/stratosphere-eu/stratosphere/tree/master/pact/pact-clients/src/main/java/eu/stratosphere/pact/testing|eu.stratosphere.pact.testing]].
 
-===== Single PACT Test Cases =====
+==== Simple Case ====
 
 Consider the following minimalistic map that simply echos all input values.
 
