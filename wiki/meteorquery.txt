@@ -62,39 +62,36 @@ The configuration of the operators resembles the message passing concepts of Sma
 
 There is no restriction in how many packages can be combined in one script. We expanded the running example to incorporate information extraction operators.
 
-{{{#!html
-<div class="code">
-<pre>
-using cleansing;
-<span style="background-color: #F0E68C">using ie;</span>
-<b>$students</b> = read <i>from</i> 'hdfs://server/path/students.json';
-<b>$students</b> = remove duplicates <b>$students</b>
-  <i>where</i> average(levenshtein(name), dateSim(birthDay)) > 0.95
-  <i>retain</i> maxDate(enrollmentDate);
-<b>$teens</b> = filter <b>$students</b>
-  <i>where</i> (now()-<b>$student</b>.birthDay).year < 20;
 
-<span style="background-color: #F0E68C"><b>$articles</b> = read <i>from</i> 'news.json'; 
-<b>$articles</b> = annotate sentences <b>$articles</b>
-  <i>using</i> morphAdorner;
-<b>$articles</b> = annotate entities in <b>$articles</b>
-  <i>using</i> type.person and regex 'names.txt';
-<b>$peopleInNews</b> = pivot <b>$articles</b> around
-    <b>$person</b>=<b>$article</b>.annotations[*].entity
-  <i>into</i> {
-    name: <b>$person</b>,
-    articles: <b>$articles</b>
-  };
-
-<b>$teensInNews</b> = join <b>$teen</b> in <b>$teens</b>, 
-    <b>$person</b> in <b>$peopleInNews</b>
-  <i>where</i> <b>$teen</b>.name == <b>$person</b>.name
-  <i>into</i> {
-    student: <b>$teen</b>,
-    articles: <b>$person</b>.articles[*].url
-  };</span>
-
-write <b>$teensInNews</b> <i>to</i> 'hdfs://server/path/result.json';
+> using cleansing;
+> <wrap hi>using ie;</wrap>
+>
+> **$students** = read //from// <nowiki>'hdfs://server/path/students.json';</nowiki>
+> **$students** = remove duplicates **$students**
+>     //where// average(levenshtein(name), dateSim(birthDay)) > 0.95
+>     //retain// maxDate(enrollmentDate);
+> **$teens** = filter **$students**
+>     //where// (now()-**$student**.birthDay).year < 20;
+>
+> <wrap hi>**$articles** = read //from// 'news.json'; </wrap>
+> <wrap hi>**$articles** = annotate sentences **$articles**</wrap>
+> <wrap hi>    //using// morphAdorner;</wrap>
+> <wrap hi>**$articles** = annotate entities in **$articles**</wrap>
+> <wrap hi>    //using// type.person and regex 'names.txt';</wrap>
+> <wrap hi>**$peopleInNews** = pivot **$articles** around **$person**=**$article**.annotations[*].entity</wrap>
+> <wrap hi>    //into// {</wrap>
+> <wrap hi>        name: **$person**,</wrap>
+> <wrap hi>        articles: **$articles**</wrap>
+> <wrap hi>    };</wrap>
+> 
+> <wrap hi>**$teensInNews** = join **$teen** in **$teens**, **$person** in **$peopleInNews**</wrap>
+> <wrap hi>    //where// **$teen**.name == **$person**.name</wrap>
+> <wrap hi>    //into// {</wrap>
+> <wrap hi>        student: **$teen**,</wrap>
+> <wrap hi>        articles: **$person**.articles[*].url</wrap>
+> <wrap hi>    };</wrap>
+>
+> write **$teensInNews** //to// <nowiki>'hdfs://server/path/result.json'</nowiki>; 
 </pre>
 </div>
 }}}
