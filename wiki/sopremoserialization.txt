@@ -11,14 +11,24 @@ In "eu.stratosphere.sopremo.serializaton" Sopremo defines a varity of schemas. I
 **DirectSchema:**
 These schema is used when no keys are needed. The resulting PactRecord contains only one field which specifies a single Sopremo value.
 
+{{:wiki:sopremo_directschema.png?nolink&300}}
+
 **GeneralSchema:**
 These schema is the most general one because it stores arbitrary key expressions. The PactRecord contains one field for each key expression specified and an additional one for the data these expressions work with. An disadvantage of this schema is the redundant storage of values. That means that if e.g. one key expression is an ObjectAccess than the result of the evaluation is stored in an explicit field of the resulting PactRecord. In addition to this, the same value is also stored in the field that contains the data for the expressions.
+
+{{:wiki:sopremo_generalschema.png?nolink&300}}
 
 **ObjectSchema:**
 These schema saves keys who are all direct children of an object. The resulting PactRecord contains one field for each specified key and an additional one for all other keys.
 
+{{:wiki:sopremo_objectschema.png?nolink&300}}
+
 **HeadArraySchema:**
 These schema is the first one of the two provided schemas for arrays. Accordingly to the specified size of the head x, the first x elements will be stored explicitly in fields. All remaining elements are grouped together and will be stored in an additional field located behind this "head".
 
+{{:wiki:sopremo_headarrayschema.png?nolink&300}}
+
 **TailArraySchema:**
 These schema is the second one of the two provided schemas for arrays. Similiar to the HeadArraySchema, this schema stores the last x elements explicitly in fields. All other elements are grouped together and will be stored in an additional field located before this "tail"
+
+{{:wiki:sopremo_tailarrayschema.png?nolink&300}}
