@@ -102,10 +102,11 @@ These parameters are relevant if you want to setup Nephele in a Cloud environmen
  
 ==== nephele-ec2cloudmanager (job specific parameters) ====
 these parameters must be supplied using job-specific configurations.
-|//job.cloud.awsaccessid//|The access key for AWS (MANDATORY)|//null//|
-|//job.cloud.awssecretkey//|The secret key for AWS (MANDATORY)|//null//|
-|//job.cloud.sshkeypair//|Name of the AWS SSH keypair to access TM instances (optional)|//null//|
-|//job.ec2.image.id//|Job-specific image ID of the image to be used (will be preferred over global conf))|//null//|
+| //job.ec2.awsaccessid//   | The access key for AWS (mandatory if no global key is set). If job-specific id/key is present it will be preferred over the global configuration.  | //null//  |
+| //job.ec2.awssecretkey//  | The correspondign secret key for AWS (mandatory if no global key is set)                                                                           | //null//  |
+| //job.ec2.sshkeypair//    | Name of the AWS SSH keypair to access TM instances (optional)                                                                                      | //null//  |
+| //job.ec2.ami//           | Job-specific image ID of the image to be used (will be preferred over global conf))                                                                | //null//  |
+
 
 ==== nephele-clustermanager ====
 
