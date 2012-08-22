@@ -12,7 +12,7 @@ In "eu.stratosphere.sopremo.serializaton" Sopremo defines a varity of schemas. I
 These schema is used when no keys are needed. The resulting PactRecord contains only one field which specifies a single Sopremo value.
 
 **GeneralSchema:**
-These schema is the most general one because it stores arbitrary key expressions. The PactRecord contains one field for each key expression specified and an additional one for the data these expressions work with.
+These schema is the most general one because it stores arbitrary key expressions. The PactRecord contains one field for each key expression specified and an additional one for the data these expressions work with. An disadvantage of this schema is the redundant storage of values. That means that if e.g. one key expression is an ObjectAccess than the result of the evaluation is stored in an explicit field of the resulting PactRecord. In addition to this, the same value is also stored in the field that contains the data for the expressions.
 
 **ObjectSchema:**
 These schema saves keys who are all direct children of an object. The resulting PactRecord contains one field for each specified key and an additional one for all other keys.
