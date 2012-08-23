@@ -220,13 +220,12 @@ To start the HDFS log on to the master and type in the following commands
 
 <code>
 
-$ cd hadoop-0.20.2
+$ cd hadoop-0.20.203.0
 $ bin/start-dfs.sh
 </code>
 
 
 If your HDFS setup is correct, you should be able to open the HDFS status website at //http:%%//%%<master>:50070//. In a matter of a seconds, all DataNodes should appear as live nodes. For troubleshooting we would like to point you to the [[http://hadoop.apache.org/common/docs/r0.20.0/quickstart.html|Hadoop Quick Start]] guide.
-
 
 ===== Setting up the Stratosphere System =====
 
