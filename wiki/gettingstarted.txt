@@ -113,7 +113,7 @@ The Stratosphere distribution comes with several clients for PACT job submission
 To execute the WordCount example using the PACT web client by following these steps:
 
   * Enter the web clients URL in your web browser: [[http://localhost:8080]].
-  * Upload the example jobs jar file from ''./examples/pact/pact-examples-0.1.1-WordCount.jar''.
+  * Upload the example jobs jar file from ''./examples/pact/pact-examples-0.2-WordCount.jar''.
   * Enter the parameters for job execution (degree-of-parallelism, input-file, output-file). \\
    For example:
 <code>
