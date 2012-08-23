@@ -164,7 +164,7 @@ The subsequent descriptions assume that you place the data in your home director
 Execute the K-Means iteration example using the PACT web client by following these steps:
 
   * Enter the web clients URL in your web browser: [[http://localhost:8080]].
-  * Upload the example jobs jar file from ''./examples/pact/pact-examples-0.1.1-KMeansIteration.jar''.
+  * Upload the example jobs jar file from ''./examples/pact/pact-examples-0.2-KMeansIteration.jar''.
   * Enter the parameters for job execution (degree-of-parallelism, input-directory-data-points, input-file-cluster-centers, output-directory). \\
    For example:
 <code>
