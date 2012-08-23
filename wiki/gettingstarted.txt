@@ -26,20 +26,20 @@ To run Stratosphere, you need a Java 1.6 compatible JRE. We highly recommend to 
    TAR archive:
 <code>
 
-   tar xvfz stratosphere-dist-0.1.1-bin.tar.gz
+   tar xvfz stratosphere-dist-0.2-bin.tar.gz
 </code>
 
  **OR** ZIP archive:
 <code>
 
-unzip stratosphere-dist-0.1.1-bin.zip
+unzip stratosphere-dist-0.2-bin.zip
 </code>
 
 
   * Change into the extracted directory:
 <code>
 
-cd stratosphere-0.1.1
+cd stratosphere-0.2
 </code>
 
 
