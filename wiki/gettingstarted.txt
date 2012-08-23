@@ -88,7 +88,7 @@ You will find all relevant resource for the WordCount example at the locations l
   * PACT Program Jar File:
 <code>
 
-./examples/pact/pact-examples-0.1.1-WordCount.jar
+./examples/pact/pact-examples-0.2-WordCount.jar
 </code>
 
   * Source Code: [[https://github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/wordcount/WordCount.java | /pact/pact-examples/src/main/java/eu/stratosphere/pact/example/wordcount/WordCount.java]]
