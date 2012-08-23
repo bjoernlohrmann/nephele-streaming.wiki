@@ -137,8 +137,8 @@ To start, log on to your master node and download Hadoop (which includes the HDF
 
 <code>
 
-$ wget http://ftp.halifax.rwth-aachen.de/apache//hadoop/core/hadoop-0.20.2/hadoop-0.20.2.tar.gz
-$ tar xvfz hadoop-0.20.2.tar.gz
+$ wget http://ftp.halifax.rwth-aachen.de/apache//hadoop/core/hadoop-0.20.203.0/hadoop-0.20.203.0rc1.tar.gz
+$ tar xvfz hadoop-0.20.203.0rc1.tar.gz
 </code>
 
 
@@ -146,7 +146,7 @@ After having extracted the Hadoop archive, change into the Hadoop directory and 
 
 <code>
 
-$ cd hadoop-0.20.2
+$ cd hadoop-0.20.203.0
 $ nano conf/hadoop-env.sh
 </code>
 
@@ -159,7 +159,7 @@ export JAVA_HOME=/usr/lib/jvm/java-6-sun/
 </code>
 
 
-Save the changes and next open the HDFS configuration file //conf/hdfs-site.xml//. HDFS offers multiple configuration parameters which affect the behavior of the distributed file system in various ways. The following excerpt shows a minimal configuration which is required to make HDFS work. More information on how to configure HDFS can be found in the [[http://hadoop.apache.org/common/docs/r0.20.0/quickstart.html|Hadoop Quick Start]] guide.
+Save the changes and next open the HDFS configuration file //conf/hdfs-site.xml//. HDFS offers multiple configuration parameters which affect the behavior of the distributed file system in various ways. The following excerpt shows a minimal configuration which is required to make HDFS work. More information on how to configure HDFS can be found in the [[http://hadoop.apache.org/common/docs/r0.20.203.0/hdfs_user_guide.html|HDFS User Guide]] guide.
 
 <code>
 
@@ -209,12 +209,11 @@ Finally, we need to copy the Hadoop directory to all worker nodes which are inte
 <code>
 
 $ cd ..
-$ scp -r hadoop-0.20.2 <worker>:~/
+$ scp -r hadoop-0.20.203.0 <worker>:~/
 </code>
 
 
 Repeat the last command for every worker node and replace //<worker>// with the respective IP/host name.
-
 ==== Starting HDFS ====
 
 To start the HDFS log on to the master and type in the following commands
