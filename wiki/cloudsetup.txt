@@ -29,8 +29,8 @@ The JobManager is central management node of the Nephele system. It coordinates 
 To install the JobManager on a compute node, you must first download the Stratosphere system. You can download the latest release from the [[http://stratosphere.eu/downloads|Download Page]]. Once you have downloaded the archive, you must extract it:
 
 <code>
-$ tar xvfz stratosphere-dist-0.1.1-bin.tar.gz
-$ cd stratosphere-0.1.1
+$ tar xvfz stratosphere-dist-0.2-bin.tar.gz
+$ cd stratosphere-0.2
 </code>
 
 
