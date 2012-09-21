@@ -13,12 +13,7 @@ The following plugins are helpful:
 ===== Eclipse Code Style Configuration =====
 
 Please configure your Eclipse to ensure your code is compliant to the projects code style. \\
-The Eclipse code style settings of the Stratosphere project are collected in the file {{:codestyle_eclipse.tar.gz|}}.
-
-  * The **Formatter** settings can be imported in the workspace or project preferences in //Java->Code Style->Formatter//. The formatter is applied through the //Source// context menu, by using the key shortcut (//alt+shift+F// by default), or by defining specific save actions in //Java->Editor->Save Actions//.
-  * The **Code Templates** can be imported in //Java->Code Style->Code Templates//. They will be automatically inserted, whenever a new Java element is created (file, class, field, method, ...). If you want to define other templates, take a look at //Java->Editor->Templates//. These context-aware templates are triggered by the syntax completion of the Java editor.
-  * The **Clean Up** utility combines different code style tools and can be configured in //Java->Code Style->Clean Up//. It automatically adjusts the code to some code conventions (e.g., inserts the ''this''-qualifier for unqualified field access), organizes the imports, and executes the formatter.
-  * We also provide settings for the //Java->Compiler->Errors/Warnings//. Unfortunately, these settings cannot be easily exported/imported. The settings folder contains the metadata which is saved in each project in the //.settings// folder. By copying the file and refreshing the project, eclipse will have the right [[EclipseWarningSettings|settings]].
+The Eclipse code style settings of the Stratosphere project are collected in the file stratosphere_codestyle.pref that can be imported with File->Import->General/Preferences.
 
 ===== Import Source Code into Eclipse =====
 
