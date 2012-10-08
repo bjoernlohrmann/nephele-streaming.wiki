@@ -18,7 +18,7 @@ If the plan assembler class is not described within the manifest, its fully qual
 
 ===== Specify Data Paths =====
 
-The data for data sources must be specified as full paths. Data can be read from single files or directories. For more detail consult the Tutorial on [[WritePactProgram|How to write a Pact Program]].
+The paths for data sources and data sinks must be specified as absolute paths with filesystem prefix. Data can be read from single files or directories. For more detail consult the Tutorial on [[WritePactProgram#reading_data_sources|How to write a Pact Program]].
 
   * HDFS Path hdfs:%%//%%host:port/path/to/data/in/hdfs
   * Local Path (for local setup) file:%%///%%path/to/data/in/local/fs
