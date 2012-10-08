@@ -13,7 +13,7 @@ The following Meteor query performs a selection of all students that are teen-ag
 >     //where// (now()-**$student**.birthDay).year < 20;
 > write **$teens** //to// <nowiki>'hdfs://server/path/result.json'</nowiki>; 
 
-In the first line, the data set that is read from the 'students.json' is associated with the //variable// //'$students//'. Variables always start with a //'$//' in Meteor.
+In the first line, the data set that is read from the 'students.json' is associated with the //variable// //'$students//'. Variables always start with a //'$//' in Meteor. Note that for input and output paths the same rules apply as for PACT programs, i.e. [[wiki:executepactprogram#specify_data_paths|filesystem prefix and absolute paths]].
 
 The next two lines filter the data by a boolean expression that only retains students whose age is less than 20. The boolean expression is parsed to an expression tree that evaluates all incoming tuples to a boolean value.
 
