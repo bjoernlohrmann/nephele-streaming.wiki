@@ -1,4 +1,4 @@
-==== Sopremo Operator Model ====
+====== Sopremo Operator Model ======
 
   * [[wiki:SopremoOM|The Sopremo Operator Model]]
   * [[wiki:SopremoOperators|Writing Custom Operators And Packages]]
