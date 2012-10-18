@@ -1,4 +1,4 @@
-==== Pact Programming Model ====
+====== Pact Programming Model ======
 
   * [[wiki:PactPM|The PACT Programming Model]]
   * [[wiki:WritePactProgram|Write a PACT Program]]
