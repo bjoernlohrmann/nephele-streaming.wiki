@@ -1,4 +1,4 @@
-==== Setup & Configuration ====
+====== Setup & Configuration ======
 
   * [[wiki:GettingStarted|Getting Started]]
   * [[wiki:ClusterSetup|Cluster Setup]]
