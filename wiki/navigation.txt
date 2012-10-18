@@ -1,12 +1,11 @@
-=== Sections ===
+Sections
   * [[wiki:SetupAndConfig|Setup & Configuration]]
   * [[wiki:PactProgrammingModel|Pact Programming Model]]
   * [[wiki:MeteorQL|Meteor Query Language]]
   * [[wiki:SopremoOpMod|Sopremo Operator Model]]
   * [[wiki:StratosphereDev|Stratosphere Development]]
 
-
-=== Shortcuts ===
+Shortcuts
   * [[wiki:GettingStarted|Getting Started]]
   * [[wiki:WritePactProgram|Write a Pact Program]]
   * [[wiki:PactExamples|Example Pact Programs]]
