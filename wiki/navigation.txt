@@ -5,6 +5,7 @@
   * [[wiki:SopremoOpMod|Sopremo Operator Model]]
   * [[wiki:StratosphereDev|Stratosphere Development]]
 
+
 === Shortcuts ===
   * [[wiki:GettingStarted|Getting Started]]
   * [[wiki:WritePactProgram|Write a Pact Program]]
