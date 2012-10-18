@@ -1,14 +1,14 @@
 ====== Main ======
   * **[[wiki:GettingStarted|Getting Started]]**
 
-  * **Setup & Configuration**
+  * **[[wiki:SetupAndConfig|Setup & Configuration]]**
     * [[wiki:ClusterSetup|Cluster Setup]]
     * [[wiki:CloudSetup|Cloud Setup]]
     * [[wiki:InstancesAndScheduling|Instances and Parallel Scheduling]]
     * [[wiki:ConfigReference|Configuration Reference]]
     * [[wiki:NepheleCompression|Using Nephele with Channel Compression]]
 
-  * **Writing PACT Programs**
+  * **[[wiki:PactProgrammingModel|Pact Programming Model]]**
     * [[wiki:PactPM|The PACT Programming Model]]
     * [[wiki:WritePactProgram|Write a PACT Program]]
     * [[wiki:PactExamples|Example PACT Programs]]
@@ -19,11 +19,11 @@
 
   * **[[wiki:WritingNeheleJobs|Writing Nephele Jobs]]**
 
-  * **Querying in Meteor**
+  * **[[wiki:MeteorQL|Meteor Query Language]]**
     * [[wiki:MeteorQuery|Formulating a Query]]
     * [[wiki:MeteorExecution|Executing a Query]]
 
-  * **Writing Sopremo Packages**
+  * **[[wiki:SopremoOpMod|Sopremo Operator Model]]**
     * [[wiki:SopremoOM|The Sopremo Operator Model]]
     * [[wiki:SopremoOperators|Writing Custom Operators And Packages]]
     * [[wiki:SopremoExpressions|Evaluation Expressions]]
@@ -32,7 +32,7 @@
 
   * **[[wiki:FAQ|FAQ]]**
 
-  * **Developing Stratosphere**
+  * **[[wiki:StratosphereDev|Stratosphere Development]]**
     * [[wiki:SystemArchitecture|The System's Architecture]]
     * [[wiki:SourceCodeStructure|Source Code Structure]]
     * [[wiki:BuildTheSystem|Build Stratosphere]]
