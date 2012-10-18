@@ -1,4 +1,4 @@
-====== Documentation ======
+====== Main ======
   * **[[wiki:GettingStarted|Getting Started]]**
 
   * **Setup & Configuration**
