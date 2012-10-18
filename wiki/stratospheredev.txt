@@ -1,4 +1,4 @@
-==== Stratosphere Development ====
+====== Stratosphere Development ======
 
   * [[wiki:SystemArchitecture|The System's Architecture]]
   * [[wiki:SourceCodeStructure|Source Code Structure]]
