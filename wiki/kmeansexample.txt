@@ -10,11 +10,10 @@ K-means is an iterative algorithm, which means that certain steps are repeatably
 The algorithm operates in five steps (see figure below):
 
   - Starting point: A set of data points which shall be clustered is provided. A data point is a vector of features. A set of initial cluster centers is required as well. Cluster centers are feature vectors as well. The initial centers are randomly generated, fixed, or randomly picked from the set of data points. Finally, a distance metric that computes the distance between a data point and a cluster center is required.
- 2. Compute Distances: An iteration starts with computing the distances of all data points to all cluster centers.
- 3. Find Nearest Cluster: Each data point is assigned to the cluster center to which it is closest according to the computed distance.
- 4. Recompute Center Positions: Each cluster center is moved to the center of all data points which were assigned to it.
- 5. Check Termination Criterion: There are multiple different termination criteria such as a fixed number of iterations, a limit on the average distance the cluster centers have moved, or a combination of both. \\
-    If the termination criteria was met, the algorithm terminates. Otherwise, it goes back to step 2 and uses the new cluster centers as input.
+  - Compute Distances: An iteration starts with computing the distances of all data points to all cluster centers.
+  - Find Nearest Cluster: Each data point is assigned to the cluster center to which it is closest according to the computed distance.
+  - Recompute Center Positions: Each cluster center is moved to the center of all data points which were assigned to it.
+  - Check Termination Criterion: There are multiple different termination criteria such as a fixed number of iterations, a limit on the average distance the cluster centers have moved, or a combination of both. If the termination criteria was met, the algorithm terminates. Otherwise, it goes back to step 2 and uses the new cluster centers as input.
 
 {{wiki:k-means_taskDescription.png?800}}
 
