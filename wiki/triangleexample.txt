@@ -12,9 +12,9 @@ The goal of the triangle enumeration algorithm is to identify all triples of nod
 
 The figure above shows how the algorithm works to achieve that:
   - The algorithms receives as input the edge set of an undirected graph.
- 2. All edges are projected to the lexicographically smaller node of both incident nodes.
- 3. Edges that are projected to the same (smaller) node are combined to a triad (an open triangle). Note: The algorithm does only find all triads which are possible candidates for triangles but not all triads of the graph. See for example the triad //(1-2, 2-3)//. It is not found by the algorithm because //2// is the smallest node in (2-3), but not in (1-2).
- 4. For each triad, the algorithm looks for an edge to close the triad and form a triangle. In the example the only triangle //(5-6, 5-7, 6-7)// is found.
+  - All edges are projected to the lexicographically smaller node of both incident nodes.
+  - Edges that are projected to the same (smaller) node are combined to a triad (an open triangle). Note: The algorithm does only find all triads which are possible candidates for triangles but not all triads of the graph. See for example the triad //(1-2, 2-3)//. It is not found by the algorithm because //2// is the smallest node in (2-3), but not in (1-2).
+  - For each triad, the algorithm looks for an edge to close the triad and form a triangle. In the example the only triangle //(5-6, 5-7, 6-7)// is found.
 
 ===== PACT Program =====
 
