@@ -28,14 +28,14 @@ In order to parallelize the shortest path algorithm, the following steps will be
 Assuming that I(k) is the set of the shortest paths in the k-th iteration.
 
   - Generate two key/value sets from the I(k) set:
-   * S - the set of the source vertices of all paths from I(k)
-   * T - the set of the target vertices of all paths from I(k)
+    * S - the set of the source vertices of all paths from I(k)
+    * T - the set of the target vertices of all paths from I(k)
   - Perform an equi-join on the two sets of pairs:
-   * J - the set, consisting of paths, constructed from T and S, where T-th element (path's target) equals the S-th element (path's source)
+    * J - the set, consisting of paths, constructed from T and S, where T-th element (path's target) equals the S-th element (path's source)
   - Union this J joined set with the intermediate result of the previous iteration I(k):
-   * U = J+I(k)
+    * U = J+I(k)
   - For all pairwise distances from U set, only the shortest will remain in the I(k+1) set:
-   * dist(i,j) = min { dist(i,j) | dist(i,m)+dist(m,j) }.
+    * dist(i,j) = min { dist(i,j) | dist(i,m)+dist(m,j) }.
 
 
 {{wiki:all2all_sp_taskDescription.png?700}}
