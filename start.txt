@@ -22,6 +22,7 @@
   * **[[wiki:MeteorQL|Meteor Query Language]]**
     * [[wiki:MeteorQuery|Formulating a Query]]
     * [[wiki:MeteorExecution|Executing a Query]]
+    * [[wiki:MeteorBaseOperators|Standard operators in Meteor]]
 
   * **[[wiki:SopremoOpMod|Sopremo Operator Model]]**
     * [[wiki:SopremoOM|The Sopremo Operator Model]]
