@@ -17,4 +17,4 @@ The current set of operators listed with their Sopremo and Meteor names as well 
 |:::|Pivotization|pivot | 1 | path | (un)nesting of tree|
 |:::|Split|split | 1 | path | denormalizes arrays |
 
-Please refer to [[wiki:meteorbaseoperators|Relational operators]] for their usage in Meteor.
+Please refer to the [[wiki:meteorbaseoperators|Meteor Base operator]] page for their usage in Meteor.
