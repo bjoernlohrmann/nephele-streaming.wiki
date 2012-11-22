@@ -10,7 +10,7 @@ The following Meteor query performs a selection of all students that are teen-ag
 
 > **$students** = read //from// <nowiki>'hdfs://server/path/students.json';</nowiki>
 > **$teens** = filter **$students**
->     //where// (now()-**$student**.birthDay).year < 20;
+>     //where// (now()-**$students**.birthDay).year < 20;
 > write **$teens** //to// <nowiki>'hdfs://server/path/result.json'</nowiki>; 
 
 In the first line, the data set that is read from the 'students.json' is associated with the //variable// //'$students//'. Variables always start with a //'$//' in Meteor. Note that for Meteor input and output paths the same rules apply as for paths of data sources and sinks in PACT programs, i.e. [[wiki:executepactprogram#specify_data_paths|filesystem prefix and absolute paths]].
