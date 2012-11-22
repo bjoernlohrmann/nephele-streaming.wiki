@@ -16,3 +16,5 @@ The current set of operators listed with their Sopremo and Meteor names as well 
 |semi-structures|Replace|replace | 1 | path, dictionary | dictionary lookup|
 |:::|Pivotization|pivot | 1 | path | (un)nesting of tree|
 |:::|Split|split | 1 | path | denormalizes arrays |
+
+Please refer to [[wiki:meteorbaseoperators|Relational operators]] for their usage in Meteor.
