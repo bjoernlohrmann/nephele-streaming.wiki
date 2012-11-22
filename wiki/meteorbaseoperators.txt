@@ -5,6 +5,27 @@ On this page, we describe the syntax and semantics of the [[wiki:sopremobase|bas
 ====== Relational operators ======
 
 ===== filter =====
+The filter operator filters his input by only retaining those elements where the given predicate evaluates to true. This operators semantic is equivalent to the WHERE-clause in SQL.
+
+=== Syntax ===
+> filter <input> //where// <predicate>;
+
+input: an iterable set of objects of type T (e.g. array of T)
+output: the filtered set of objects of type T (-> count(output) <= count(input)
+The filter operator automatically binds an iteration variable that can be used in the <predicate>. By default this variable has the same name as the <input>, but can be renamed. To do so the <input> in the described syntax of the operator  has to be replaced with:
+> <iteration variable> in <input> 
+predicate: an expression that evaluates to a boolean value, this predicate decides which elements of the input are retained.
+
+=== Example ===
+default iteration variable
+> **$students** = read from 'hdfs://server/path/students.json';
+> **$teens** = filter **$students** where (now()-**$students**.birthDay).year < 20;
+> write **$teens** to 'hdfs://server/path/result.json';
+
+renaming iteration variable
+> $input = read from 'input.json';
+> $result = filter $emp in $input where $emp.mgr or $emp.income > 30000;
+> write $result to 'output.json';
 
 ===== transform =====
  
