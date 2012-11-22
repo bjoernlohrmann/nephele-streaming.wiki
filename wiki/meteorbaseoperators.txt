@@ -1,0 +1,28 @@
+On this page, we describe the syntax and semantics of the [[wiki:sopremobase|base operators]] in Meteor by examples.
+
+====== Relational operators ======
+
+===== filter =====
+
+===== transform =====
+ 
+===== join =====
+ 
+===== group =====
+ 
+====== Set operators ======
+
+===== intersect =====
+ 
+===== union =====
+ 
+===== subtract =====
+ 
+
+===== union all =====
+
+
+---
+replace 
+pivot 
+split 
