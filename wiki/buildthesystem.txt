@@ -16,7 +16,7 @@ git clone git://github.com/stratosphere-eu/stratosphere.git
 cd stratosphere
 </code>
 
-  * Compile the code and build the system using Maven. The build process will take about 7 minutes. //Unfortunatelly, unit-tests cannot be disabled with ''-DskipTests'' due to a dependency to test code.//
+  * Compile the code and build the system using [[http://maven.apache.org/download.html|Maven 3]]. The build process will take about 7 minutes. //Unfortunatelly, unit-tests cannot be disabled with ''-DskipTests'' due to a dependency to test code.//
 <code>
 mvn clean package
 </code>
