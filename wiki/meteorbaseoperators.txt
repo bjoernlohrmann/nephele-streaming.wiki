@@ -11,26 +11,96 @@ The filter operator filters his input by only retaining those elements where the
 > filter <input> //where// <predicate>;
 
 input: an iterable set of objects of type T (e.g. array of T)
-output: the filtered set of objects of type T (-> count(output) <= count(input)
+
+output: the filtered set of objects of type T (-> count(output) <nowiki><=</nowiki> count(input)
+
 The filter operator automatically binds an iteration variable that can be used in the <predicate>. By default this variable has the same name as the <input>, but can be renamed. To do so the <input> in the described syntax of the operator  has to be replaced with:
-> <iteration variable> in <input> 
+> <iteration variable> in <input>
+
 predicate: an expression that evaluates to a boolean value, this predicate decides which elements of the input are retained.
 
 === Example ===
 default iteration variable
-> **$students** = read from 'hdfs://server/path/students.json';
-> **$teens** = filter **$students** where (now()-**$students**.birthDay).year < 20;
-> write **$teens** to 'hdfs://server/path/result.json';
+> **$students** = read //from// <nowiki>'hdfs://server/path/students.json';</nowiki>
+> **$teens** = filter **$students** //where// (now()-**$students**.birthDay).year < 20;
+> write **$teens** //to// <nowiki>'hdfs://server/path/result.json';</nowiki>
 
 renaming iteration variable
-> $input = read from 'input.json';
-> $result = filter $emp in $input where $emp.mgr or $emp.income > 30000;
-> write $result to 'output.json';
+> **$input** = read //from// 'input.json';
+> **$result** = filter **$emp** in **$input** //where// **$emp**.mgr or **$emp**.income > 30000;
+> write **$result** //to// 'output.json';
 
 ===== transform =====
- 
+The transform operator allows the transformation of each element of an input. This operator takes a set of type T1-elements and transforms them, according to a given expression, to a set of type T2-elements. The SQL-equivalent for this operator is the SELECT-clause.
+
+=== Syntax ===
+> transform <input> //into// <transformation expression>;
+
+input: a set of type T1-elements (e.g. array of T1)
+
+output: a set of transformed elements, each element of this set is of type T2 (-> count(output) == count(input))
+
+The transform operator automatically binds an iteration variable that can be used inside the <transformation expression>. By default this variable has the same name as the <input>, this means values from records can be accessed via $input.key and values from array via $input[index].
+
+transformation expression: This expression defines the transformation. It describes how each element of the result is constructed from his corresponding input-element.
+
+=== Example ===
+> **$input** = read //from// 'input.json';
+> **$result** = transform **$input** //into// {sum: $input.a + $input.b};
+> write **$result** //to// 'output.json';
+
 ===== join =====
- 
+The join operator allows to join two or more input sets into one result-set. The join condition between two inputs can be any expression that evaluates to a boolean value, when joining more than two inputs the condition is assumed to be a conjunction of such expressions. This operator supports multiple types of joins like natural, left- and right-outer and outer-joins. The semantic is equivalent to SQL's JOIN.
+
+=== Syntax ===
+> join <input 1>, <input 2> ...
+> //preserve//? <input name> ... 
+> //where// <join conditions>
+> //into// <output expression>;
+
+input: Two or more sets of objects
+
+output: A set of the result of this join. The structure of the elements of this set is defined by the <output expression>.
+
+join conditions: These expressions define whether a tuple of the input elements is part of the result or not. You can use all kinds of comparisons inside this expressions. 
+
+output expression: This expression defines the structure of the elements of the result set.
+
+preserve: If //preserve// is used for an input, all elements of the specified input will appear in the result set, whether they have found matching values or not. By using the preserve-option you are able to achieve the same semantics as the different OUTER JOIN options in SQL.
+
+The join operator automatically binds the variable **$input i** to each element of <input i>. These variables can be used by both, the <join conditions> and the <output expression> to access the elements of each input. To rename the default-name of the variable **$input i** the <input i> in the described syntax has to be replaced with <variable name> in <input i>.
+
+=== Example ===
+default variable names without preserve option
+> **$users** = read //from// 'users.json';
+> **$pages** = read //from// 'pages.json';
+> **$result** = join **$users**, **$pages**
+> //where// **$users**.id == **$pages**.userid
+> //into// { **$users**.name, **$pages**.* };
+> write **$result** //to// 'result.json';
+
+this example renames all of the default variable names
+> **$users** = read //from// 'users.json';
+> **$pages** = read //from// 'pages.json';
+> **$result** = join **$u** in **$users**, **$p** in **$pages**
+> //where// **$u**.id == **$p**.userid
+> //into// { **$u**.name, **$p**.* };
+> write **$result** //to// 'result.json';
+
+the next example makes use of the preserve option
+> **$users** = read //from// 'users.json';
+> **$pages** = read //from// 'pages.json';
+> **$result** = join **$u** in **$users**, **$p** in **$pages**
+> //preserve// **$u**
+> //where// **$u**.id == **$p**.userid
+> //into// { **$u**.name, **$p**.* };
+> write **$result** //to// 'result.json';
+
+to show that not only equi-joins are possible, the following join condition could be used
+> ...
+> //where// **$u**.id < **$p**.userid
+>...
+
 ===== group =====
  
 ====== Set operators ======
