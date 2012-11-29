@@ -164,13 +164,52 @@ output: a set of elements of type T that are contained in all input sets
 > write **$commonUsers** //to// 'commonUsers.json';
 
 ===== union =====
+The union operator computes the set-based union of two or more inputs.
 
+=== Syntax ===
+> union <input 1>, <input 2> ...;
+
+input: two or more sets of elements of type T (e.g. array of type T)
+
+output: a set of elements of type T that are contained in at least one of the inputs
+
+=== Example ===
+> **$users1** = read //from// 'users1.json';
+> **$users2** = read //from// 'users2.json';
+> **$allUsers** = union **$users1**, **$users2**;
+> write **$allUsers** //to// 'allUsers.json';
 
 ===== subtract =====
- 
+The substract operator computes the difference between two or more inputs. The result contains all elements of the first input that are not part of the other inputs.
+
+=== Syntax ===
+> subtract <input 1>, <input 2> ...;
+
+input: two or more sets of elements of type T (e.g. array of type T)
+
+output: a set of elements of type T that are contained in the first input but not in all others
+
+=== Example ===
+> **$oldUsers** = read //from// 'oldUsers.json';
+> **$currentUsers = read //from// 'currentUsers.json';
+> **$newUsers** = subtract **$currentUsers**, **$oldUsers**;
+> write **$newUsers** //to// 'newUsers.json';
 
 ===== union all =====
+The union all operator computes the bag-based union of two or more inputs.
 
+=== Syntax ===
+> union all <input 1>, <input 2> ...;
+
+input: two or more sets of elements of type T (e.g. array of type T)
+
+output: a set of elements of type T that are contained in at least one of the inputs (may contain duplicates)
+
+=== Example ===
+> **$users1** = read //from// 'users1.json';
+> **$users2** = read //from// 'users2.json';
+> **$allUsers** = union all **$users1**, **$users2**;
+> write **$allUsers** //to// 'allUsers.json';
 
 ---
 replace 
