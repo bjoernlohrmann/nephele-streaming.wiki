@@ -102,13 +102,70 @@ to show that not only equi-joins are possible, the following join condition coul
 >...
 
 ===== group =====
- 
+The group operator groups the elements of one or more inputs on a grouping key into one output. The resulting output contains one item for each group. During the process of transforming a whole group into the result item aggregate functions like count() and sum() can be applied. If the group operator is specified with a single input, its semantic is equivalent to SQL's GROUP BY clause. 
+
+=== Syntax ===
+single input
+> group <input> by <grouping expression> into <aggregation expression>;
+
+input: a set of elements of type T (e.g. array of type T)
+
+output: A set of the resulting groups, each group is represented by a single item of type T2. The structure of this items is defined by the <aggregation expression>.
+
+grouping expression: This part is optional and defines the way of how to extract the grouping key from the elements of the input. The resulting key is used to group the elements together. If only one global aggregate should be generated as the result the described syntax can be modified like this example:
+> group <input> into <aggregation expression>;
+
+aggregation expression: This expression is evaluated for each group and results in an item of type T2. This expression can apply functions like count() or sum() to aggregate the elements of a group.
+
+The group operator automatically binds a variable name. Both, <grouping expression> and <aggregation expression> can use this name (<grouping expression> -> elements of the input, <aggregation expression> -> a single group). By default this name is the same as the input, but as any variable in meteor operators, renaming is possible. To do so the <input> in the described syntax has to be replaced with <variable name> in <input>.
+
+multiple inputs
+> group <input 1> by <grouping expression 1>, <input 2> by <grouping expression 2> ... into <aggregation expression>;
+
+=== Example ===
+Single input -> single, global aggregate
+> **$employees** = read //from// 'employees.json';
+> **$result** = group **$employees** //into// count(**$employees**);
+> write **$result** //to// 'output.json';
+
+Single input -> partition into several groups and apply a function per group
+> **$employees** = read //from// 'employees.json';
+> **$result** = group **$employees** //by// **$employees**.dept //into// {**$employees**[0].dept, total: sum(**$employees**[*].income)};
+> write **$result** //to// 'output.json';
+
+Single input -> renaming default variable names, partition into several groups and apply a function per group
+> **$employees** = read //from// 'employees.json';
+> **$result** = group **$e** in **$employees** //by// **$e**.dept //into// {**$e**[0].dept, total: sum(**$e**[*].income)};
+> write **$result** //to// 'output.json';
+
+Multiple inputs -> 
+> **$employees** = read //from// 'employees.json';
+> **$depts** = read //from// 'departments.json';
+> **$result** = group **$es** in **$employees** //by// **$es**.dept, **$ds** in **$depts** //by// **$ds**.did
+> //into// { dept: **$ds**.did, deptName: **$ds**[0].name, emps: **$es**[*].id, numEmps: count(**$es**) };
+> write **$result** //to// 'output.json';
+
 ====== Set operators ======
 
 ===== intersect =====
- 
+The intersect operator computes the intersection between two or more inputs.
+
+=== Syntax ===
+> intersect <input 1>, <input 2> ...;
+
+input: two or more sets of elements of type T (e.g. array of type T)
+
+output: a set of elements of type T that are contained in all input sets
+
+=== Example ===
+> **$users1** = read //from// 'users1.json';
+> **$users2** = read //from// 'users2.json';
+> **$commonUsers** = intersect **$users1**, **$users2**;
+> write **$commonUsers** //to// 'commonUsers.json';
+
 ===== union =====
- 
+
+
 ===== subtract =====
  
 
