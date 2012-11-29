@@ -191,7 +191,7 @@ output: a set of elements of type T that are contained in the first input but no
 
 === Example ===
 > **$oldUsers** = read //from// 'oldUsers.json';
-> **$currentUsers = read //from// 'currentUsers.json';
+> **$currentUsers** = read //from// 'currentUsers.json';
 > **$newUsers** = subtract **$currentUsers**, **$oldUsers**;
 > write **$newUsers** //to// 'newUsers.json';
 
