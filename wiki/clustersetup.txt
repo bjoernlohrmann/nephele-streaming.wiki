@@ -342,8 +342,7 @@ Since the //intra-node-parallelism// is typically the number of cores, and more 
 Each network buffer is by default 64 KiBytes large. Recall that network buffers are allocated as direct buffers. In the above example, the system would allocate roughly 300 MiBytes for read and another 300 MiBytes for write buffers. The amount of direct memory that can be allocated is relative to the size of the Java Heap. If the TaskManager crashes at start-up with //OutOfMemoryError: Direct buffer memory//, the TaskManager had to little direct memory available to allocate the specified amount of buffers. You either need to increase the Heap size of the JVM, or decrease the number of buffers or the buffer size in that case.
 
 The number and size of network buffers can be configured with the following parameters:
-  * //channel.network.numberOfReadBuffers//, 
-  * //channel.network.numberOfWriteBuffers//, and
+  * //channel.network.numberOfBuffers//, and
   * //channel.network.bufferSizeInBytes//.
 
 Please see the [[ConfigReference|Configuration Reference]] for details.
