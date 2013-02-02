@@ -65,5 +65,5 @@ See [[ExecutePactProgram|here]] for details on how to specify paths for Nephele.
 ===== Test Data Sets =====
 
 We provide a small RDF test data set which is a subset of a Billion-Triple-Challenge data set {{wiki:rdfdataset.tar.gz|RDFDataSet.tar.gz}} (77KB, 1.8MB uncompressed).
-If you want to run the example with (a lot) more test data, you can download a larger subset (or the whole) Billion-Triple-Challenge data set from [[http://vmlion25.deri.ie/|http://vmlion25.deri.ie]].
+If you want to run the example with (a lot) more test data, you can download a larger subset (or the whole) Billion-Triple-Challenge data set from [[http://km.aifb.kit.edu/projects/btc-2009/|http://km.aifb.kit.edu/projects/btc-2009/]].
 
