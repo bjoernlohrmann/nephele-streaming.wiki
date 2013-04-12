@@ -46,11 +46,11 @@ transformation expression: This expression defines the transformation. It descri
 
 === Example ===
 > **$input** = read //from// 'input.json';
-> **$result** = transform **$input** //into// {sum: $input.a + $input.b};
+> **$result** = transform **$input** //into// {sum: $input.a + $input.b; first: $input[0]};
 > write **$result** //to// 'output.json';
 
 ===== join =====
-The join operator allows to join two or more input sets into one result-set. The join condition between two inputs can be any expression that evaluates to a boolean value, when joining more than two inputs the condition is assumed to be a conjunction of such expressions. This operator supports multiple types of joins like natural, left- and right-outer and outer-joins. The semantic is equivalent to SQL's JOIN.
+The join operator allows to join two or more input sets into one result-set. Although this operator only allows joins between two or more inputs, a self-join can simply be realized by specifying the same data-source as both inputs. The join condition between two inputs can be any expression that evaluates to a boolean value, when joining more than two inputs the condition is assumed to be a conjunction of such expressions. This operator supports multiple types of joins like natural, left- and right-outer and outer-joins. The semantic is equivalent to SQL's JOIN.
 
 === Syntax ===
 > join <input 1>, <input 2> ...
@@ -64,7 +64,7 @@ output: A set of the result of this join. The structure of the elements of this 
 
 join conditions: These expressions define whether a tuple of the input elements is part of the result or not. You can use all kinds of comparisons inside this expressions. 
 
-output expression: This expression defines the structure of the elements of the result set.
+output expression: This expression defines the structure of the elements of the result set. To minimize the copy&paste work when keeping all attributes of the input exactly the same in the output, $input.* can be used.
 
 preserve: If //preserve// is used for an input, all elements of the specified input will appear in the result set, whether they have found matching values or not. By using the preserve-option you are able to achieve the same semantics as the different OUTER JOIN options in SQL.
 
