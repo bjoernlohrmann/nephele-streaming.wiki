@@ -19,6 +19,15 @@ The next two lines filter the data by a boolean expression that only retains stu
 
 Finally, the results are written back to the HDFS. We assume that in most complex analysis workflows, the result set is too large to print it to the user in any meaningful way. Consequently, there is currently no options to directly inspect the result set but users will have to open the result files.
 
+In addition to the already described usecase, where the data is stored within the hdfs, meteor also supports other filesystems. To show this case the example from above stays the same, only the data-read and -write steps are altered.
+
+> **$students** = read //from// <nowiki>'file:///home/user/students.json';</nowiki>
+> **$teens** = filter **$students**
+>     //where// (now()-**$students**.birthDay).year < 20;
+> write **$teens** //to// <nowiki>'file:///home/user/result.json'</nowiki>;
+
+In this case the input and output files are stored in the users homedirectory.
+
 ==== Adding a Package ====
 
 One of the main design goals of the higher level language layer of Stratosphere is the support for a large variety of applications. As we neither want to nor can develop and maintain all possible operators, we encourage power users to [SopremoOperators develop their own operators]. We will collect all packages that are developed for Stratopshere on a [SopremoPackages specific page] for reference.
