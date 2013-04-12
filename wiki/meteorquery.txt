@@ -101,9 +101,6 @@ There is no restriction in how many packages can be combined in one script. We e
 > <wrap hi>    };</wrap>
 >
 > write **$teensInNews** //to// <nowiki>'hdfs://server/path/result.json'</nowiki>; 
-</pre>
-</div>
-}}}
 
 The additional operators coexist with the data cleansing operators. In fact, both operators also coexist with the base operator package that is implicitly included in Meteor scripts.
 
