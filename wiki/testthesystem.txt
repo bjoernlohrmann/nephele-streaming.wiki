@@ -11,7 +11,7 @@ Modern software engineering methodologies are based on iterative and incremental
   * Continuous build integration: Tests run "out of the box" (self-contained standalone mini-clusters)
   * JUnit: We provide extensions to the popular JUnit framework
 
-A user-defined **Test-Case** extends the provided TestBase class which in turn is based on JUnit. The TestBase class acts as a "facade" and mainly reads the configuration, initialized a ClusterProdiver instance and runs the test case. 
+A user-defined **Test-Case** extends the provided TestBase class which in turn is based on JUnit. The TestBase class acts as a "facade" and mainly reads the configuration, initializes a ClusterProdiver instance and runs the test case. 
 
 The central component **ClusterProvider** provides encapsulated access to two crucial components of an execution environment: the filesystem (local or HDFS) and the job execution engine (Nephele). Each component can be configured to run in different execution modes. The following execution modes are supported:
 
