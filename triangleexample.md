@@ -34,7 +34,7 @@ Three arguments must be provided to the ''getPlan()'' method of the example job:
  2.  ''String inputRDFTriples'': Path to the input RDF triples.
  3.  ''String outputTriangles'': Destination path for the output of result triangles.
 
-See [here](ExecutePactProgram) for details on how to specify paths for Nephele.
+See [here](executepactprogram) for details on how to specify paths for Nephele.
 ## Test Data Sets
 
 We provide a small RDF test data set which is a subset of a Billion-Triple-Challenge data set {{wiki:RDFDataSet.tar.gz}} (77KB, 1.8MB uncompressed).

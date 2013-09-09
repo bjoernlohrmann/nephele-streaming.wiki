@@ -54,7 +54,7 @@ Four arguments must be provided to the ''getPlan()'' method of the example job:
  3.  ''String clusterCenters'': Path to the input cluster centers.
  4.  ''String outputPath'': Destination path for the result.
 
-See [here](ExecutePactProgram) for details on how to specify paths for Nephele.
+See [here](executepactprogram) for details on how to specify paths for Nephele.
 
 ## Data Generator
 

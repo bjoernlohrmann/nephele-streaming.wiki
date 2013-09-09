@@ -1,6 +1,6 @@
 # Meteor Query Language
 
 
-*  [Formulating a Query](MeteorQuery)
+*  [Formulating a Query](meteorquery)
 
-*  [Executing a Query](MeteorExecution)
+*  [Executing a Query](meteorexecution)

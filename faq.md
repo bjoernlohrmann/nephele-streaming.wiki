@@ -6,9 +6,9 @@
 
 There are a couple of ways to track the progress of a PACT program or Nephele job: 
 
-*  Use Nephele's visualization tool. The tool reports the states of all subtasks. If *profiling* is enabled (see [Configuration Reference](ConfigReference)), the load of all threads and all involved instances is displayed as well. See NepheleGUI to learn how to configure, run and use it.
+*  Use Nephele's visualization tool. The tool reports the states of all subtasks. If *profiling* is enabled (see [Configuration Reference](configreference)), the load of all threads and all involved instances is displayed as well. See NepheleGUI to learn how to configure, run and use it.
 
-*  Execute a PACT program on the PACT command line client with *"wait"* option (-w). The client waits until the job is finished and prints its progress (status changes of all subtasks) to standard out. See the [PACT client documentation](ExecutePactProgram) for details.
+*  Execute a PACT program on the PACT command line client with *"wait"* option (-w). The client waits until the job is finished and prints its progress (status changes of all subtasks) to standard out. See the [PACT client documentation](executepactprogram) for details.
 
 *  All status changes are logged to the JobManager's log file. Track it with:  ''tail -f ../log/nephele-`<user>`-jobmanager-`<host>`.log''.
 
@@ -23,7 +23,7 @@ There are a couple of ways to track the progress of a PACT program or Nephele jo
 
 **How can I start the system from within Eclipse, when I checked out the source code?**
 
-The [Stratosphere Development with Eclipse](EclipseImport) guide explains how to import the source code into Eclipse and run / debug Nephele in local mode directly from Eclipse.
+The [Stratosphere Development with Eclipse](eclipseimport) guide explains how to import the source code into Eclipse and run / debug Nephele in local mode directly from Eclipse.
 
 ## Errors
 
@@ -73,7 +73,7 @@ Verfiy that you exception has a stack trace like the following:
 
 To solve that problem, follow these steps:
  1.  Check which Version you have.
- 2.  Checkout the Stratosphere source code. The guide is in [Building the System](BuildTheSystem)
+ 2.  Checkout the Stratosphere source code. The guide is in [Building the System](buildthesystem)
  3.  Open the file pom.xml in the stratosphere root directory. It should contain an entry`<code>`
 `<dependencyManagement>`
         <!--
@@ -95,7 +95,7 @@ To solve that problem, follow these steps:
 
 4) Change the version from 0.20.2 to the version that you are using
 
-5) Build the system as described in [Building the System](BuildTheSystem)
+5) Build the system as described in [Building the System](buildthesystem)
 
 
 **I can't stop Nephele with the provided stop-scripts. What can I do?**
@@ -117,7 +117,7 @@ OutOfMemoryExceptions in Java are kind of tricky. The exception is not necessari
 
 First, you should check whether your program consumed too much memory and try to minimize the memory footprint of your code. Because Stratosphere accumulates data internally in a byte representation in pre-reserved memory, it is mostly the user code that consumes too much memory.\\
 
-If your user code simply has a large memory requirement, you can decrease the size of the memory managed by the MemoryManager using the parameter ''taskmanager.memory.size''. This will leave more memory to JVM heap. See the [Configuration Reference](ConfigReference) for details. 
+If your user code simply has a large memory requirement, you can decrease the size of the memory managed by the MemoryManager using the parameter ''taskmanager.memory.size''. This will leave more memory to JVM heap. See the [Configuration Reference](configreference) for details. 
 
 **Why do the TaskManager log files become so huge?**
 
@@ -129,7 +129,7 @@ Check the logging behavior of your jobs. You should not emit log statements on p
 **My PACT or Nephele programs make very slow progress. What can I do?**
 
 If you run Nephele in a massively parallel setting (100+ parallel threads), you should adapt the number of write buffers. As a rule-of-thumb, the number of write buffers should be \\
-*(2 * numberOfNodes * numberOfTasksPerNode%%^2 )* See [Configuration Reference](ConfigReference) for details.
+*(2 * numberOfNodes * numberOfTasksPerNode%%^2 )* See [Configuration Reference](configreference) for details.
 
 
 ## Features

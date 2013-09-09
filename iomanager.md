@@ -4,7 +4,7 @@ The I/O manager is Nephele's component that should be used by user programs to w
 
 The I/O manager and the readers and writers are contained in the package //[eu.stratosphere.nephele.services.iomanager](https///github.com/stratosphere-eu/stratosphere/tree/master/nephele/nephele-common/src/main/java/eu/stratosphere/nephele/services/iomanager)//. The I/O manager provides only abstractions for reading / writing entire memory pages. Abstractions for record streams are given though [ChannelReaderInputView](https///github.com/stratosphere-eu/stratosphere/tree/master/nephele/nephele-common/src/main/java/eu/stratosphere/nephele/services/iomanager/ChannelReaderInputView.java) and [ChannelWriterOutputView](https///github.com/stratosphere-eu/stratosphere/tree/master/nephele/nephele-common/src/main/java/eu/stratosphere/nephele/services/iomanager/ChannelWriterOutputView.java).
 
-The files creates by the I/O manager are temporary files that live only in the scope of one job. They are by default created in the system's temp directory and are described by channel IDs, which encapsulate their path. The path of the temp files is configured with the parameter *taskmanager.tmp.dir*. Refer to the [Configuration Reference](ConfigReference) for details.
+The files creates by the I/O manager are temporary files that live only in the scope of one job. They are by default created in the system's temp directory and are described by channel IDs, which encapsulate their path. The path of the temp files is configured with the parameter *taskmanager.tmp.dir*. Refer to the [Configuration Reference](configreference) for details.
 
 ## Block Channels
 

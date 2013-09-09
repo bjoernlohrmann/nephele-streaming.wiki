@@ -1,16 +1,16 @@
 # Stratosphere Development
 
 
-*  [The System's Architecture](SystemArchitecture)
+*  [The System's Architecture](systemarchitecture)
 
-*  [Source Code Structure](SourceCodeStructure)
+*  [Source Code Structure](sourcecodestructure)
 
-*  [Build Stratosphere](BuildTheSystem)
+*  [Build Stratosphere](buildthesystem)
 
-*  [Stratosphere Development with Eclipse](EclipseImport)
+*  [Stratosphere Development with Eclipse](eclipseimport)
 
-*  [Test Stratosphere](TestTheSystem)
+*  [Test Stratosphere](testthesystem)
 
-*  [Coding Guidelines](CodingGuidelines)
+*  [Coding Guidelines](codingguidelines)
 
-*  [Licensing](Licensing)
+*  [Licensing](licensing)

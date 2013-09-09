@@ -9,23 +9,23 @@ The source code of all example jobs can be found in the pact-example module ([ht
 ## Classic MapReduce
 
 
-*  [WordCount](WordCountExample)
+*  [WordCount](wordcountexample)
 
 ## Relational Queries
 
 
 *  [TPC-H Query 3](TPCH-Q3Example)
 
-*  [Weblog Analysis](WeblogExample)
+*  [Weblog Analysis](weblogexample)
 
 ## Data Mining
 
 
-*  [K-Means Iteration](KMeansExample)
+*  [K-Means Iteration](kmeansexample)
 
 ## Graph Analysis Algorithms
 
 
 *  [Pairwise Shortest Paths](A2ASPExample)
 
-*  [Triangle Enumeration](TriangleExample)
+*  [Triangle Enumeration](triangleexample)
