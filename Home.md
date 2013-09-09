@@ -1,59 +1,58 @@
-# Main
 
-*  **[Getting Started](wiki/GettingStarted)**
-
-
-*  **[Setup & Configuration](wiki/SetupAndConfig)**
-    * [Cluster Setup](wiki/ClusterSetup)
-    * [Cloud Setup](wiki/CloudSetup)
-    * [Instances and Parallel Scheduling](wiki/InstancesAndScheduling)
-    * [Configuration Reference](wiki/ConfigReference)
-    * [Using Nephele with Channel Compression](wiki/NepheleCompression)
+*  **[Getting Started](GettingStarted)**
 
 
-*  **[Pact Programming Model](wiki/PactProgrammingModel)**
-    * [The PACT Programming Model](wiki/PactPM)
-    * [Write a PACT Program](wiki/WritePactProgram)
-    * [Example PACT Programs](wiki/PactExamples)
-    * [Execute a Program](wiki/ExecutePactProgram)
-    * [Test a PACT Program](wiki/TestPactProgram)
-    * [Best Practices of PACT Programming](wiki/AdvancedPactProgramming)
-    * [Deployment with Ant](wiki/AntDeployment)
+*  **[Setup & Configuration](SetupAndConfig)**
+    * [Cluster Setup](ClusterSetup)
+    * [Cloud Setup](CloudSetup)
+    * [Instances and Parallel Scheduling](InstancesAndScheduling)
+    * [Configuration Reference](ConfigReference)
+    * [Using Nephele with Channel Compression](NepheleCompression)
 
 
-*  **[Writing Nephele Jobs](wiki/WritingNeheleJobs)**
+*  **[Pact Programming Model](PactProgrammingModel)**
+    * [The PACT Programming Model](PactPM)
+    * [Write a PACT Program](WritePactProgram)
+    * [Example PACT Programs](PactExamples)
+    * [Execute a Program](ExecutePactProgram)
+    * [Test a PACT Program](TestPactProgram)
+    * [Best Practices of PACT Programming](AdvancedPactProgramming)
+    * [Deployment with Ant](AntDeployment)
 
 
-*  **[Meteor Query Language](wiki/MeteorQL)**
-    * [Formulating a Query](wiki/MeteorQuery)
-    * [Executing a Query](wiki/MeteorExecution)
-    * [Standard operators in Meteor](wiki/MeteorBaseOperators)
+*  **[Writing Nephele Jobs](WritingNeheleJobs)**
 
 
-*  **[Sopremo Operator Model](wiki/SopremoOpMod)**
-    * [The Sopremo Operator Model](wiki/SopremoOM)
-    * [Writing Custom Operators And Packages](wiki/SopremoOperators)
-    * [Evaluation Expressions](wiki/SopremoExpressions)
-    * [Existing Sopremo Packages](wiki/SopremoPackages)
-    * [Serialization to PactRecords](wiki/SopremoSerialization)
+*  **[Meteor Query Language](MeteorQL)**
+    * [Formulating a Query](MeteorQuery)
+    * [Executing a Query](MeteorExecution)
+    * [Standard operators in Meteor](MeteorBaseOperators)
 
 
-*  **[FAQ](wiki/FAQ)**
+*  **[Sopremo Operator Model](SopremoOpMod)**
+    * [The Sopremo Operator Model](SopremoOM)
+    * [Writing Custom Operators And Packages](SopremoOperators)
+    * [Evaluation Expressions](SopremoExpressions)
+    * [Existing Sopremo Packages](SopremoPackages)
+    * [Serialization to PactRecords](SopremoSerialization)
 
 
-*  **[Stratosphere Development](wiki/StratosphereDev)**
-    * [The System's Architecture](wiki/SystemArchitecture)
-    * [Source Code Structure](wiki/SourceCodeStructure)
-    * [Build Stratosphere](wiki/BuildTheSystem)
-    * [Stratosphere Development with Eclipse](wiki/EclipseImport)
-    * [Test Stratosphere](wiki/TestTheSystem)
-    * [Coding Guidelines](wiki/CodingGuidelines)
-    * [Licensing](wiki/Licensing)
+*  **[FAQ](FAQ)**
+
+
+*  **[Stratosphere Development](StratosphereDev)**
+    * [The System's Architecture](SystemArchitecture)
+    * [Source Code Structure](SourceCodeStructure)
+    * [Build Stratosphere](BuildTheSystem)
+    * [Stratosphere Development with Eclipse](EclipseImport)
+    * [Test Stratosphere](TestTheSystem)
+    * [Coding Guidelines](CodingGuidelines)
+    * [Licensing](Licensing)
 
 
 *  **Updates and Changes**
-    * [Update and Change Policy](wiki/UpdateChangePolicy)
-    * [Changelogs and Updates of Releases](wiki/ChangeLogs)
+    * [Update and Change Policy](UpdateChangePolicy)
+    * [Changelogs and Updates of Releases](ChangeLogs)
 
 
 *  **Accounts**
