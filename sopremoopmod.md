@@ -1,12 +1,12 @@
 # Sopremo Operator Model
 
 
-*  [The Sopremo Operator Model](wiki/SopremoOM)
+*  [The Sopremo Operator Model](SopremoOM)
 
-*  [Writing Custom Operators And Packages](wiki/SopremoOperators)
+*  [Writing Custom Operators And Packages](SopremoOperators)
 
-*  [Evaluation Expressions](wiki/SopremoExpressions)
+*  [Evaluation Expressions](SopremoExpressions)
 
-*  [Existing Sopremo Packages](wiki/SopremoPackages)
+*  [Existing Sopremo Packages](SopremoPackages)
 
-*  [Serialization to PactRecords](wiki/SopremoSerialization)
+*  [Serialization to PactRecords](SopremoSerialization)

@@ -13,7 +13,7 @@ The following Meteor query performs a selection of all students that are teen-ag
 >     //where// (now()-**$students**.birthDay).year < 20;
 > write **$teens** *to* `<nowiki>`hdfs://server/path/result.json`</nowiki>`; 
 
-In the first line, the data set that is read from the 'students.json' is associated with the *variable* *'$students*'. Variables always start with a *'$*' in Meteor. Note that for Meteor input and output paths the same rules apply as for paths of data sources and sinks in PACT programs, i.e. [filesystem prefix and absolute paths](wiki/executepactprogram#specify_data_paths).
+In the first line, the data set that is read from the 'students.json' is associated with the *variable* *'$students*'. Variables always start with a *'$*' in Meteor. Note that for Meteor input and output paths the same rules apply as for paths of data sources and sinks in PACT programs, i.e. [filesystem prefix and absolute paths](executepactprogram#specify_data_paths).
 
 The next two lines filter the data by a boolean expression that only retains students whose age is less than 20. The boolean expression is parsed to an expression tree that evaluates all incoming tuples to a boolean value.
 
@@ -45,7 +45,7 @@ In the following, we add a duplicate removal step to the script.
 
 The ''using'' commands looks for a sopremo-//cleansing//.jar in the current classpath or directory and makes all contained operators available for future usage. 
 
-In the second highlighted fragment, we use and configure the ''remove duplicates'' operator from the [cleansing package](wiki/SopremoCleansing). The operator has two properties *where* and *retain*, which specify the similarity condition and the conflict resolution function. For more details, please refer to the [cleansing package page](wiki/SopremoCleansing).
+In the second highlighted fragment, we use and configure the ''remove duplicates'' operator from the [cleansing package](SopremoCleansing). The operator has two properties *where* and *retain*, which specify the similarity condition and the conflict resolution function. For more details, please refer to the [cleansing package page](SopremoCleansing).
 
 Aside from operators, each Sopremo package may also contain [functions](#functions) and constants. For example, the cleansing package contains the ''levenshtein'' function that is used in the query.
 

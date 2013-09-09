@@ -1,6 +1,6 @@
 # System Architecture
 
-The current prototype of the Stratosphere system is a stack of the [Nephele](Nephele) execution engine, the [PACT](PACT)  programming model and compiler, the [Sopremo operator model](wiki/SopremoOM), and the [meteor query language](wiki/MeteorQuery). 
+The current prototype of the Stratosphere system is a stack of the [Nephele](Nephele) execution engine, the [PACT](PACT)  programming model and compiler, the [Sopremo operator model](SopremoOM), and the [meteor query language](MeteorQuery). 
 
 {{ :wiki:stack.png?500 |}}
 
@@ -30,8 +30,8 @@ The current prototype of the Stratosphere system is a stack of the [Nephele](Nep
     * [PACT Clients](ExecutePactProgram)
 
 
-*  [Sopremo - Overview](wiki/SopremoOM)
+*  [Sopremo - Overview](SopremoOM)
 
 
-*  [Meteor - Overview](wiki/MeteorQuery)
+*  [Meteor - Overview](MeteorQuery)
 

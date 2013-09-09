@@ -1,6 +1,6 @@
 # Meteor Base Operators
 
-On this page, we describe the syntax and semantics of the [base operators](wiki/sopremobase) in Meteor by examples.
+On this page, we describe the syntax and semantics of the [base operators](sopremobase) in Meteor by examples.
 
 # Relational operators
 

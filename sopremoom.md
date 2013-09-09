@@ -8,7 +8,7 @@ An *operator* acts as a building block for a query. It consumes one or more inpu
 
 ### Examplary Sopremo Plan
 
-{{:wiki:sopremo_plan_bw.png?400 |}} The Sopremo plan represents a query that was formulated in [Meteor](wiki/meteorquery#Mixing Packages). Relational operators co-exist with application-specific operators, e.g., data cleansing and information extraction operations such as DuplicateRemoval and EntityAnnotation. The edges represent the flow of data.
+{{:wiki:sopremo_plan_bw.png?400 |}} The Sopremo plan represents a query that was formulated in [Meteor](meteorquery#Mixing Packages). Relational operators co-exist with application-specific operators, e.g., data cleansing and information extraction operations such as DuplicateRemoval and EntityAnnotation. The edges represent the flow of data.
 
 ### Operators
 

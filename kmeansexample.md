@@ -17,7 +17,7 @@ The algorithm operates in five steps (see figure below):
 
 {{wiki:k-means_taskDescription.png?800}}
 
-A detailed discussion of the K-Means clustering algorithm can be found here: [http://en.wikipedia.org/wiki/K-means_clustering](http://en.wikipedia.org/wiki/K-means_clustering)
+A detailed discussion of the K-Means clustering algorithm can be found here: [Wikipedia: K-Means](http://en.wikipedia.org/wiki/K-means_clustering)
 
 ## PACT Program
 

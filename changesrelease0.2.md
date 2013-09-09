@@ -23,7 +23,7 @@
 ## Pact
 
 
-*  Data-Model changed to PactRecord, ageneric tuple model (see http://www.stratosphere.eu/wiki/doku.php/wiki:PactRecord)    
+*  Data-Model changed to PactRecord, ageneric tuple model (see [PactRecord](pactrecord))    
     * Schema free tuples
     * Lazy serialization / deserialization of fields
     * Sparse representation of null fields
