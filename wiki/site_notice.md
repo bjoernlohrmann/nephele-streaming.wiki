@@ -1,1 +1,2 @@
-====== Stratosphere Documentation ======
+# Stratosphere Documentation
+

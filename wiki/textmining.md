@@ -1,4 +1,4 @@
-====== Examples ======
+# Examples
 
 {{wiki:SimpleTmPipeline.jpg}}
 

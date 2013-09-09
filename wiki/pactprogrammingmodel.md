@@ -1,9 +1,16 @@
-====== Pact Programming Model ======
+# Pact Programming Model
 
-  * [[wiki:PactPM|The PACT Programming Model]]
-  * [[wiki:WritePactProgram|Write a PACT Program]]
-  * [[wiki:PactExamples|Example PACT Programs]]
-  * [[wiki:ExecutePactProgram|Execute a Program]]
-  * [[wiki:TestPactProgram|Test a PACT Program]]
-  * [[wiki:AdvancedPactProgramming|Best Practices of PACT Programming]]
-  * [[wiki:AntDeployment|Deployment with Ant]]
+
+*  [The PACT Programming Model](wiki/PactPM)
+
+*  [Write a PACT Program](wiki/WritePactProgram)
+
+*  [Example PACT Programs](wiki/PactExamples)
+
+*  [Execute a Program](wiki/ExecutePactProgram)
+
+*  [Test a PACT Program](wiki/TestPactProgram)
+
+*  [Best Practices of PACT Programming](wiki/AdvancedPactProgramming)
+
+*  [Deployment with Ant](wiki/AntDeployment)

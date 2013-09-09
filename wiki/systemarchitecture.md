@@ -1,30 +1,37 @@
-====== System Architecture ======
+# System Architecture
 
-The current prototype of the Stratosphere system is a stack of the [[Nephele|Nephele]] execution engine, the [[PACT|PACT]]  programming model and compiler, the [[wiki:SopremoOM|Sopremo operator model]], and the [[wiki:MeteorQuery|meteor query language]]. 
+The current prototype of the Stratosphere system is a stack of the [Nephele](Nephele) execution engine, the [PACT](PACT)  programming model and compiler, the [Sopremo operator model](wiki/SopremoOM), and the [meteor query language](wiki/MeteorQuery). 
 
 {{ :wiki:stack.png?500 |}}
 
-  * [[Nephele|Nephele - Overview]]
 
-  * Nephele Components
-    * [[JobManager|JobManager]]
-    * [[TaskManager|TaskManager]]
-    * [[InstanceManager|InstanceManager]]
-    * [[Scheduler|Scheduler]]
-    * [[MemoryManager|MemoryManager]]
-    * [[IOManager|IOManager]]
-    * [[NepheleGUI]]
-    * [[Nephele|Client]]
+*  [Nephele - Overview](Nephele)
 
-  * [[PACT|PACT - Overview]]
 
-  * PACT Components
-    * [[PactPM|PACT Programming Model]]
-    * [[PactCompiler|PACT Compiler]]
-    * [[PactStrategies|Internal PACT Strategies]]
-    * [[PactMemoryManagement|PACT Memory Management]]
-    * [[ExecutePactProgram|PACT Clients]]
+*  Nephele Components
+    * [JobManager](JobManager)
+    * [TaskManager](TaskManager)
+    * [InstanceManager](InstanceManager)
+    * [Scheduler](Scheduler)
+    * [MemoryManager](MemoryManager)
+    * [IOManager](IOManager)
+    * [NepheleGUI](NepheleGUI)
+    * [Client](Nephele)
 
-  * [[wiki:SopremoOM|Sopremo - Overview]]
 
-  * [[wiki:MeteorQuery|Meteor - Overview]]
+*  [PACT - Overview](PACT)
+
+
+*  PACT Components
+    * [PACT Programming Model](PactPM)
+    * [PACT Compiler](PactCompiler)
+    * [Internal PACT Strategies](PactStrategies)
+    * [PACT Memory Management](PactMemoryManagement)
+    * [PACT Clients](ExecutePactProgram)
+
+
+*  [Sopremo - Overview](wiki/SopremoOM)
+
+
+*  [Meteor - Overview](wiki/MeteorQuery)
+

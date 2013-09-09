@@ -10,89 +10,89 @@ Bits and pieces:
 
 (Aljoscha Krettek)
 
-[[gettingstarted]]--done\\
-[[configreference]]--done\\
-[[cloudsetup]]--done\\
-[[clustersetup]]--done\\
-[[faq]]--done\\
-[[helpfulscripts]]--done\\
-[[licensing]]--done\\
-[[logos]]--done\\
-[[updatechangepolicy]]--done\\
-[[updateschangeson0.1]]--done\\
-[[changelogs]]--done\\
-[[changesrelease0.1.1]]--done\\
-[[changesrelease0.1.2]]--done\\
+[gettingstarted](gettingstarted)--done\\
+[configreference](configreference)--done\\
+[cloudsetup](cloudsetup)--done\\
+[clustersetup](clustersetup)--done\\
+[faq](faq)--done\\
+[helpfulscripts](helpfulscripts)--done\\
+[licensing](licensing)--done\\
+[logos](logos)--done\\
+[updatechangepolicy](updatechangepolicy)--done\\
+[updateschangeson0.1](updateschangeson0.1)--done\\
+[changelogs](changelogs)--done\\
+[changesrelease0.1.1](changesrelease0.1.1)--done\\
+[changesrelease0.1.2](changesrelease0.1.2)--done\\
 
 Mostly nephele stuff:
 
 (Stephan Ewen, Fabian Hüske, evtl. Aljoscha, evtl. Daniel, Philipp Richter for the Nephele part)
 (Wir teilen das bei uns auf)
 
-[[nephele]] done\\
-[[nephelecompression]] done\\
-[[nephelevisualization]]\\
-[[jobmanager]] done\\
-[[taskmanager]] done\\
-[[instancemanager]] done\\
-[[instancesandscheduling]] done\\
-[[memorymanager]] done\\
-[[iomanager]] done\\
-[[writingnehelejobs]] done\\
+[nephele](nephele) done\\
+[nephelecompression](nephelecompression) done\\
+[nephelevisualization](nephelevisualization)\\
+[jobmanager](jobmanager) done\\
+[taskmanager](taskmanager) done\\
+[instancemanager](instancemanager) done\\
+[instancesandscheduling](instancesandscheduling) done\\
+[memorymanager](memorymanager) done\\
+[iomanager](iomanager) done\\
+[writingnehelejobs](writingnehelejobs) done\\
 
 Mostly PACT stuff:
 
-[[pact]] done\\
-[[pactcompiler]] done\\
-[[pactexamples]] done\\
-[[pactmemorymanagement]] done\\
-[[pactmodule]] -- SOPREMO \\
-[[pactoptimization]] -- not public / DELETED\\
-[[pactpm]] done\\
-[[pactrewriting]] -- not public / DELETED\\
-[[pactstrategies]] done\\
-[[advancedpactprogramming]] done\\
-[[writepactprogram]] done\\
-[[testpactprogram]]\\
-[[dataformats]] done\\
-[[executepactprogram]] done\\
+[pact](pact) done\\
+[pactcompiler](pactcompiler) done\\
+[pactexamples](pactexamples) done\\
+[pactmemorymanagement](pactmemorymanagement) done\\
+[pactmodule](pactmodule) -- SOPREMO \\
+[pactoptimization](pactoptimization) -- not public / DELETED\\
+[pactpm](pactpm) done\\
+[pactrewriting](pactrewriting) -- not public / DELETED\\
+[pactstrategies](pactstrategies) done\\
+[advancedpactprogramming](advancedpactprogramming) done\\
+[writepactprogram](writepactprogram) done\\
+[testpactprogram](testpactprogram)\\
+[dataformats](dataformats) done\\
+[executepactprogram](executepactprogram) done\\
 
 Examples:
 
 (Rico Bergmann)
 
-[[a2aspexample]] done\\
-[[kmeansexample]] done\\
-[[tpch-q3example]] done\\
-[[triangleexample]] done\\
-[[weblogexample]] done\\
+[a2aspexample](a2aspexample) done\\
+[kmeansexample](kmeansexample) done\\
+[tpch-q3example](tpch-q3example) done\\
+[triangleexample](triangleexample) done\\
+[weblogexample](weblogexample) done\\
 
 (Aljoscha Krettek)
 
-[[wordcountexample]] done\\
-[[textmining]] done\\
+[wordcountexample](wordcountexample) done\\
+[textmining](textmining) done\\
 
 For developers:
 
-[[sourcecodestructure]] done\\
-[[systemarchitecture]] done\\
-[[testconfiguration]] internal and only draft -- DELETED\\
+[sourcecodestructure](sourcecodestructure) done\\
+[systemarchitecture](systemarchitecture) done\\
+[testconfiguration](testconfiguration) internal and only draft -- DELETED\\
 
 (Astrid Rheinländer + student Jörg)
 
-[[testingguidelines]]--done\\
-[[testthesystem]]--done\\
-[[unittests]]--done\\
-[[antdeployment]]--done\\
-[[buildthesystem]]--done\\
-[[codingguidelines]]--done\\
-[[eclipseimport]]--done\\
-[[eclipsewarningsettings]]--done\\
-[[gitworkflow]]--done\\
+[testingguidelines](testingguidelines)--done\\
+[testthesystem](testthesystem)--done\\
+[unittests](unittests)--done\\
+[antdeployment](antdeployment)--done\\
+[buildthesystem](buildthesystem)--done\\
+[codingguidelines](codingguidelines)--done\\
+[eclipseimport](eclipseimport)--done\\
+[eclipsewarningsettings](eclipsewarningsettings)--done\\
+[gitworkflow](gitworkflow)--done\\
 
 Sopremo:
 
 (Arvid Heise)
-[[sopremo]]\\
-[[sopremoimplementation]]\\
-[[sopremotopact]]\\
+[sopremo](sopremo)\\
+[sopremoimplementation](sopremoimplementation)\\
+[sopremotopact](sopremotopact)\\

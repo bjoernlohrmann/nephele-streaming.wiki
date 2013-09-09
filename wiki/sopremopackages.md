@@ -1,9 +1,13 @@
-===== Sopremo Package =====
+## Sopremo Package
 
-==== Current Packages ====
+### Current Packages
 
-  * [[wiki:SopremoBase|Common operators]] including relational operators
-  * [[wiki:SopremoCleansing|Data quality]] improving operators
-  * [[wiki:SopremoIE|Information Extraction]] operators
 
-==== Developing Custom Packages ====
+*  [Common operators](wiki/SopremoBase) including relational operators
+
+*  [Data quality](wiki/SopremoCleansing) improving operators
+
+*  [Information Extraction](wiki/SopremoIE) operators
+
+### Developing Custom Packages
+

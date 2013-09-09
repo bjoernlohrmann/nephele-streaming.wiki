@@ -1,10 +1,12 @@
-====== Serialization to PactRecords ======
+# Serialization to PactRecords
+
 This section assumes you are familiar with the general structure of PactRecords.
 
-==== Schema inference ====
+### Schema inference
+
 The efficient storage management of data inside PactRecords infers a semi-structured schema. These schema especially extracts all keys that are needed in reduce, match and cogroup jobs inside an Sopremo operator. Thus these jobs are able to access there specificly needed keys more quickly. To determine the actual schema implementation, all Sopremo operators are able to return a set of key expressions. An analysis of these expressions leads to an actual implementation.
 
-==== Schema types ====
+### Schema types
 
 In "eu.stratosphere.sopremo.serializaton" Sopremo defines a varity of schemas. In the following section each of them is described with there resulting PactRecord structure.
 

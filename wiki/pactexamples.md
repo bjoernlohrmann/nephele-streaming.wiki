@@ -1,24 +1,31 @@
-====== Example Jobs ======
+# Example Jobs
 
 The examples consist of a task description and an in-depth discussion of the solving PACT program. \\
 Sample data for the jobs is either provided by data set generators or links to external data sets or data set generators. \\
-The source code of all example jobs can be found in the pact-example module ([[https://github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example]]). \\
-**Please note:** The goal of the PACT programs is to assist you in understanding the PACT programming model. Hence, the code often written in a more understandable way rather than in the most efficient way. If you want to learn how to write efficient and fast PACT programs, have a look at [[advancedpactprogramming|advanced PACT programming]].
+The source code of all example jobs can be found in the pact-example module ([https://github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example](https///github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example)). \\
 
-===== Classic MapReduce =====
+**Please note:** The goal of the PACT programs is to assist you in understanding the PACT programming model. Hence, the code often written in a more understandable way rather than in the most efficient way. If you want to learn how to write efficient and fast PACT programs, have a look at [advanced PACT programming](advancedpactprogramming).
 
-  * [[WordCountExample|WordCount]]
+## Classic MapReduce
 
-===== Relational Queries =====
 
-  * [[TPCH-Q3Example|TPC-H Query 3]]
-  * [[WeblogExample|Weblog Analysis]]
+*  [WordCount](WordCountExample)
 
-===== Data Mining =====
+## Relational Queries
 
-  * [[KMeansExample|K-Means Iteration]]
 
-===== Graph Analysis Algorithms =====
+*  [TPC-H Query 3](TPCH-Q3Example)
 
-  * [[A2ASPExample|Pairwise Shortest Paths]]
-  * [[TriangleExample|Triangle Enumeration]]
+*  [Weblog Analysis](WeblogExample)
+
+## Data Mining
+
+
+*  [K-Means Iteration](KMeansExample)
+
+## Graph Analysis Algorithms
+
+
+*  [Pairwise Shortest Paths](A2ASPExample)
+
+*  [Triangle Enumeration](TriangleExample)

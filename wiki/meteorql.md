@@ -1,4 +1,6 @@
-====== Meteor Query Language ======
+# Meteor Query Language
 
-  * [[wiki:MeteorQuery|Formulating a Query]]
-  * [[wiki:MeteorExecution|Executing a Query]]
+
+*  [Formulating a Query](wiki/MeteorQuery)
+
+*  [Executing a Query](wiki/MeteorExecution)
