@@ -55,7 +55,7 @@ The following section defines when which log level should be used.
 ## Code Style Conventions
 
 We have defined a code style for the Stratosphere project to which all the source code files should comply to. \\
-See the [Eclipse Import](eclipseimport) page for style configuration files and Eclipse configuration instructions.
+See the [Eclipse Import](wiki/eclipseimport) page for style configuration files and Eclipse configuration instructions.
 
 
 

@@ -18,6 +18,6 @@ Most memory views inherit from [AbstractPagedInputView](https///github.com/strat
 ## Default Memory Manager
 
 Nephele provides a //[DefaultMemoryManager](https///github.com/stratosphere-eu/stratosphere/blob/master/nephele/nephele-server/src/main/java/eu/stratosphere/nephele/services/memorymanager/spi/DefaultMemoryManager.java)//. 
-It is started with a certain memory size. The size may be exactly specified (in megabytes) in the Nephele configuration via the parameter ''taskmanager.memory.size'' (see [Configuration Reference](configreference)). If the ''taskmanager.memory.size'' parameter is not specified, the TaskManager instantiates the MemoryManager with a certain ratio of its remaining memory. That amount is determined after all other Nephele services have started and allocated their memory. 
+It is started with a certain memory size. The size may be exactly specified (in megabytes) in the Nephele configuration via the parameter ''taskmanager.memory.size'' (see [Configuration Reference](wiki/configreference)). If the ''taskmanager.memory.size'' parameter is not specified, the TaskManager instantiates the MemoryManager with a certain ratio of its remaining memory. That amount is determined after all other Nephele services have started and allocated their memory. 
 
 Internally, the memory manager reserves the memory by allocating byte arrays upon startup time. At runtime it only distributed and re-collects those byte arrays.

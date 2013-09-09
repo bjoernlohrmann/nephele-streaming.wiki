@@ -121,7 +121,7 @@ The PACT command-line client features actions to submit, cancel, list, and get i
 
 The command-line client is configured in *./conf/pact-user.xml*. The configuration includes parameters that are used by the compiler, such as the default parallelism, intra-node parallelism, and the limit to the number of instances to use. \\
 The JobManager to which PACT programs are submitted is configured by specifying host and port in *./conf/nephele-user.xml*. \\
-Refer to the [Configuration Reference](configreference) for details.
+Refer to the [Configuration Reference](wiki/configreference) for details.
 
 
 # The PACT Web Interface
@@ -188,7 +188,7 @@ The plan view shows the data flow of the PACT program. In contrast to the previe
 
 The detail view shows the details of a PACT node. To change the PACT whose details are displayed, click on the corresponding node in the upper plan view. The following information is displayed:
 
-*  PACT Properties: Details on the selected PACT. Refer to the section [Writing Pact Programs](writepactprogram) to learn how to set Output Contracts and the degree of parallelism.
+*  PACT Properties: Details on the selected PACT. Refer to the section [Writing Pact Programs](wiki/writepactprogram) to learn how to set Output Contracts and the degree of parallelism.
 
 *  Global Data Properties: Information on the global properties of the data after the PACT (including the user function) was applied, i.e. properties that hold over all parallel instances.
 
@@ -204,7 +204,7 @@ The detail view shows the details of a PACT node. To change the PACT whose detai
 
 The web interface is configured in *./conf/pact-user.xml*. Values like the server port and the directory for job uploads are defined there. The configuration also states parameters that are used by the compiler, such as the default parallelism, intra-node parallelism, and the limit to the number of instances to use. \\
 The JobManager to which PACT programs are submitted is configured by specifying host and port in *./conf/nephele-user.xml*. \\
-Refer to the [Configuration Reference](configreference) for details.
+Refer to the [Configuration Reference](wiki/configreference) for details.
 
 
 # The PACT Client API (Embedded Client)
@@ -235,6 +235,6 @@ A minimal example for sending a readily packaged pact program to the job manager
 
 
 
-As mentioned before, the embedded client requires a configuration to be passed, describing how to reach the JobManager. As a minimum, the values *jobmanager.rpc.address* and *jobmanager.rpc.port* must be set. The parameters that define the behavior of the PactCompiler (such as the default parallelism, intra-node parallelism, and the limit to the number of instances to use) are also drawn from this configuration. Please refer to the [Configuration Reference](configreference) for details.
+As mentioned before, the embedded client requires a configuration to be passed, describing how to reach the JobManager. As a minimum, the values *jobmanager.rpc.address* and *jobmanager.rpc.port* must be set. The parameters that define the behavior of the PactCompiler (such as the default parallelism, intra-node parallelism, and the limit to the number of instances to use) are also drawn from this configuration. Please refer to the [Configuration Reference](wiki/configreference) for details.
 
 As an alternative, the client can be started with a Java [InetSocketAddress](http://download.oracle.com/javase/6/docs/api/java/net/InetSocketAddress.html), that describes the connection to the JobManager. The configuration for the compiler is assumed empty in that case, causing the default parameters to be used for compilation.

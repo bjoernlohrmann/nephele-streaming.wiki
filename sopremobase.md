@@ -18,4 +18,4 @@ The current set of operators listed with their Sopremo and Meteor names as well 
  | :::             | Pivotization | pivot       | 1       | path                  | (un)nesting of tree | 
  | :::             | Split        | split       | 1       | path                  | denormalizes arrays | 
 
-Please refer to the [Meteor Base operator](meteorbaseoperators) page for their usage in Meteor.
+Please refer to the [Meteor Base operator](wiki/meteorbaseoperators) page for their usage in Meteor.

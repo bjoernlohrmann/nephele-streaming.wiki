@@ -19,7 +19,7 @@ You need a file with the IP/host name of those nodes the command should be execu
 
 
 
-Where `<ip-list>` must be replaced with the absolute path to the file mentioned above and `<ssh-key>` and with the absolute path to the private ssh-key. 'nephele' is the user existing on all nodes as described in the [cluster setup](clustersetup).
+Where `<ip-list>` must be replaced with the absolute path to the file mentioned above and `<ssh-key>` and with the absolute path to the private ssh-key. 'nephele' is the user existing on all nodes as described in the [cluster setup](wiki/clustersetup).
 Save the script (e.g. as "forall.sh") and add the the permission to execute it.
 
 	

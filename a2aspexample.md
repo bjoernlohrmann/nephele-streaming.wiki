@@ -64,7 +64,7 @@ Four arguments must be provided to the ''getPlan()'' method of the example job:
  3.  ''String outputPaths'': Destination path for the result paths.
  4.  ''boolean RDFInputFlag'': Input format flag. If set to true, RDF input must be provided. Otherwise, the custom path format is required.
 
-See [here](executepactprogram) for details on how to specify paths for Nephele.
+See [here](wiki/executepactprogram) for details on how to specify paths for Nephele.
 
 ## Test Data Sets
 

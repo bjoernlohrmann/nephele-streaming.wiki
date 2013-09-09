@@ -10,17 +10,17 @@ Bits and pieces:
 
 (Aljoscha Krettek)
 
-[gettingstarted](gettingstarted)--done\\
-[configreference](configreference)--done\\
-[cloudsetup](cloudsetup)--done\\
-[clustersetup](clustersetup)--done\\
-[faq](faq)--done\\
-[helpfulscripts](helpfulscripts)--done\\
-[licensing](licensing)--done\\
-[logos](logos)--done\\
-[updatechangepolicy](updatechangepolicy)--done\\
+[gettingstarted](wiki/gettingstarted)--done\\
+[configreference](wiki/configreference)--done\\
+[cloudsetup](wiki/cloudsetup)--done\\
+[clustersetup](wiki/clustersetup)--done\\
+[faq](wiki/faq)--done\\
+[helpfulscripts](wiki/helpfulscripts)--done\\
+[licensing](wiki/licensing)--done\\
+[logos](wiki/logos)--done\\
+[updatechangepolicy](wiki/updatechangepolicy)--done\\
 [updateschangeson0.1](updateschangeson0.1)--done\\
-[changelogs](changelogs)--done\\
+[changelogs](wiki/changelogs)--done\\
 [changesrelease0.1.1](changesrelease0.1.1)--done\\
 [changesrelease0.1.2](changesrelease0.1.2)--done\\
 
@@ -29,70 +29,70 @@ Mostly nephele stuff:
 (Stephan Ewen, Fabian Hüske, evtl. Aljoscha, evtl. Daniel, Philipp Richter for the Nephele part)
 (Wir teilen das bei uns auf)
 
-[nephele](nephele) done\\
-[nephelecompression](nephelecompression) done\\
-[nephelevisualization](nephelevisualization)\\
-[jobmanager](jobmanager) done\\
-[taskmanager](taskmanager) done\\
-[instancemanager](instancemanager) done\\
-[instancesandscheduling](instancesandscheduling) done\\
-[memorymanager](memorymanager) done\\
-[iomanager](iomanager) done\\
-[writingnehelejobs](writingnehelejobs) done\\
+[nephele](wiki/nephele) done\\
+[nephelecompression](wiki/nephelecompression) done\\
+[nephelevisualization](wiki/nephelevisualization)\\
+[jobmanager](wiki/jobmanager) done\\
+[taskmanager](wiki/taskmanager) done\\
+[instancemanager](wiki/instancemanager) done\\
+[instancesandscheduling](wiki/instancesandscheduling) done\\
+[memorymanager](wiki/memorymanager) done\\
+[iomanager](wiki/iomanager) done\\
+[writingnehelejobs](wiki/writingnehelejobs) done\\
 
 Mostly PACT stuff:
 
-[pact](pact) done\\
-[pactcompiler](pactcompiler) done\\
-[pactexamples](pactexamples) done\\
-[pactmemorymanagement](pactmemorymanagement) done\\
-[pactmodule](pactmodule) -- SOPREMO \\
-[pactoptimization](pactoptimization) -- not public / DELETED\\
-[pactpm](pactpm) done\\
-[pactrewriting](pactrewriting) -- not public / DELETED\\
-[pactstrategies](pactstrategies) done\\
-[advancedpactprogramming](advancedpactprogramming) done\\
-[writepactprogram](writepactprogram) done\\
-[testpactprogram](testpactprogram)\\
-[dataformats](dataformats) done\\
-[executepactprogram](executepactprogram) done\\
+[pact](wiki/pact) done\\
+[pactcompiler](wiki/pactcompiler) done\\
+[pactexamples](wiki/pactexamples) done\\
+[pactmemorymanagement](wiki/pactmemorymanagement) done\\
+[pactmodule](wiki/pactmodule) -- SOPREMO \\
+[pactoptimization](wiki/pactoptimization) -- not public / DELETED\\
+[pactpm](wiki/pactpm) done\\
+[pactrewriting](wiki/pactrewriting) -- not public / DELETED\\
+[pactstrategies](wiki/pactstrategies) done\\
+[advancedpactprogramming](wiki/advancedpactprogramming) done\\
+[writepactprogram](wiki/writepactprogram) done\\
+[testpactprogram](wiki/testpactprogram)\\
+[dataformats](wiki/dataformats) done\\
+[executepactprogram](wiki/executepactprogram) done\\
 
 Examples:
 
 (Rico Bergmann)
 
 [a2aspexample](a2aspexample) done\\
-[kmeansexample](kmeansexample) done\\
+[kmeansexample](wiki/kmeansexample) done\\
 [tpch-q3example](tpch-q3example) done\\
-[triangleexample](triangleexample) done\\
-[weblogexample](weblogexample) done\\
+[triangleexample](wiki/triangleexample) done\\
+[weblogexample](wiki/weblogexample) done\\
 
 (Aljoscha Krettek)
 
-[wordcountexample](wordcountexample) done\\
-[textmining](textmining) done\\
+[wordcountexample](wiki/wordcountexample) done\\
+[textmining](wiki/textmining) done\\
 
 For developers:
 
-[sourcecodestructure](sourcecodestructure) done\\
-[systemarchitecture](systemarchitecture) done\\
-[testconfiguration](testconfiguration) internal and only draft -- DELETED\\
+[sourcecodestructure](wiki/sourcecodestructure) done\\
+[systemarchitecture](wiki/systemarchitecture) done\\
+[testconfiguration](wiki/testconfiguration) internal and only draft -- DELETED\\
 
 (Astrid Rheinländer + student Jörg)
 
-[testingguidelines](testingguidelines)--done\\
-[testthesystem](testthesystem)--done\\
-[unittests](unittests)--done\\
-[antdeployment](antdeployment)--done\\
-[buildthesystem](buildthesystem)--done\\
-[codingguidelines](codingguidelines)--done\\
-[eclipseimport](eclipseimport)--done\\
-[eclipsewarningsettings](eclipsewarningsettings)--done\\
-[gitworkflow](gitworkflow)--done\\
+[testingguidelines](wiki/testingguidelines)--done\\
+[testthesystem](wiki/testthesystem)--done\\
+[unittests](wiki/unittests)--done\\
+[antdeployment](wiki/antdeployment)--done\\
+[buildthesystem](wiki/buildthesystem)--done\\
+[codingguidelines](wiki/codingguidelines)--done\\
+[eclipseimport](wiki/eclipseimport)--done\\
+[eclipsewarningsettings](wiki/eclipsewarningsettings)--done\\
+[gitworkflow](wiki/gitworkflow)--done\\
 
 Sopremo:
 
 (Arvid Heise)
-[sopremo](sopremo)\\
-[sopremoimplementation](sopremoimplementation)\\
-[sopremotopact](sopremotopact)\\
+[sopremo](wiki/sopremo)\\
+[sopremoimplementation](wiki/sopremoimplementation)\\
+[sopremotopact](wiki/sopremotopact)\\

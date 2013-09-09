@@ -231,7 +231,7 @@ If your HDFS setup is correct, you should be able to open the HDFS status websit
 
 ## Setting up the Stratosphere System
 
-To obtain a version of the Stratosphere system you can either download a release from the [Download Page](http://stratosphere.eu/downloads) or compile the system from source code. This document focuses on the first approach. If you want to compile the system on your own, please check the instructions on [building the Stratosphere system](buildthesystem).
+To obtain a version of the Stratosphere system you can either download a release from the [Download Page](http://stratosphere.eu/downloads) or compile the system from source code. This document focuses on the first approach. If you want to compile the system on your own, please check the instructions on [building the Stratosphere system](wiki/buildthesystem).
 
 ### Downloading and Installing the Stratosphere System
 
@@ -350,7 +350,7 @@ The number and size of network buffers can be configured with the following para
 
 *  *channel.network.bufferSizeInBytes*.
 
-Please see the [Configuration Reference](configreference) for details.
+Please see the [Configuration Reference](wiki/configreference) for details.
 
 ### Launching the Stratosphere System
 

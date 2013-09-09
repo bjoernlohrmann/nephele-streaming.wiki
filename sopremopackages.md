@@ -3,11 +3,11 @@
 ### Current Packages
 
 
-*  [Common operators](sopremobase) including relational operators
+*  [Common operators](wiki/sopremobase) including relational operators
 
-*  [Data quality](sopremocleansing) improving operators
+*  [Data quality](wiki/sopremocleansing) improving operators
 
-*  [Information Extraction](sopremoie) operators
+*  [Information Extraction](wiki/sopremoie) operators
 
 ### Developing Custom Packages
 

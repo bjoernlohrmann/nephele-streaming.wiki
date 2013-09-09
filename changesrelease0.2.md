@@ -23,7 +23,7 @@
 ## Pact
 
 
-*  Data-Model changed to PactRecord, ageneric tuple model (see [PactRecord](pactrecord))    
+*  Data-Model changed to PactRecord, ageneric tuple model (see [PactRecord](wiki/pactrecord))    
     * Schema free tuples
     * Lazy serialization / deserialization of fields
     * Sparse representation of null fields

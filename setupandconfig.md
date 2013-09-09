@@ -1,14 +1,14 @@
 # Setup & Configuration
 
 
-*  [Getting Started](gettingstarted)
+*  [Getting Started](wiki/gettingstarted)
 
-*  [Cluster Setup](clustersetup)
+*  [Cluster Setup](wiki/clustersetup)
 
-*  [Cloud Setup](cloudsetup)
+*  [Cloud Setup](wiki/cloudsetup)
 
-*  [Instances and Parallel Scheduling](instancesandscheduling)
+*  [Instances and Parallel Scheduling](wiki/instancesandscheduling)
 
-*  [Configuration Reference](configreference)
+*  [Configuration Reference](wiki/configreference)
 
-*  [Using Nephele with Channel Compression](nephelecompression)
+*  [Using Nephele with Channel Compression](wiki/nephelecompression)

@@ -2,7 +2,7 @@
 
 ## Task Description
 
-The Weblog Analysis example shows how analyzing relational data can be done with the help of the [PACT Programming Model](pactpm).
+The Weblog Analysis example shows how analyzing relational data can be done with the help of the [PACT Programming Model](wiki/pactpm).
 In this case a scenario is considered where the log files for different webpages are analyzed. These log files contain information about the page ranks and the page visits of the different webpages.
 The picture below gives the schema of the the data to be analyzed and the corresponding SQL query. The data is split into three relations:
 
@@ -35,7 +35,7 @@ Five arguments must be provided to the ''getPlan()'' method of the example job:
  4.  ''String visits'': Path to the visits relation.
  5.  ''String outputPath'': Destination path for the result.
 
-See [here](executepactprogram) for details on how to specify paths for Nephele.
+See [here](wiki/executepactprogram) for details on how to specify paths for Nephele.
 
 ## Data Generator
 

@@ -2,7 +2,7 @@
 
 In this article, we describe the execution of a Meteor query. Meteor provides a standalone client that can executed on a different computer than the actual Stratosphere cluster.
 
-As a precondition, the [Nephele Jobmanager](clustersetup) and the Sopremo Server must run.
+As a precondition, the [Nephele Jobmanager](wiki/clustersetup) and the Sopremo Server must run.
 
 ### Starting Sopremo Server
 
