@@ -1,6 +1,4 @@
-
-*  **[Getting Started](GettingStarted)**
-
+*  **[Getting Started](gettingstarted)**
 
 *  **[Setup & Configuration](SetupAndConfig)**
     * [Cluster Setup](ClusterSetup)
