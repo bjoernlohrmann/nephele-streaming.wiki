@@ -31,7 +31,7 @@ Three arguments must be provided to the ''getPlan()'' method of the example job:
  2.  ''String inputPath'': Path to the input data. 
  3.  ''String outputPath'': Destination path for the result.
 
-See [here](wiki/executepactprogram) for details on how to specify paths for Nephele.
+See [here](executepactprogram) for details on how to specify paths for Nephele.
 
 ##  Test Data
 

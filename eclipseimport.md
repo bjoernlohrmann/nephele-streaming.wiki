@@ -33,7 +33,7 @@ Clone the latest revision from our public github repository:
 
 
 
-The source code will be placed in a directory called ''stratosphere''. See [here](wiki/sourcecodestructure) for information on the structure of the source code.
+The source code will be placed in a directory called ''stratosphere''. See [here](sourcecodestructure) for information on the structure of the source code.
 
 ### Import Source Code into Eclipse
 

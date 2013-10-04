@@ -114,4 +114,4 @@ You can easily create an input format that runs a data generator rather than rea
 	}
 
 
-Note that the above code example works with mutable objects and reuses object instances across function calls. In general, user code should always try to do this, as reference tracing and object garbage collection can become a serious computational bottleneck. See [Advanced Pact Programming](wiki/advancedpactprogramming)
+Note that the above code example works with mutable objects and reuses object instances across function calls. In general, user code should always try to do this, as reference tracing and object garbage collection can become a serious computational bottleneck. See [Advanced Pact Programming](advancedpactprogramming)

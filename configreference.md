@@ -45,7 +45,7 @@ The following parameters configure the PACT compiler and have therefore an impac
 
 ### Web Frontend
 
-These parameters configure the PACT web interface. For information on how to start, use, and configure the PACT web interface, refer to [here](wiki/executepactprogram).
+These parameters configure the PACT web interface. For information on how to start, use, and configure the PACT web interface, refer to [here](executepactprogram).
 
  | *pact.web.port*      | The port of the frontend web server                                                                     | *8080*                    | 
  | -----------------      | -----------------------------------                                                                     | --------                    | 
@@ -81,7 +81,7 @@ These parameters are relevant for configuration of Nephele channels.
 
 ### nephele-ec2cloudmanager
 
-These parameters are relevant if you want to setup Nephele in a Cloud environment. See [Cloud Setup](wiki/cloudsetup) for information how to setup Nephele in Cloud mode.
+These parameters are relevant if you want to setup Nephele in a Cloud environment. See [Cloud Setup](cloudsetup) for information how to setup Nephele in Cloud mode.
 
  | Key                                         | Description                                                                                                                                                                                                                                                                                                              | Default Value             | 
  | ---                                         | -----------                                                                                                                                                                                                                                                                                                              | -------------             | 
@@ -121,7 +121,7 @@ these parameters must be supplied using job-specific configurations.
 
 ### nephele-clustermanager
 
-The following parameters configure Nephele's [ClusterManager](wiki/clustermanager) and the types of instances managed by it.
+The following parameters configure Nephele's [ClusterManager](clustermanager) and the types of instances managed by it.
 
  | Key                                                  | Description                                                                                                                                                                                                                                                                                                                                                                 | Default Value      | 
  | ---                                                  | -----------                                                                                                                                                                                                                                                                                                                                                                 | -------------      | 

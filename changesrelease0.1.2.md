@@ -14,7 +14,7 @@ This page shows the important changes of the Stratosphere system introduced by r
 
 ##  Updates and Bug Fixes on Release 0.1.2
 
-Updates and Bug Fixes are only available in the source distribution available in our public Git repository ([build instructions](wiki/buildthesystem)).     
+Updates and Bug Fixes are only available in the source distribution available in our public Git repository ([build instructions](buildthesystem)).     
 Of course, they will be included in the binary distributions of future releases.
 
 

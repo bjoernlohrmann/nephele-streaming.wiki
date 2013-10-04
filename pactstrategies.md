@@ -1,6 +1,6 @@
 # PACT Task Execution Strategies
 
-Data analysis tasks implemented with the [PACT programming model](wiki/pactpm) are declaratively specified with respect to data parallelism. The [PACT Compiler](wiki/pactcompiler) optimizes PACT programs and chooses strategies to execute the program that guarantee that all Parallelization Contract are fulfilled. Execution strategies can be divided into [Shipping Strategies](pactstrategies#Shipping Strategies) that define how data is shipped over the network and [Local Strategies](pactstrategies#Local Strategies) that define how the data is processed within a Nephele subtask.     
+Data analysis tasks implemented with the [PACT programming model](pactpm) are declaratively specified with respect to data parallelism. The [PACT Compiler](pactcompiler) optimizes PACT programs and chooses strategies to execute the program that guarantee that all Parallelization Contract are fulfilled. Execution strategies can be divided into [Shipping Strategies](pactstrategies#Shipping Strategies) that define how data is shipped over the network and [Local Strategies](pactstrategies#Local Strategies) that define how the data is processed within a Nephele subtask.     
 The [PACT Web Frontend](ExecutePactProgram#pactWebFrontend) and the [PACT Command-Line Client](ExecutePactProgram#pactCLIClient) feature the displaying of compiled PACT programs, such that the chosen execution strategies can be checked.     
 This page describes the execution strategies which are currently available to the PACT Compiler. 
 
@@ -65,7 +65,7 @@ The *Sort* strategy sorts records on their keys. The sort is switched from an in
 
 ### Combining Sort
 
-The *Combining Sort* strategy is similar to the *Sort* strategy. However, in contrast to *Sort*, the *combine()* method of a *Reduce* stub is applied on sorted subsets and during merging, in order to reduce the amount of data to be processed afterward. This strategy is especially beneficial for large number_of_records / number_of_keys ratios. The *Combining Sort* strategy is only applicable for *Reduce* tasks that implement the *combine()* method (see [Write PACT Programs](wiki/writepactprogram)).     
+The *Combining Sort* strategy is similar to the *Sort* strategy. However, in contrast to *Sort*, the *combine()* method of a *Reduce* stub is applied on sorted subsets and during merging, in order to reduce the amount of data to be processed afterward. This strategy is especially beneficial for large number_of_records / number_of_keys ratios. The *Combining Sort* strategy is only applicable for *Reduce* tasks that implement the *combine()* method (see [Write PACT Programs](writepactprogram)).     
 
 *Combining Sort* is used for:
 
@@ -75,7 +75,7 @@ The *Combining Sort* strategy is similar to the *Sort* strategy. However, in con
 
 ### Sort Merge
 
-The *Sort Merge* strategy operates on two inputs. Usually, both inputs are sorted by key and finally aligned by key (merged). The *Sort Merge* strategy comes in  multiple variations, depending on whether none, the second, the first, or both inputs are already sorted. The [PACT Compiler](wiki/pactcompiler) derives existence of the sorting property from existing properties (resulting from former sorts), Output Contracts, applied Shipping Strategies.     
+The *Sort Merge* strategy operates on two inputs. Usually, both inputs are sorted by key and finally aligned by key (merged). The *Sort Merge* strategy comes in  multiple variations, depending on whether none, the second, the first, or both inputs are already sorted. The [PACT Compiler](pactcompiler) derives existence of the sorting property from existing properties (resulting from former sorts), Output Contracts, applied Shipping Strategies.     
 
 The *Sort Merge* strategy is applied for:
 

@@ -32,7 +32,7 @@ Parallelization Contracts (PACTs) are data processing operators in a data flow. 
 
 The figure below shows how those components work together. Input Contracts split the input data into independently processable subset. The user code is called for each of these independent subsets. All calls can be executed in parallel, because the subsets are independent. 
 
-Optionally, the user code can be annotated with additional information. These annotations disclose some information on the behavior of the black-box user function. The [PACT Compiler](wiki/pactcompiler) can utilize the information to obtain more efficient execution plans. However, while a missing annotation will not change the result of the execution, an incorrect Output Contract produces wrong results.
+Optionally, the user code can be annotated with additional information. These annotations disclose some information on the behavior of the black-box user function. The [PACT Compiler](pactcompiler) can utilize the information to obtain more efficient execution plans. However, while a missing annotation will not change the result of the execution, an incorrect Output Contract produces wrong results.
 
 ![](media/wiki/pact.png?nolink&600)
 
@@ -79,7 +79,7 @@ The CoGroup Input Contract works on two inputs as well. It can be seen as a Redu
 
 ## Pact Record Data Model
 
-In contrast to MapReduce, PACT uses a more generic data model of records ([Pact Record](wiki/pactrecord)) to pass data between functions. The Pact Record can be thought of as a tuple with a free schema. The interpretation of the fields of a record is up to the user function. A Key/Value pair (as in MapReduce) is a special case of that record with only two fields (the key and the value).
+In contrast to MapReduce, PACT uses a more generic data model of records ([Pact Record](pactrecord)) to pass data between functions. The Pact Record can be thought of as a tuple with a free schema. The interpretation of the fields of a record is up to the user function. A Key/Value pair (as in MapReduce) is a special case of that record with only two fields (the key and the value).
 
 For input contracts that operate on keys (like *Reduce*, *Match*, or *CoGroup*, one specifies which combination of the record's fields make up the key. An arbitrary combination of fields may used. See the [TPCH Query Exampe](http://github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/relational/TPCHQuery3.java) on how programs defining *Reduce* and *Match* contracts on one or more fields and can be written to minimally move data between fields.
 

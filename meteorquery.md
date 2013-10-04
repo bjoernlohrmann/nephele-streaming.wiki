@@ -45,7 +45,7 @@ In the following, we add a duplicate removal step to the script.
 
 The ''using'' commands looks for a sopremo-//cleansing//.jar in the current classpath or directory and makes all contained operators available for future usage. 
 
-In the second highlighted fragment, we use and configure the ''remove duplicates'' operator from the [cleansing package](wiki/sopremocleansing). The operator has two properties *where* and *retain*, which specify the similarity condition and the conflict resolution function. For more details, please refer to the [cleansing package page](wiki/sopremocleansing).
+In the second highlighted fragment, we use and configure the ''remove duplicates'' operator from the [cleansing package](sopremocleansing). The operator has two properties *where* and *retain*, which specify the similarity condition and the conflict resolution function. For more details, please refer to the [cleansing package page](sopremocleansing).
 
 Aside from operators, each Sopremo package may also contain [functions](#functions) and constants. For example, the cleansing package contains the ''levenshtein'' function that is used in the query.
 

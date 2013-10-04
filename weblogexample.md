@@ -2,7 +2,7 @@
 
 ## Task Description
 
-The Weblog Analysis example shows how analyzing relational data can be done with the help of the [PACT Programming Model](wiki/pactpm).
+The Weblog Analysis example shows how analyzing relational data can be done with the help of the [PACT Programming Model](pactpm).
 In this case a scenario is considered where the log files for different webpages are analyzed. These log files contain information about the page ranks and the page visits of the different webpages.
 The picture below gives the schema of the the data to be analyzed and the corresponding SQL query. The data is split into three relations:
 

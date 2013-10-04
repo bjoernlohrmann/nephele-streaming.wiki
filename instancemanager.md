@@ -1,6 +1,6 @@
 ## InstanceManager
 
-In Nephele an instance manager maintains the set of available compute resources. It is responsible for allocating new compute resources and provisioning available compute resources to the [JobManager](wiki/jobmanager). 
+In Nephele an instance manager maintains the set of available compute resources. It is responsible for allocating new compute resources and provisioning available compute resources to the [JobManager](jobmanager). 
 Additionally it is keeping track of the availability of the utilized compute resources in order to report unexpected resource outages. For this purpose the instance manager receives heartbeats of each task manager. If a task manager has not sent a heartbeat in the given heartbeat interval, the host is assumed to be dead. The instance manager then removes the respective task manager from the set of compute resources and calls the scheduler to take appropriate actions.
 
 ### Interface
@@ -17,7 +17,7 @@ The LocalInstanceManager is in the ''nephele-server'' project in the //[eu.strat
 
 ##### Cluster instance Manager
 
-The ClusterManager is declared in the ''nephele-clustermanager'' project in the //[eu.stratosphere.nephele.instance.cluster](http://github.com/stratosphere-eu/stratosphere/tree/master/nephele/nephele-clustermanager/src/main/java/eu/stratosphere/nephele/instance/cluster/)// package. The ClusterManager is an instance manager for a static cluster. The ClusterManager can handle heterogeneous instances (compute nodes). Each instance type used in the cluster must be described in the [configuration](wiki/configreference). Each instance is expected to run exactly one TaskManager. When the TaskManager registers with the JobManager it sends a hardware description of the actual hardware characteristics of the instance (compute node). The cluster manager will attempt to match the report hardware characteristics with one of the configured instance types. Moreover, the cluster manager is capable of partitioning larger instances (compute nodes) into smaller, less powerful instances.
+The ClusterManager is declared in the ''nephele-clustermanager'' project in the //[eu.stratosphere.nephele.instance.cluster](http://github.com/stratosphere-eu/stratosphere/tree/master/nephele/nephele-clustermanager/src/main/java/eu/stratosphere/nephele/instance/cluster/)// package. The ClusterManager is an instance manager for a static cluster. The ClusterManager can handle heterogeneous instances (compute nodes). Each instance type used in the cluster must be described in the [configuration](configreference). Each instance is expected to run exactly one TaskManager. When the TaskManager registers with the JobManager it sends a hardware description of the actual hardware characteristics of the instance (compute node). The cluster manager will attempt to match the report hardware characteristics with one of the configured instance types. Moreover, the cluster manager is capable of partitioning larger instances (compute nodes) into smaller, less powerful instances.
 
 ##### Cloud instance Manager
 

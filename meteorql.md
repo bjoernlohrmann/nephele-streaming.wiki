@@ -1,6 +1,6 @@
 # Meteor Query Language
 
 
-*  [Formulating a Query](wiki/meteorquery)
+*  [Formulating a Query](meteorquery)
 
-*  [Executing a Query](wiki/meteorexecution)
+*  [Executing a Query](meteorexecution)

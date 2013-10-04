@@ -1,31 +1,31 @@
 **Sections**
 
-*  [Setup & Configuration](wiki/setupandconfig)
+*  [Setup & Configuration](setupandconfig)
 
-*  [Pact Programming Model](wiki/pactprogrammingmodel)
+*  [Pact Programming Model](pactprogrammingmodel)
 
-*  [Meteor Query Language](wiki/meteorql)
+*  [Meteor Query Language](meteorql)
 
-*  [Sopremo Operator Model](wiki/sopremoopmod)
+*  [Sopremo Operator Model](sopremoopmod)
 
-*  [Stratosphere Development](wiki/stratospheredev)
+*  [Stratosphere Development](stratospheredev)
 
 ----
 
 **Shortcuts**
 
-*  [Getting Started](wiki/gettingstarted)
+*  [Getting Started](gettingstarted)
 
-*  [Write a Pact Program](wiki/writepactprogram)
+*  [Write a Pact Program](writepactprogram)
 
-*  [Example Pact Programs](wiki/pactexamples)
+*  [Example Pact Programs](pactexamples)
 
-*  [Execute Pact Programs](wiki/executepactprogram)
+*  [Execute Pact Programs](executepactprogram)
 
-*  [Write a Nephele Job](wiki/writingnehelejobs)
+*  [Write a Nephele Job](writingnehelejobs)
 
-*  [Write a Meteor Query](wiki/meteorquery)
+*  [Write a Meteor Query](meteorquery)
 
-*  [Execute Meteor Queries](wiki/meteorexecution)
+*  [Execute Meteor Queries](meteorexecution)
 
-*  [FAQ](wiki/faq)
+*  [FAQ](faq)

@@ -26,20 +26,20 @@ Nephele is divided into several Maven modules:
 
 
 *  **nephele-server** contains basic components of the execution engine. This includes
-    * The [Job Manager](wiki/jobmanager) which is responsible for the coordinating the execution of a job's individual tasks
-    * The [Task Manager](wiki/taskmanager) which runs on the worker nodes and actually executes the tasks
+    * The [Job Manager](jobmanager) which is responsible for the coordinating the execution of a job's individual tasks
+    * The [Task Manager](taskmanager) which runs on the worker nodes and actually executes the tasks
     * Various services for memory and I/O management
 
 
 *  **nephele-hdfs** is the Nephele binding to the HDFS file system.
 
 
-*  **nephele-clustermanager** is the default [instance manager](wiki/instancemanager) Nephele uses in cluster mode. It is responsible for
+*  **nephele-clustermanager** is the default [instance manager](instancemanager) Nephele uses in cluster mode. It is responsible for
     * Providing suitable compute resources according to hardware demand of a task
     * Monitoring the availability of the worker nodes
 
 
-*  **nephele-ec2cloudmanager** is the default [instance manager](wiki/instancemanager) Nephele uses in cloud mode. It is responsible for
+*  **nephele-ec2cloudmanager** is the default [instance manager](instancemanager) Nephele uses in cloud mode. It is responsible for
     * Allocating and deallocating compute resources from a cloud with an EC2-compatible interface
     * Monitoring the availability of the worker nodes
 
@@ -56,7 +56,7 @@ Nephele is divided into several Maven modules:
     * How to write individual Nephele tasks
     * How to compose the individual tasks to a Nephele JobGraph
     * How to submit created jobs to the Nephele runtime system
-    * See the [Writing Nephele Jobs](wiki/writingnehelejobs) Page to learn how to write your own example
+    * See the [Writing Nephele Jobs](writingnehelejobs) Page to learn how to write your own example
 
 
 *  **nephele-management** contains management API that goes beyond the capabilities of nephele-common. This includes an
@@ -87,7 +87,7 @@ Similar to Nephele, the PACT project also consists of multiple Maven modules:
     * Contracts for all PACTs, DataSources and DataSinks
     * PACT plan and plan construction code
     * Data types (basic data types and abstract classes to write own data types)
-    * See [PACT program documentation](wiki/writepactprogram) to learn how to write PACT programs.
+    * See [PACT program documentation](writepactprogram) to learn how to write PACT programs.
 
 
 *  **pact-runtime** contains the source code that is executed by the Nephele engine. This includes:
@@ -105,11 +105,11 @@ Similar to Nephele, the PACT project also consists of multiple Maven modules:
     * Web frontend to upload PACT programs, check the optimized PACT program with a visualization frontend, and start the job on Nephele.
     * Command line interface to run PACT programs from the command line
     * A client library to run PACT programs directly from sourcecode
-    * See [PACT client documentation](wiki/executepactprogram)
+    * See [PACT client documentation](executepactprogram)
 
 
 *  **pact-examples** contains example PACT programs.
-    * Example PACT jobs. See [PACT example documentation](wiki/pactexamples)
+    * Example PACT jobs. See [PACT example documentation](pactexamples)
     * Job launchers
     * Test data generators
 
