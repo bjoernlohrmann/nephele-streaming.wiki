@@ -1,39 +1,36 @@
 # Logos
 
-## Stratosphere
+## Stratosphere Logo
 
 
-*  {{wiki:stratosphere_logo.pdf?linkonly|Stratosphere Logo PDF}}
+*  [PDF](media/wiki/stratosphere_logo.pdf?linkonly)
 
-*  {{wiki:stratosphere_logo.svg?linkonly|Stratosphere Logo SVG}}
+*  [SVG](media/wiki/stratosphere_logo.svg?linkonly)
 
-*  {{wiki:stratosphere_logo_small.png?linkonly|Stratosphere Logo PNG Small}}
+*  PNG: [Small](media/wiki/stratosphere_logo_small.png?linkonly), [Medium](media/wiki/stratosphere_logo_medium.png?linkonly), [Large](media/wiki/stratosphere_logo_large.png?linkonly)
 
-*  {{wiki:stratosphere_logo_medium.png?linkonly|Stratosphere Logo PNG Medium}}
-
-*  {{wiki:stratosphere_logo_large.png?linkonly|Stratosphere Logo PNG Large}}
 
 ## Humboldt Logos
 
+*  [HU Logo PDF](media/wiki/husiegel_bw_rgb_op.pdf?linkonly)
 
-*  {{wiki:husiegel_bw_rgb_op.pdf?linkonly|HU Logo PDF}}
-
-*  {{wiki:dbislogo.pdf?linkonly|DBIS Logo PDF}}
-
-## TU Logos
+*  [DBIS Logo PDF](media/wiki/dbislogo.pdf?linkonly)
 
 
-*  {{wiki:tu_logo.pdf?linkonly|TU Logo PDF}}
+## TU Logo
 
-*  {{wiki:tu_logo.svg?linkonly|TU Logo SVG}}
+*  [PDF](media/wiki/tu_logo.pdf?linkonly)
 
-*  {{wiki:dima_logo.pdf?linkonly|DIMA Logo PDF}}
+*  [SVG](media/wiki/tu_logo.svg?linkonly)
 
-*  {{wiki:dima_logo.svg?linkonly|DIMA Logo SVG}}
+## DIMA Logo
+
+*  [PDF](media/wiki/dima_logo.pdf?linkonly)
+
+*  [SVG](media/wiki/dima_logo.svg?linkonly)
 
 ## HPI Logos
 
+*  [PDF](media/wiki/hpi_chopped.pdf?linkonly)
 
-*  {{wiki:hpi_chopped.pdf?linkonly|HPI Logo PDF}}
-
-*  {{wiki:hpi_chopped.svg?linkonly|HPI Logo SVG}}
+*  [SVG](media/wiki/hpi_chopped.svg?linkonly)

@@ -1,6 +1,6 @@
 # Changelog and Updates of Release 0.1.1
 
-This page shows the important changes of the Stratosphere system introduced by release 0.1.1. It also logs all important updates and bug fixes made to release 0.1.1. \\
+This page shows the important changes of the Stratosphere system introduced by release 0.1.1. It also logs all important updates and bug fixes made to release 0.1.1.     
 
 ## Changelog Release 0.1.1
 
@@ -34,7 +34,7 @@ This page shows the important changes of the Stratosphere system introduced by r
 
 ##  Updates and Bug Fixes on Release 0.1.1
 
-Updates and Bug Fixes are only available in the source distribution available in our public Git repository ([build instructions](wiki/buildthesystem)). \\
+Updates and Bug Fixes are only available in the source distribution available in our public Git repository ([build instructions](wiki/buildthesystem)).     
 Of course, they will be included in the binary distributions of future releases.
 
 

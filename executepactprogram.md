@@ -1,13 +1,13 @@
 # Execute PACT Programs
 
-The Stratosphere system comes with different clients for PACT program submission. \\
+The Stratosphere system comes with different clients for PACT program submission.     
 Currently, we have a command-line client, a web-client, and a Java library to submit PACT programs directly from within an arbitrary Java program (also called embedded client).
 
 **Note:** Each client needs access at least to a minimal configuration. As the bare minimum, the connection information for Nephele's JobManager (host and port) must be set in the configuration that the client uses. When started from the same directory, the command-line client and the web-client share Nephele's configuration. The embedded client, however, must be passed a configuration with those values manually. Keep in mind that the PACT compiler runs in the client, so it will operate using the configuration of the client.
 
 # Prepare a Program for Execution
 
-In order to execute a PACT program on a Nephele cluster it must be packaged into a JAR file. That file needs to contain all necessary class files for execution. The JAR typically has a Manifest file with a special entry \\ "//Pact-Assembler-Class: `<your-plan-assember-class>`//" which defines the plan assembler class. \\
+In order to execute a PACT program on a Nephele cluster it must be packaged into a JAR file. That file needs to contain all necessary class files for execution. The JAR typically has a Manifest file with a special entry      "//Pact-Assembler-Class: `<your-plan-assember-class>`//" which defines the plan assembler class.     
 
 **Example manifest file:**
 
@@ -30,7 +30,7 @@ The paths for data sources and data sinks must be specified as absolute paths wi
 
 # The PACT Command Line Client
 
-The PACT command-line client features actions to submit, cancel, list, and get information about PACT programs. \\
+The PACT command-line client features actions to submit, cancel, list, and get information about PACT programs.     
 
 ### Usage
 
@@ -119,8 +119,8 @@ The PACT command-line client features actions to submit, cancel, list, and get i
 
 ### Configure the Command Line Client
 
-The command-line client is configured in *./conf/pact-user.xml*. The configuration includes parameters that are used by the compiler, such as the default parallelism, intra-node parallelism, and the limit to the number of instances to use. \\
-The JobManager to which PACT programs are submitted is configured by specifying host and port in *./conf/nephele-user.xml*. \\
+The command-line client is configured in *./conf/pact-user.xml*. The configuration includes parameters that are used by the compiler, such as the default parallelism, intra-node parallelism, and the limit to the number of instances to use.     
+The JobManager to which PACT programs are submitted is configured by specifying host and port in *./conf/nephele-user.xml*.     
 Refer to the [Configuration Reference](wiki/configreference) for details.
 
 
@@ -147,7 +147,7 @@ The PACT web client has two views:
 
 The client is started with the submission view. The following screenshot shows the client's submission view:
 
-{{:wiki:pactwebclient_submit.png?800|}}
+![](media/wiki/pactwebclient_submit.png?800)
 
 **Features of the submission view**
 
@@ -170,7 +170,7 @@ The client is started with the submission view. The following screenshot shows t
 
 The following screenshot shows the web client's explain view:
 
-{{:wiki:pactwebclient_explain.png?1024|}}
+![](media/wiki/pactwebclient_explain.png?1024)
 
 The view displays a compiled PACT program before it is submitted to Nephele for execution and is horizontally split two parts:
 
@@ -202,8 +202,8 @@ The detail view shows the details of a PACT node. To change the PACT whose detai
 
 ### Configure the Web Interface
 
-The web interface is configured in *./conf/pact-user.xml*. Values like the server port and the directory for job uploads are defined there. The configuration also states parameters that are used by the compiler, such as the default parallelism, intra-node parallelism, and the limit to the number of instances to use. \\
-The JobManager to which PACT programs are submitted is configured by specifying host and port in *./conf/nephele-user.xml*. \\
+The web interface is configured in *./conf/pact-user.xml*. Values like the server port and the directory for job uploads are defined there. The configuration also states parameters that are used by the compiler, such as the default parallelism, intra-node parallelism, and the limit to the number of instances to use.     
+The JobManager to which PACT programs are submitted is configured by specifying host and port in *./conf/nephele-user.xml*.     
 Refer to the [Configuration Reference](wiki/configreference) for details.
 
 

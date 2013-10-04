@@ -2,15 +2,15 @@
 
 The Pact Compiler is the component that takes a [Pact Program](wiki/writepactprogram) and translates it into a Nephele DAG. The Pact Programming Model specifies the parallelism in a declarative way: What are dependencies for parallelization, rather than how to do it exactly. Due to that fact, the process of the translation has certain degrees of freedom in the selection of the algorithms and strategies that are to be used to prepare the inputs for the user functions. Among the different alternatives, it selects the cheapest one with respect to the cost model.
 
-The compiler is found in the project //[pact-compiler](https///github.com/stratosphere-eu/stratosphere/tree/master/pact/pact-compiler)// and consist of two main components:
+The compiler is found in the project //[pact-compiler](http://github.com/stratosphere-eu/stratosphere/tree/master/pact/pact-compiler)// and consist of two main components:
  1.  The [Optimizer](PactCompiler#optimizer), which evaluates the different alternatives and selects the cheapest one. The optimizer works on an internal representation of the program DAG and returns its selected best plan in that representation. It is inspired by database optimizers such as the System-R Optimizer, or the Volcano Optimizer Framework.
  2.  The [Job Graph Generator](PactCompiler#job graph generator), which takes the optimizer's representation and turns it into a Nephele DAG, specifying all parameters according to the optimizer's chosen plan.
 
 ## Optimizer
 
-The optimizer is contained in the package [eu.stratosphere.pact.compiler](https///github.com/stratosphere-eu/stratosphere/tree/master/pact/pact-compiler/src/main/java/eu/stratosphere/pact/compiler). The central class is [PactCompiler](https///github.com/stratosphere-eu/stratosphere/tree/master/pact/pact-compiler/src/main/java/eu/stratosphere/pact/compiler/PactCompiler.java), providing the *compile()* method that acts as the main entry point for the compilation process. It accepts an instance of a [Pact Plan](https///github.com/stratosphere-eu/stratosphere/tree/master//pact/pact-common/src/main/java/eu/stratosphere/pact/common/plan/Plan.java) and returns an instance of [OptimizedPlan](https///github.com/stratosphere-eu/stratosphere/tree/master/pact/pact-compiler/src/main/java/eu/stratosphere/pact/compiler/plan/OptimizedPlan.java).
+The optimizer is contained in the package [eu.stratosphere.pact.compiler](http://github.com/stratosphere-eu/stratosphere/tree/master/pact/pact-compiler/src/main/java/eu/stratosphere/pact/compiler). The central class is [PactCompiler](http://github.com/stratosphere-eu/stratosphere/tree/master/pact/pact-compiler/src/main/java/eu/stratosphere/pact/compiler/PactCompiler.java), providing the *compile()* method that acts as the main entry point for the compilation process. It accepts an instance of a [Pact Plan](http://github.com/stratosphere-eu/stratosphere/tree/master//pact/pact-common/src/main/java/eu/stratosphere/pact/common/plan/Plan.java) and returns an instance of [OptimizedPlan](http://github.com/stratosphere-eu/stratosphere/tree/master/pact/pact-compiler/src/main/java/eu/stratosphere/pact/compiler/plan/OptimizedPlan.java).
 
-The optimizer uses an internal representation of the plan, which is a DAG of nodes as the original Pact Plan. The nodes contain a large set of properties, such as size estimates, cardinalities, cost estimates, known properties of the data at a certain point in the plan, etc. In most cases, the optimizer's nodes correspond directly to nodes in the Pact Plan; however, additional nodes may be inserted, for example for combiners and artificial dams. The classes for the internal representation can be found in [eu.stratosphere.pact.compiler.plan](https///github.com/stratosphere-eu/stratosphere/tree/master/pact/pact-compiler/src/main/java/eu/stratosphere/pact/compiler/plan).
+The optimizer uses an internal representation of the plan, which is a DAG of nodes as the original Pact Plan. The nodes contain a large set of properties, such as size estimates, cardinalities, cost estimates, known properties of the data at a certain point in the plan, etc. In most cases, the optimizer's nodes correspond directly to nodes in the Pact Plan; however, additional nodes may be inserted, for example for combiners and artificial dams. The classes for the internal representation can be found in [eu.stratosphere.pact.compiler.plan](http://github.com/stratosphere-eu/stratosphere/tree/master/pact/pact-compiler/src/main/java/eu/stratosphere/pact/compiler/plan).
 
 ### Optimization Process
 
@@ -21,7 +21,7 @@ Note that the optimizer contains no algorithm for the enumeration of join orders
 
 In our implementation, the optimization process has three phases, which are schematically depicted in the following picture:
 
-{{:wiki:optimization_process.png?640|}}
+![](media/wiki/optimization_process.png?640)
 
 All phases happen as a traversal of the graph defined by the Pact Plan. The traversals start at the data sinks and proceed depth-first, with certain rules. For example, nodes that have more than one successor (which is possible, because we support DAGs rather than trees) traverse only deeper when they have been visited coming from all successors.
 
@@ -42,7 +42,7 @@ The example below shows two different plans for the simplified [TPC-H Query Exam
 
 The second candidate shows a variant, where the *Match* contract was realized by broadcasting one input and leaving the other partitioned as it is. Because no suitable partitioning exists after the *Match* contract, the *Reduce* contract requires a re-partitioning step.
 
-{{:wiki:alternative_candidates.png?800|}}
+![](media/wiki/alternative_candidates.png?800)
 
 ### Cost Model
 
@@ -53,7 +53,7 @@ Each optimizer node contains values for the costs that it contributes itself, as
 
 ## Job Graph Generator
 
-The [eu.stratosphere.pact.compiler.jobgen.JobGraphGenerator](https///github.com/stratosphere-eu/stratosphere/tree/master/pact/pact-compiler/src/main/java/eu/stratosphere/pact/compiler/jobgen/JobGraphGenerator.java) takes an optimized plan and translates it into a Nephele [JobGraph](WritingNeheleJobs#connectingtasks).
+The [eu.stratosphere.pact.compiler.jobgen.JobGraphGenerator](http://github.com/stratosphere-eu/stratosphere/tree/master/pact/pact-compiler/src/main/java/eu/stratosphere/pact/compiler/jobgen/JobGraphGenerator.java) takes an optimized plan and translates it into a Nephele [JobGraph](WritingNeheleJobs#connectingtasks).
 
 In a first step, a JobGraph Vertex is created for each optimizer node. The pact-runtime class for the input contract is set as the vertex' code to run. That pact-runtime class executes the [Local Strategy](PactStrategies#local strategies) that the compiler selected for that Pact. Parameters like the stub class name, or the amount of memory to use for the runtime algorithms, are set in the task's configuration.
 
@@ -64,6 +64,6 @@ The [Shipping Strategies](PactStrategies#shipping strategies) selected by the co
 
 ### Example
 
-{{:wiki:jobgraph.png?800|}}
+![](media/wiki/jobgraph.png?800)
 
 The above example shows the parallel dataflow (degree of parallelism is 3) created for the two example alternatives that were used to illustrate the optimizer's behavior. The solid lines are network channels, the dotted lines are in-memory channels. Note that in alternative one, for both Map Pacts, every instance connects to every instance of the Match Pact (//bipartite pattern//), because a repartitioning happens on both the Match's inputs. All other connections are *pointwise* connections. In alternative two, only the parallel instances of one Map Pact use the (//bipartite pattern//), namely those that broadcast their data. The same pattern is also used between the Combine and Reduce step, for repartitioning.

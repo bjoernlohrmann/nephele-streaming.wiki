@@ -1,7 +1,7 @@
 # PACT Task Execution Strategies
 
-Data analysis tasks implemented with the [PACT programming model](wiki/pactpm) are declaratively specified with respect to data parallelism. The [PACT Compiler](wiki/pactcompiler) optimizes PACT programs and chooses strategies to execute the program that guarantee that all Parallelization Contract are fulfilled. Execution strategies can be divided into [Shipping Strategies](pactstrategies#Shipping Strategies) that define how data is shipped over the network and [Local Strategies](pactstrategies#Local Strategies) that define how the data is processed within a Nephele subtask. \\
-The [PACT Web Frontend](ExecutePactProgram#pactWebFrontend) and the [PACT Command-Line Client](ExecutePactProgram#pactCLIClient) feature the displaying of compiled PACT programs, such that the chosen execution strategies can be checked. \\
+Data analysis tasks implemented with the [PACT programming model](wiki/pactpm) are declaratively specified with respect to data parallelism. The [PACT Compiler](wiki/pactcompiler) optimizes PACT programs and chooses strategies to execute the program that guarantee that all Parallelization Contract are fulfilled. Execution strategies can be divided into [Shipping Strategies](pactstrategies#Shipping Strategies) that define how data is shipped over the network and [Local Strategies](pactstrategies#Local Strategies) that define how the data is processed within a Nephele subtask.     
+The [PACT Web Frontend](ExecutePactProgram#pactWebFrontend) and the [PACT Command-Line Client](ExecutePactProgram#pactCLIClient) feature the displaying of compiled PACT programs, such that the chosen execution strategies can be checked.     
 This page describes the execution strategies which are currently available to the PACT Compiler. 
 
 ## Shipping Strategies
@@ -10,7 +10,7 @@ Shipping Strategies define how data is shipped between two PACT tasks.
 
 ### Forward
 
-The *Forward* strategy is used to simply forward data from one tasks to another. The data is neither partitioned nor replicated. If the degree of parallelism is equal for the sending and receiving task, in-memory channels are used. In-memory channels are also used, if the same number of computing instances are used for the sending and receiving task. For example if five computing instances are used, the sender task has five parallel instances (one per computing instance), and the receiver task has 10 parallel instances (2 per computing instance), in-memory channels are also applicable. Otherwise, the compiler will use network channels. The connection pattern used for those channels is point-wise (a sending tasks is connected to max(1,(dop,,receiver,, / dop,,sender,,)) receiving tasks and a receiving tasks is connected to max(1,(dop,,sender,, / dop,,receiver,,)) sending tasks. \\
+The *Forward* strategy is used to simply forward data from one tasks to another. The data is neither partitioned nor replicated. If the degree of parallelism is equal for the sending and receiving task, in-memory channels are used. In-memory channels are also used, if the same number of computing instances are used for the sending and receiving task. For example if five computing instances are used, the sender task has five parallel instances (one per computing instance), and the receiver task has 10 parallel instances (2 per computing instance), in-memory channels are also applicable. Otherwise, the compiler will use network channels. The connection pattern used for those channels is point-wise (a sending tasks is connected to max(1,(dop,,receiver,, / dop,,sender,,)) receiving tasks and a receiving tasks is connected to max(1,(dop,,sender,, / dop,,receiver,,)) sending tasks.     
 The *Forward* is usually used in the following cases:
 
 *  connect a *Map* contract
@@ -32,7 +32,7 @@ The *Repartition* shipping strategy is used to distribute data among subtasks. T
 
 *  **round-robin**: Pairs are evenly distributed of all subtasks. That produces *perfect* load balancing, with respect to the number of records, but no further usable properties on the data are generated.
 
-The *Repartition* strategy is realized using a bipartite distribution pattern (each sending subtask is connected to each receiving subtask) and network channels. \\
+The *Repartition* strategy is realized using a bipartite distribution pattern (each sending subtask is connected to each receiving subtask) and network channels.     
 
 The *Repartition* strategy is typically used to establish a partitioning such as for:
 
@@ -44,8 +44,8 @@ The *Repartition* strategy is typically used to establish a partitioning such as
 
 ### Broadcast
 
-The *Broadcast* shipping strategy is used to fully replicate data among all subtasks. Each data record is shipped to each receiving subtask. Obviously, this is a very network intensive strategy. \\
-The *Broadcast* strategy is realized through network channels and a bipartite distribution pattern (each sending subtask is connected to each receiving subtask). \\
+The *Broadcast* shipping strategy is used to fully replicate data among all subtasks. Each data record is shipped to each receiving subtask. Obviously, this is a very network intensive strategy.     
+The *Broadcast* strategy is realized through network channels and a bipartite distribution pattern (each sending subtask is connected to each receiving subtask).     
 
 A *Broadcast* is used for example in the following cases:
 
@@ -59,13 +59,13 @@ Local Strategies define how data is processed within a Nephele subtask.
 
 ### Sort
 
-The *Sort* strategy sorts records on their keys. The sort is switched from an in-memory sort to an external sort-merge strategy if necessary. \\
+The *Sort* strategy sorts records on their keys. The sort is switched from an in-memory sort to an external sort-merge strategy if necessary.     
 
 *Sort* is for example used for *Reduce* contracts (streaming the sorted data, all pairs with identical keys are grouped and handed to the *reduce()* stub method) or sorted data sinks.
 
 ### Combining Sort
 
-The *Combining Sort* strategy is similar to the *Sort* strategy. However, in contrast to *Sort*, the *combine()* method of a *Reduce* stub is applied on sorted subsets and during merging, in order to reduce the amount of data to be processed afterward. This strategy is especially beneficial for large number_of_records / number_of_keys ratios. The *Combining Sort* strategy is only applicable for *Reduce* tasks that implement the *combine()* method (see [Write PACT Programs](wiki/writepactprogram)). \\
+The *Combining Sort* strategy is similar to the *Sort* strategy. However, in contrast to *Sort*, the *combine()* method of a *Reduce* stub is applied on sorted subsets and during merging, in order to reduce the amount of data to be processed afterward. This strategy is especially beneficial for large number_of_records / number_of_keys ratios. The *Combining Sort* strategy is only applicable for *Reduce* tasks that implement the *combine()* method (see [Write PACT Programs](wiki/writepactprogram)).     
 
 *Combining Sort* is used for:
 
@@ -75,7 +75,7 @@ The *Combining Sort* strategy is similar to the *Sort* strategy. However, in con
 
 ### Sort Merge
 
-The *Sort Merge* strategy operates on two inputs. Usually, both inputs are sorted by key and finally aligned by key (merged). The *Sort Merge* strategy comes in  multiple variations, depending on whether none, the second, the first, or both inputs are already sorted. The [PACT Compiler](wiki/pactcompiler) derives existence of the sorting property from existing properties (resulting from former sorts), Output Contracts, applied Shipping Strategies. \\
+The *Sort Merge* strategy operates on two inputs. Usually, both inputs are sorted by key and finally aligned by key (merged). The *Sort Merge* strategy comes in  multiple variations, depending on whether none, the second, the first, or both inputs are already sorted. The [PACT Compiler](wiki/pactcompiler) derives existence of the sorting property from existing properties (resulting from former sorts), Output Contracts, applied Shipping Strategies.     
 
 The *Sort Merge* strategy is applied for:
 
@@ -93,9 +93,9 @@ The strategy is used for:
 
 ### Block-Nested-Loops
 
-The *Block-Nested-Loops* strategy operates on two inputs and builds the Cartesian product of both input's pairs. It works as follows: One input is wrapped with a resettable iterator, which caches its data in memory, or on disk, if necessary. The other input is read block-wise, i.e. records are read into a fixed sized memory block until it is completely filled. One record after another is read from the resettable iterator and crossed with all values in the fixed-sized memory block. After all records in the resettable iterator have been crossed with all values in the memory block, the block is filled with the next values of the unfinished input and the resettable iterator is reset. The Nested-Loop is finished after the last records have been read into the memory block and have been crossed with the resettable iterator. \\
+The *Block-Nested-Loops* strategy operates on two inputs and builds the Cartesian product of both input's pairs. It works as follows: One input is wrapped with a resettable iterator, which caches its data in memory, or on disk, if necessary. The other input is read block-wise, i.e. records are read into a fixed sized memory block until it is completely filled. One record after another is read from the resettable iterator and crossed with all values in the fixed-sized memory block. After all records in the resettable iterator have been crossed with all values in the memory block, the block is filled with the next values of the unfinished input and the resettable iterator is reset. The Nested-Loop is finished after the last records have been read into the memory block and have been crossed with the resettable iterator.     
 
-The *Block Nested-Loops* strategy comes in two variations, that distinguish which input is read into the resettable iterator and which input is read block-wise. The *Blocked Nested-Loop* strategy is usually much more efficient than the *Streamed Nested-Loop*, due to the reduced number of resets and disk reads (if the resettable iterator was spilled to disk). However, it destroys the order on the outer side, which might be useful for subsequent contracts. \\
+The *Block Nested-Loops* strategy comes in two variations, that distinguish which input is read into the resettable iterator and which input is read block-wise. The *Blocked Nested-Loop* strategy is usually much more efficient than the *Streamed Nested-Loop*, due to the reduced number of resets and disk reads (if the resettable iterator was spilled to disk). However, it destroys the order on the outer side, which might be useful for subsequent contracts.     
 
 The *Block Nested-Loops* is used for:
 
@@ -105,9 +105,9 @@ The *Block Nested-Loops* is used for:
 
 ### Streamed Nested-Loops
 
-The *Streamed Nested-Loops* strategy operates on two inputs and builds the Cartesian product of both input's pairs. It works as follows: One input is wrapped with a resettable iterator, which caches its data in memory, or on disk, if necessary. The other input is read one record at a time. Each record is crossed with all values of the resettable iterator. After the last record was read and crossed, the Nested-Loop finishes.  \\
+The *Streamed Nested-Loops* strategy operates on two inputs and builds the Cartesian product of both input's pairs. It works as follows: One input is wrapped with a resettable iterator, which caches its data in memory, or on disk, if necessary. The other input is read one record at a time. Each record is crossed with all values of the resettable iterator. After the last record was read and crossed, the Nested-Loop finishes.      
 
-The *Streamed Nested-Loops* strategy comes in two variations, that distinguish which input is read into the resettable iterator and which input is read and crossed as stream. The *Streamed Nested-Loop* strategy is usually much less efficient than the *Blocked Nested-Loop* strategy, especially if the resettable iterator cannot cache its data in memory. In that case, it causes a significantly larger number of resets and disk reads. It does, however, preserve the order on the outer side, which might be useful for subsequent contracts. \\
+The *Streamed Nested-Loops* strategy comes in two variations, that distinguish which input is read into the resettable iterator and which input is read and crossed as stream. The *Streamed Nested-Loop* strategy is usually much less efficient than the *Blocked Nested-Loop* strategy, especially if the resettable iterator cannot cache its data in memory. In that case, it causes a significantly larger number of resets and disk reads. It does, however, preserve the order on the outer side, which might be useful for subsequent contracts.     
 
 The *Streamed Nested-Loops* is used for:
 

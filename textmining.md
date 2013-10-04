@@ -1,9 +1,9 @@
 # Examples
 
-{{wiki:SimpleTmPipeline.jpg}}
+![](media/wiki/SimpleTmPipeline.jpg)
 
 
-{{wiki:AdvancedTmPipeline.jpg}}
+![](media/wiki/AdvancedTmPipeline.jpg)
 
 
-{{wiki:ComplexTmPipeline.jpg}}
+![](media/wiki/ComplexTmPipeline.jpg)

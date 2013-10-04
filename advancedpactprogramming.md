@@ -12,35 +12,39 @@ This page provides a brief overview of insights and strategies that we learned d
 
 *  Avoid instantiation of objects as much as possible. Recall that many method calls happen in the course of a program. Even though the object instantiation itself is pretty cheap in Java, it will eventually cause many short-lived objects to be created. The tracing of a plethora of dead objects as well as the eventual reclamation of their memory space by the garbage collector has a cost that is often underestimated. Careless object instantiation is a major cause for bad performance.
 
-*  Reuse object instances. Once an data type object and a record are emitted to the Collector, their instances are safe to be reused, because the data will have been serialized at this point. The following code illustrates that at the example of the line tokenizing mapper in the WordCount example. The map function reuses all object instances. The PactString containing the next token is reused after it has been emitted to the Collector. `<code java>`
-public static class TokenizeLine extends MapStub
-{
-	// initialize reusable mutable objects
-	private final PactRecord outputRecord = new PactRecord();
-	private final PactString word = new PactString();
-	private final PactInteger one = new PactInteger(1);
+*  Reuse object instances. Once an data type object and a record are emitted to the Collector, their instances are safe to be reused, because the data will have been serialized at this point. The following code illustrates that at the example of the line tokenizing mapper in the WordCount example. The map function reuses all object instances. The PactString containing the next token is reused after it has been emitted to the Collector. 
 
-	private final AsciiUtils.WhitespaceTokenizer tokenizer = new AsciiUtils.WhitespaceTokenizer();
 
-	@Override
-	public void map(PactRecord record, Collector<PactRecord> collector){
-		// get the first field (as type PactString) from the record
-		PactString line = record.getField(0, PactString.class);
 
-		// normalize the line
-		AsciiUtils.replaceNonWordChars(line, ' ');
-		AsciiUtils.toLowerCase(line);
-		
-		// tokenize the line
-		this.tokenizer.setStringToTokenize(line);
-		while (tokenizer.next(this.word)) {
-			// we emit a (word, 1) pair 
-			this.outputRecord.setField(0, this.word);
-			this.outputRecord.setField(1, this.one);
-			collector.collect(this.outputRecord);
+	public static class TokenizeLine extends MapStub
+	{
+		// initialize reusable mutable objects
+		private final PactRecord outputRecord = new PactRecord();
+		private final PactString word = new PactString();
+		private final PactInteger one = new PactInteger(1);
+
+		private final AsciiUtils.WhitespaceTokenizer tokenizer = new AsciiUtils.WhitespaceTokenizer();
+
+		@Override
+		public void map(PactRecord record, Collector<PactRecord> collector){
+			// get the first field (as type PactString) from the record
+			PactString line = record.getField(0, PactString.class);
+
+			// normalize the line
+			AsciiUtils.replaceNonWordChars(line, ' ');
+			AsciiUtils.toLowerCase(line);
+			
+			// tokenize the line
+			this.tokenizer.setStringToTokenize(line);
+			while (tokenizer.next(this.word)) {
+				// we emit a (word, 1) pair 
+				this.outputRecord.setField(0, this.word);
+				this.outputRecord.setField(1, this.one);
+				collector.collect(this.outputRecord);
+			}
 		}
 	}
-}`</code>`
+
 
 ## Implement your own efficient Data Types
 
@@ -52,7 +56,7 @@ public static class TokenizeLine extends MapStub
 
 *  Pay attention to efficient serialization and deserialization methods. Serialization and deserialization occur very often, whenever network is involved, data is sorted or hashed, or checkpoints are created.
 
-*  If your data type acts as a key, consider also implementing the [NormalizableKey](https///github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-common/src/main/java/eu/stratosphere/pact/common/type/NormalizableKey.java) interface. That allows the system to operate more efficiently during sorting.
+*  If your data type acts as a key, consider also implementing the [NormalizableKey](http://github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-common/src/main/java/eu/stratosphere/pact/common/type/NormalizableKey.java) interface. That allows the system to operate more efficiently during sorting.
 
 ## Implement State-Free Stub Methods
 

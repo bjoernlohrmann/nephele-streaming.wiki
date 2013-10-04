@@ -1,7 +1,7 @@
 # WordCount
 
-Counting words is the classic example to introduce parallelized data processing with MapReduce. It demonstrates how the frequencies of words in a document collection are computed. \\
-The source code of this example can be found [here](https///github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/wordcount/WordCount.java).
+Counting words is the classic example to introduce parallelized data processing with MapReduce. It demonstrates how the frequencies of words in a document collection are computed.     
+The source code of this example can be found [here](http://github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/wordcount/WordCount.java).
 
 ## Algorithm description
 
@@ -16,14 +16,14 @@ A detailed description of the implementation of the WordCount algorithm for Hado
 
 ## PACT Program
 
-The [ example PACT program](https///github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/wordcount/WordCount.java ) implements the above described algorithm.
+The [ example PACT program](http://github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/wordcount/WordCount.java ) implements the above described algorithm.
 
  1.  The PACT program starts with an input data source. The DataSourceContract produces a list of key-value pairs. Each line of the input file becomes a value. The key is not used here and hence set to ''NULL''.
  2.  The Map PACT is used to split each line into single words. The user code tokenizes the line by whitespaces (''' ''', '''\t''', ...) into single words. Each word is emitted in an independent key-value pair, where the key is the word itself and the value is an Integer "1". 
  3.  The Reduce PACT implements the reduce and combine methods. The ReduceStub is annotated with ''@Combinable'' to use the combine method. The combine method computes partial sums over the "1"-values emitted by the Map contract, the reduce method sums these partial sums and obtains the final count for each word.
  4.  The final DataSink contract writes the results back.
 
-{{wiki:wordcount_pactProgram.png?440}}
+(media/wiki/wordcount_pactProgram.png?440}}
 ## Program Arguments
 
 Three arguments must be provided to the ''getPlan()'' method of the example job:

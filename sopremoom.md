@@ -8,7 +8,7 @@ An *operator* acts as a building block for a query. It consumes one or more inpu
 
 ### Examplary Sopremo Plan
 
-{{:wiki:sopremo_plan_bw.png?400 |}} The Sopremo plan represents a query that was formulated in [Meteor](meteorquery#Mixing Packages). Relational operators co-exist with application-specific operators, e.g., data cleansing and information extraction operations such as DuplicateRemoval and EntityAnnotation. The edges represent the flow of data.
+![](media/wiki/sopremo_plan_bw.png?400) The Sopremo plan represents a query that was formulated in [Meteor](meteorquery#Mixing Packages). Relational operators co-exist with application-specific operators, e.g., data cleansing and information extraction operations such as DuplicateRemoval and EntityAnnotation. The edges represent the flow of data.
 
 ### Operators
 
@@ -20,7 +20,7 @@ Sopremo operators and packages can be developed independently. To be able to use
 
 An operator may be implemented in different ways. These operator instantiations must provide a direct or undirect Pact implementation.
 
-{{:wiki:pivotization_transformation.png?300 |}} The figure shows how the instantiated operator ''Pivotization'' is implemented as a *partial* Pact plan that consists of a Map and a Reduce. The Pact plan for operators are only partial because they cannot be executed due to the missing sources and sinks. Further, these partial Pact plans have the same amounts of incoming and outgoing data flows as the corresponding Sopremo operator. For complex Sopremo operators such as ''Duplicate Removal'', partial plans may easily consist of 20 Pacts.
+![](media/wiki/pivotization_transformation.png?300) The figure shows how the instantiated operator ''Pivotization'' is implemented as a *partial* Pact plan that consists of a Map and a Reduce. The Pact plan for operators are only partial because they cannot be executed due to the missing sources and sinks. Further, these partial Pact plans have the same amounts of incoming and outgoing data flows as the corresponding Sopremo operator. For complex Sopremo operators such as ''Duplicate Removal'', partial plans may easily consist of 20 Pacts.
 
 Operator instantiations may also reuse other operators in their implementation. These *composite* operators recursively translate the reused operators into partial Pact plans and rewire the input and outputs to form even larger partial Pact plans. Composition of operators reduces implementation complexity. Future improvements of a reused operator also improve the composite operator.
 
@@ -30,7 +30,7 @@ Additionally, operators may also have different implementation strategies. The s
 
 In Sopremo, all operator instantiations have a direct Pact implementation. Thus, the compilation of a complete Sopremo plan consists of two steps. First, all operator instantiations in the Sopremo plan are translated into partial Pact plans. Second, the inputs and outputs of the partial Pact plans are rewired to form a single, consistent Pact plan. 
 
-{{:wiki:sopremo_pact_plan_bw.png?300 |}} The picture shows the result of translation process. Please note that we here used naive duplicate detection for visualization purposes only. 
+![](media/wiki/sopremo_pact_plan_bw.png?300) The picture shows the result of translation process. Please note that we here used naive duplicate detection for visualization purposes only. 
 
 To improve the runtime efficiency of a compiled plan, the translation process is augmented with two more steps: First, a Sopremo plan is logically optimized (work in progress). A separate, physical optimization is performed later in the Pact layer. Second, Pact uses a flat, schema-less data model that is necessary to reorder Pacts. For pure Pact programs, the schema interpretation is performed by Pact users in their UDFs. However, the additional semantics of Sopremo operator allows Sopremo to infer an efficient data layout and bridge the gap between the flat data model of the Pact model and the nested data model of Sopremo. Meteor or Sopremo users thus do not have to specify the data layout explicitly.
 
@@ -38,5 +38,5 @@ To improve the runtime efficiency of a compiled plan, the translation process is
 
 The following figure shows the architecture of the higher level language layer. Meteor users formulate a query that is parsed into a Sopremo plan. To import packages, Meteor requests the package loader of Sopremo to inspect the packages and register the discovered operators and predefined functions. Meteor uses this information to validate the script and to translate it into a Sopremo plan. The plan is analyzed by the schema inferencer to obtain a global schema that is used in conjunction with the Sopremo plan to create a consistent Pact plan.
 
-{{ :wiki:sopremo_arch.png?600 |}}
+![](media/wiki/sopremo_arch.png?600)
 

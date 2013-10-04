@@ -1,14 +1,14 @@
 # Triangle Enumeration
 
-The triangle enumeration PACT example program works on undirected graphs. It identifies all triples of nodes, which are pair-wise connected with each other, i.e., their edges form a triangle. This is a common preprocessing step for methods that identify highly connected subgraphs or cliques within larger graphs. Such methods are often used for analysis of social networks. \\
+The triangle enumeration PACT example program works on undirected graphs. It identifies all triples of nodes, which are pair-wise connected with each other, i.e., their edges form a triangle. This is a common preprocessing step for methods that identify highly connected subgraphs or cliques within larger graphs. Such methods are often used for analysis of social networks.     
 
 A MapReduce variant of this task was published by J. Cohen in "Graph Twiddling in a MapReduce World", Computing in Science and Engineering, 2009.
 
 ## Task Description
 
-The goal of the triangle enumeration algorithm is to identify all triples of nodes, which are pair-wise connected with each other. \\
+The goal of the triangle enumeration algorithm is to identify all triples of nodes, which are pair-wise connected with each other.     
 
-{{triangleEnum_taskDescription.png}}
+![](media/wiki/triangleEnum_taskDescription.png)
 
 The figure above shows how the algorithm works to achieve that:
  1.  The algorithms receives as input the edge set of an undirected graph.
@@ -18,9 +18,9 @@ The figure above shows how the algorithm works to achieve that:
 
 ## PACT Program
 
-The triangle enumeration example PACT program is implemented in the following Java class: [eu.stratosphere.pact.example.graph.EnumTriangles.java](https///github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/graph/EnumTriangles.java) in the pact-examples module.
+The triangle enumeration example PACT program is implemented in the following Java class: [eu.stratosphere.pact.example.graph.EnumTriangles.java](http://github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/graph/EnumTriangles.java) in the pact-examples module.
 
-{{triangleEnum_pactProgram.png?600}}
+![](media/wiki/triangleEnum_pactProgram.png?600)
 
  1.  The triangle enumeration example PACT program supports RDF triples with `<http:%%//%%xmlns.com/foaf/0.1/knows>` predicates as data input format. RDF triples with other predicates are simply filtered out. The triples must be separated by the line-break character ('''\n'''). A RDF predicate is interpreted as edge between its subject and object. The edge is forwarded as key with the lexicographically smaller node being the first part of the edge and the greater node the second. The value is set to ''NULL'' because all relevant information is contained in the key.
  2.  The Map contract projects edges to their lexicographically smaller node. This is done by setting the key of the output key-value-pair to the smaller node and forwarding the edge as value.
@@ -34,9 +34,9 @@ Three arguments must be provided to the ''getPlan()'' method of the example job:
  2.  ''String inputRDFTriples'': Path to the input RDF triples.
  3.  ''String outputTriangles'': Destination path for the output of result triangles.
 
-See [here](wiki/executepactprogram) for details on how to specify paths for Nephele.
+See [here](executepactprogram) for details on how to specify paths for Nephele.
 ## Test Data Sets
 
-We provide a small RDF test data set which is a subset of a Billion-Triple-Challenge data set {{wiki:RDFDataSet.tar.gz}} (77KB, 1.8MB uncompressed).
+We provide a small RDF test data set which is a subset of a Billion-Triple-Challenge data set [RDFDataSet.tar.gz](media/wiki/RDFDataSet.tar.gz) (77KB, 1.8MB uncompressed).
 If you want do run the example with (much) more test data, you can download a larger subset (or the whole) Billion-Triple-Challenge data set from [http://vmlion25.deri.ie](http://vmlion25.deri.ie/).
 

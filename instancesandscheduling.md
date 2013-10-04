@@ -23,7 +23,7 @@ In the current state, a fix set of instance types is used, which needs to be pre
 
 The picture below shows an example cluster with six Task Managers on three different types of machines. A job is executed on the cluster with a degree-of-parallelism of 12. The smallest instance type is selected as the type that defines the resources per parallel task. In the given example, the Task Manager in the large machine is assigned four instances (leaving half of its resources free), the small machines are completely reserved, the first medium sized machine is fully allocated, and the remaining medium sized machine is assigned one instance. The example shows how heterogeneous nodes are treated in Stratosphere.
 
-{{:wiki:resource_allocation.png?600|}}
+![](media/wiki/resource_allocation.png?600)
 
 The following excerpt shows the instance type configuration for the above example:
 

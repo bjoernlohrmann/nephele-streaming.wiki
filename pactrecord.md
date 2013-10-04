@@ -1,8 +1,8 @@
 # Pact Record
 
-The [PactRecord](https///github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-common/src/main/java/eu/stratosphere/pact/common/type/PactRecord.java) is the basic data type that flows in the PACT data flow programs. It replaces the Key/Value pair in MapReduce and is more generic and flexible.
+The [PactRecord](http://github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-common/src/main/java/eu/stratosphere/pact/common/type/PactRecord.java) is the basic data type that flows in the PACT data flow programs. It replaces the Key/Value pair in MapReduce and is more generic and flexible.
 
-The Pact Record can be thought of as a schema free tuple that may contain arbitrary fields. The fields may be any data type that implements the [Value](https///github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-common/src/main/java/eu/stratosphere/pact/common/type/Value.java) interface, which describes how the type is serialized and deserialized.
+The Pact Record can be thought of as a schema free tuple that may contain arbitrary fields. The fields may be any data type that implements the [Value](http://github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-common/src/main/java/eu/stratosphere/pact/common/type/Value.java) interface, which describes how the type is serialized and deserialized.
 
 The interpretation of a field is up to the user code. Whenever a field in the record is accessed, the user code must specify the position of the field to access and the data type as which to read it. A simple example of a filtering map that accesses a single integer field is given below:
 

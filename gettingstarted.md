@@ -1,6 +1,6 @@
 ====== Getting Started ======
 
-This guide describes the local installation of Stratosphere for operation on a single machine in a non-distributed fashion. All data will be accessed through the local file system; hence, no additional distributed file system is needed.\\
+This guide describes the local installation of Stratosphere for operation on a single machine in a non-distributed fashion. All data will be accessed through the local file system; hence, no additional distributed file system is needed.    
 
 For distributed cluster and cloud setups, Stratosphere supports the [[http://hadoop.apache.org/hdfs/|Hadoop Distributed File System]] (HDFS). A complete guide for distributed setups can be found in the following wiki pages.
   * [[ClusterSetup|Cluster Setup]]
@@ -22,7 +22,7 @@ To run Stratosphere, you need a Java 1.6 compatible JRE. We highly recommend to 
 
   * [[http://stratosphere.eu/downloads|Download]] the latest release.
 
-  * Unpack the source code archive \\
+  * Unpack the source code archive     
    TAR archive:
 <code>
 
@@ -43,7 +43,7 @@ cd stratosphere-0.2
 </code>
 
 
-  * The default configuration is tailored towards the local setup to reduce the initial configuration efforts. \\
+  * The default configuration is tailored towards the local setup to reduce the initial configuration efforts.     
    By default, Nephele's JVM requires 768MB of memory to start. To change the amount of memory dedicated to Nephele's JVM, adjust the parameters ''JM_JHEAP'' and ''TM_JHEAP'' in ''./bin/nephele-config.sh''. ''JM_JHEAP'' defines the amount of memory for the JobManager, which is the master or coordinator node, while ''TM_JHEAP'' defines the amount of memory for the workers (TaskManager). In the local setup, only a single instance exists, which acts as both master and worker, so bear in mind that the sum of both values defines the memory size for local setups.
 <code>
 
@@ -96,7 +96,7 @@ You will find all relevant resource for the WordCount example at the locations l
 
 ===== Obtain and Store Test Data ===== 
 
-The WordCount example PACT program requires a plain text file as input. You can download Shakespeare's Hamlet from [[http://www.gutenberg.org/wiki/Main_Page|Project Gutenberg]]. \\
+The WordCount example PACT program requires a plain text file as input. You can download Shakespeare's Hamlet from [[http://www.gutenberg.org/wiki/Main_Page|Project Gutenberg]].     
 For example
 <code>
 
@@ -109,12 +109,12 @@ Nephele can read data from local file systems and the [[http://hadoop.apache.org
 
 ===== Executing a PACT program =====
 
-The Stratosphere distribution comes with several clients for PACT job submission. In this guide we will use the web client. The usage of the command-line client and the embedded client is described in the section on [[ExecutePactProgram|Pact Clients]]. \\
+The Stratosphere distribution comes with several clients for PACT job submission. In this guide we will use the web client. The usage of the command-line client and the embedded client is described in the section on [[ExecutePactProgram|Pact Clients]].     
 To execute the WordCount example using the PACT web client by following these steps:
 
   * Enter the web clients URL in your web browser: [[http://localhost:8080]].
   * Upload the example jobs jar file from ''./examples/pact/pact-examples-0.2-WordCount.jar''.
-  * Enter the parameters for job execution (degree-of-parallelism, input-file, output-file). \\
+  * Enter the parameters for job execution (degree-of-parallelism, input-file, output-file).     
    For example:
 <code>
 
@@ -165,7 +165,7 @@ Execute the K-Means iteration example using the PACT web client by following the
 
   * Enter the web clients URL in your web browser: [[http://localhost:8080]].
   * Upload the example jobs jar file from ''./examples/pact/pact-examples-0.2-KMeansIteration.jar''.
-  * Enter the parameters for job execution (degree-of-parallelism, input-directory-data-points, input-file-cluster-centers, output-directory). \\
+  * Enter the parameters for job execution (degree-of-parallelism, input-directory-data-points, input-file-cluster-centers, output-directory).     
    For example:
 <code>
 

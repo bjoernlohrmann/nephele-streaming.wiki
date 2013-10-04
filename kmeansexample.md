@@ -1,6 +1,6 @@
 # K-Means Iteration
 
-The source code of this example can be found [here](https///github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/datamining/KMeansIteration.java).
+The source code of this example can be found [here](http://github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/datamining/KMeansIteration.java).
 ## Task description
 
 The k-means cluster algorithm is a well-known algorithm to group data points in to clusters of similar points. 
@@ -15,20 +15,20 @@ The algorithm operates in five steps (see figure below):
  4.  Recompute Center Positions: Each cluster center is moved to the center of all data points which were assigned to it.
  5.  Check Termination Criterion: There are multiple different termination criteria such as a fixed number of iterations, a limit on the average distance the cluster centers have moved, or a combination of both. If the termination criteria was met, the algorithm terminates. Otherwise, it goes back to step 2 and uses the new cluster centers as input.
 
-{{wiki:k-means_taskDescription.png?800}}
+![](media/wiki/k-means_taskDescription.png?800)
 
 A detailed discussion of the K-Means clustering algorithm can be found here: [Wikipedia: K-Means](http://en.wikipedia.org/wiki/K-means_clustering)
 
 ## PACT Program
 
 The example PACT program implements one iteration step (steps 2,3, and 4) of the k-means algorithm.
-The implementation resides in the following Java class: [eu.stratosphere.pact.example.datamining.KMeansIteration.java](https///github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/datamining/KMeansIteration.java) in the pact-examples module.
+The implementation resides in the following Java class: [eu.stratosphere.pact.example.datamining.KMeansIteration.java](http://github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/datamining/KMeansIteration.java) in the pact-examples module.
 All required classes (data types, data formats, PACT stubs, etc.) are contained in this class as static inline classes.
 
 The PACT program that implements the k-means iteration is shown in the figure below. The implementation follows the same steps as presented above. We discuss the program top-down in "flow direction" of the data.
 
 
-*  It starts at two data sources (!DataPoints and ClusterCenters) at the top. Both sources produce key-value pairs from their input files (stored in HDFS) where the ID is the key and the coordinates of the data point or cluster center is the value. \\
+*  It starts at two data sources (!DataPoints and ClusterCenters) at the top. Both sources produce key-value pairs from their input files (stored in HDFS) where the ID is the key and the coordinates of the data point or cluster center is the value.     
    Since it is assumed, that IDs are unique in both files, both data sources are annotated with ''UniqueKey'' OutputContracts.
 
 
@@ -43,7 +43,7 @@ The PACT program that implements the k-means iteration is shown in the figure be
 
 *  Finally, the DataSink (new ClusterCenters) writes the results back into the HDFS.
 
-{{k-means_pactProgram.png}}
+![](media/wiki/k-means_pactProgram.png)
 
 As already mentioned, the PACT program only covers steps 2, 3, and 4. The evaluation of the termination criterion and the iterative call of the PACT program can be done by an external control program.
 ## Program Arguments
@@ -58,7 +58,7 @@ See [here](wiki/executepactprogram) for details on how to specify paths for Neph
 
 ## Data Generator
 
-We provide a data set generator to generate data points and cluster centers input files. The generator is implemented as Java class: [ eu.stratosphere.pact.example.datamining.generator.KMeansGenerator.java](https///github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/datamining/generator/KMeansGenerator.java ) in the pact-examples module. \\
+We provide a data set generator to generate data points and cluster centers input files. The generator is implemented as Java class: [eu.stratosphere.pact.example.datamining.generator.KMeansGenerator.java](http://github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/datamining/generator/KMeansGenerator.java) in the pact-examples module.     
 The parameters of the main method of the generator are:
 
 *  numberOfDataPoints: The amount of data points to be generated.

@@ -2,7 +2,7 @@
 
 Stratosphere incorporates a test harness for unit tests of PACT stub implementations and PACT programs. Similar to JUnit test cases, one or a pipeline of stub implementations can be tested individually to guarantee certain behavior for some use and edge cases. The tests do not require any specific installation and do not perform any network communication. Thus, a test usually completes within seconds.
 
-The test harness is located in the ''pact-client'' Maven module in the package [eu.stratosphere.pact.testing](https///github.com/stratosphere-eu/stratosphere/tree/master/pact/pact-clients/src/main/java/eu/stratosphere/pact/testing).
+The test harness is located in the ''pact-client'' Maven module in the package [eu.stratosphere.pact.testing](http://github.com/stratosphere-eu/stratosphere/tree/master/pact/pact-clients/src/main/java/eu/stratosphere/pact/testing).
 
 ### Simple Case
 

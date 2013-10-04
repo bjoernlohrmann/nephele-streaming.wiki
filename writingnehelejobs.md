@@ -284,7 +284,7 @@ Events can be fired within the user code by simply calling an input or output ga
 
 In order to be able to receive events, and event listener implementing the interface *EventListener* (**not java.util.EventListener but the one from Nephele**)
 
- //[eu.stratosphere.nephele.event.task.EventListener](https///github.com/stratosphere-eu/stratosphere/blob/master/nephele/nephele-common/src/main/java/eu/stratosphere/nephele/event/task/EventListener.java)// must be provided.
+ //[eu.stratosphere.nephele.event.task.EventListener](http://github.com/stratosphere-eu/stratosphere/blob/master/nephele/nephele-common/src/main/java/eu/stratosphere/nephele/event/task/EventListener.java)// must be provided.
 
 	:::java
 	import eu.stratosphere.nephele.event.task.EventListener;
@@ -339,7 +339,7 @@ When writing to single file, no parallelization is possible. This applies both f
 
 Any objects in Nephele, that need to be transferred between two tasks via channels must be serializable even though no serialization takes place in case of *INMEMORY* channels.
 
-This is particularly of importance, if you plan to develop custom Record types or Events. All abstract classes/interfaces provided for custom Records (interface: //[eu.stratosphere.nephele.types.Record](https///github.com/stratosphere-eu/stratosphere/blob/master/nephele/nephele-common/src/main/java/eu/stratosphere/nephele/types/Record.java)//) or custom Events (abstract class: //[eu.stratosphere.nephele.event.task.AbstractTaskEvent](https///github.com/stratosphere-eu/stratosphere/blob/master/nephele/nephele-common/src/main/java/eu/stratosphere/nephele/event/task/AbstractTaskEvent.java)//) implement or inherit the interface *IOReadableWritable*. Hence, a *write(DataOutput out)* and a *read(DataInput in)* method must be implemented for custom Records and Events.
+This is particularly of importance, if you plan to develop custom Record types or Events. All abstract classes/interfaces provided for custom Records (interface: //[eu.stratosphere.nephele.types.Record](http://github.com/stratosphere-eu/stratosphere/blob/master/nephele/nephele-common/src/main/java/eu/stratosphere/nephele/types/Record.java)//) or custom Events (abstract class: //[eu.stratosphere.nephele.event.task.AbstractTaskEvent](http://github.com/stratosphere-eu/stratosphere/blob/master/nephele/nephele-common/src/main/java/eu/stratosphere/nephele/event/task/AbstractTaskEvent.java)//) implement or inherit the interface *IOReadableWritable*. Hence, a *write(DataOutput out)* and a *read(DataInput in)* method must be implemented for custom Records and Events.
 
 These two methods are used to serialize/deserialize any object and must be implemented by the developer itself. These methods must write/read all relevant object data (attributes) to/from the given data stream. See an example for and implementation of the StringTaskEvent:
 

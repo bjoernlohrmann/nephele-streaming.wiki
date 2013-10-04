@@ -18,7 +18,7 @@ The algorithm takes the adjacency matrix D of G and compares all possible path c
 
 
 
-{{wiki:allpairs.png?300}}
+![](media/wiki/allpairs.png?300)
 
 
 ## Iterative approach
@@ -41,34 +41,34 @@ Assuming that I(k) is the set of the shortest paths in the k-th iteration.
 
     * dist(i,j) = min { dist(i,j) | dist(i,m)+dist(m,j) }.
 
+![](media/wiki/all2all_sp_taskDescription.png?700)
 
-{{wiki:all2all_sp_taskDescription.png?700}}
 
 ## PACT Program
 
-The example PACT program implements one iteration step of the all pairs shortest path algorithm. \\
-The implementation resides in the following Java class: [eu.stratosphere.pact.example.graph.PairwiseSP.java](https///github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/graph/PairwiseSP.java) in the pact-examples module.
+The example PACT program implements one iteration step of the all pairs shortest path algorithm.     
+The implementation resides in the following Java class: [eu.stratosphere.pact.example.graph.PairwiseSP.java](https://github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/graph/PairwiseSP.java) in the pact-examples module.
 
-{{wiki:all2all_sp_pactProgram.png?600px}}
+![](media/wiki/all2all_sp_pactProgram.png?600px)
 
- 1.  The PACT program supports two data input formats, namely RDF triples with foaf:knows predicates and our custom path format. The single DataSourceContract of the program is configured with the appropriate InputFormat during plan construction via a parameter. From both input formats, key-value-pairs of the same type are generated. The keys consist of the source and target vertices of the paths. Values is the detailed path information: the source vertex, the target vertex, the path length and a list of all intermediate vertices (hops) between the source and target vertices. 
- 2.  The following two Map contracts project the input paths on their source and target vertices by setting the keys. The values are not changed and simply forwarded.
- 3.  The outputs of both Map contracts are fed into the following Match contract. The Match concatenates all two paths if the start vertex of one path is the end vertex of the other one. The key of the output key-value pair is built from the newly constructed paths' from- and to-vertex. The value is the detailed information of the new path including the updated length and hop-list. 
- 4.  The CoGroup contract operates on the output set of the Match (recently combined paths) and the original (incoming) paths. The emitted set contains the shortest path (with minimal length) between each pair of from-vertex and to-vertex.
- 5.  Finally, a DataSink contract writes the data into the HDFS for the next iteration.
+ 1. The PACT program supports two data input formats, namely RDF triples with foaf:knows predicates and our custom path format. The single DataSourceContract of the program is configured with the appropriate InputFormat during plan construction via a parameter. From both input formats, key-value-pairs of the same type are generated. The keys consist of the source and target vertices of the paths. Values is the detailed path information: the source vertex, the target vertex, the path length and a list of all intermediate vertices (hops) between the source and target vertices. 
+ 2. The following two Map contracts project the input paths on their source and target vertices by setting the keys. The values are not changed and simply forwarded.
+ 3. The outputs of both Map contracts are fed into the following Match contract. The Match concatenates all two paths if the start vertex of one path is the end vertex of the other one. The key of the output key-value pair is built from the newly constructed paths' from- and to-vertex. The value is the detailed information of the new path including the updated length and hop-list. 
+ 4. The CoGroup contract operates on the output set of the Match (recently combined paths) and the original (incoming) paths. The emitted set contains the shortest path (with minimal length) between each pair of from-vertex and to-vertex.
+ 5. Finally, a DataSink contract writes the data into the HDFS for the next iteration.
+
 ## Program Arguments
-
 Four arguments must be provided to the ''getPlan()'' method of the example job:
  1.  ''int noSubStasks'': Degree of parallelism of all tasks.
  2.  ''String inputPaths'': Path to the input paths.
  3.  ''String outputPaths'': Destination path for the result paths.
  4.  ''boolean RDFInputFlag'': Input format flag. If set to true, RDF input must be provided. Otherwise, the custom path format is required.
 
-See [here](wiki/executepactprogram) for details on how to specify paths for Nephele.
+See [here](executepactprogram) for details on how to specify paths for Nephele.
 
 ## Test Data Sets
 
-We provide a small RDF test data set which is a subset of a Billion-Triple-Challenge data set {{wiki:rdfdataset.tar.gz|RDFDataSet.tar.gz}} (77KB, 1.8MB uncompressed).
+We provide a small RDF test data set which is a subset of a Billion-Triple-Challenge data set [RDFDataSet.tar.gz](media/wiki/rdfdataset.tar.gz) (77KB, 1.8MB uncompressed).
 If you want to run the example with (a lot) more test data, you can download a larger subset (or the whole) Billion-Triple-Challenge data set from [http://km.aifb.kit.edu/projects/btc-2009/](http://km.aifb.kit.edu/projects/btc-2009/).
 
 

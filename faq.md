@@ -43,7 +43,7 @@ All data type classes must have a public nullary constructor (constructor with n
 
 Nephele's runtime visualization is a SWT application running. It requires the appropriate native library for SWT (Standard Widget Toolkit), specific to your platform. The one that is packaged with Stratosphere is for 64bit Linux GTK systems. If you have a different system, you need a different SWT library.
 
-To fix the problem, update the maven dependency in //[ /nephele/nephele-visualization/pom.xml](https///github.com/stratosphere-eu/stratosphere/blob/master/nephele/nephele-visualization/pom.xml )// to refer to your platform specific library.
+To fix the problem, update the maven dependency in //[ /nephele/nephele-visualization/pom.xml](http://github.com/stratosphere-eu/stratosphere/blob/master/nephele/nephele-visualization/pom.xml )// to refer to your platform specific library.
 
 You can find a the list of available library versions under http://repo1.maven.org/maven2/org/eclipse/swt/. 
 
@@ -100,7 +100,7 @@ To solve that problem, follow these steps:
 
 **I can't stop Nephele with the provided stop-scripts. What can I do?**
 
-In some error cases it happens that the JobManager or TaskManager cannot be stopped with the provided stop-scripts (''bin/stop-local.sh'', ''bin/stop-cluster.sh'', ''bin/stop-cloud.sh''). \\
+In some error cases it happens that the JobManager or TaskManager cannot be stopped with the provided stop-scripts (''bin/stop-local.sh'', ''bin/stop-cluster.sh'', ''bin/stop-cloud.sh'').     
 You can kill their processes as follows:
 
 *  Determine the process id (pid) of the JobManager / TaskManager process. You can use the ''jps'' command for that.
@@ -113,9 +113,9 @@ The memory of a TaskManager is managed and organized by an internal component ca
 
 **I got an ''OutOfMemoryException''. What can I do?**
 
-OutOfMemoryExceptions in Java are kind of tricky. The exception is not necessarily thrown by the component that allocated most of the memory but by the component that tried to allocate more memory than was available even though that requested memory itself was little. \\
+OutOfMemoryExceptions in Java are kind of tricky. The exception is not necessarily thrown by the component that allocated most of the memory but by the component that tried to allocate more memory than was available even though that requested memory itself was little.     
 
-First, you should check whether your program consumed too much memory and try to minimize the memory footprint of your code. Because Stratosphere accumulates data internally in a byte representation in pre-reserved memory, it is mostly the user code that consumes too much memory.\\
+First, you should check whether your program consumed too much memory and try to minimize the memory footprint of your code. Because Stratosphere accumulates data internally in a byte representation in pre-reserved memory, it is mostly the user code that consumes too much memory.    
 
 If your user code simply has a large memory requirement, you can decrease the size of the memory managed by the MemoryManager using the parameter ''taskmanager.memory.size''. This will leave more memory to JVM heap. See the [Configuration Reference](wiki/configreference) for details. 
 
@@ -128,7 +128,7 @@ Check the logging behavior of your jobs. You should not emit log statements on p
 
 **My PACT or Nephele programs make very slow progress. What can I do?**
 
-If you run Nephele in a massively parallel setting (100+ parallel threads), you should adapt the number of write buffers. As a rule-of-thumb, the number of write buffers should be \\
+If you run Nephele in a massively parallel setting (100+ parallel threads), you should adapt the number of write buffers. As a rule-of-thumb, the number of write buffers should be     
 *(2 * numberOfNodes * numberOfTasksPerNode%%^2 )* See [Configuration Reference](wiki/configreference) for details.
 
 
