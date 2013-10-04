@@ -3,7 +3,7 @@
 The source code of this example can be found [here](http://github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/relational/TPCHQuery3.java).
 ## Task Description
 
-The TPC-H benchmark is a decision support benchmark on relational data (see http:%%//%%www.tpc.org/tpch/). The example below shows a PACT program realizing a modified version of Query 3 from TPC-H including one join, some filtering and an aggregation. The original query contains another join with the *Customer* relation, which we omitted to reduce the size of the example.
+The TPC-H benchmark is a decision support benchmark on relational data (see http://www.tpc.org/tpch/). The example below shows a PACT program realizing a modified version of Query 3 from TPC-H including one join, some filtering and an aggregation. The original query contains another join with the *Customer* relation, which we omitted to reduce the size of the example.
 The picture below shows the schema of the data to be analyzed and the corresponding SQL query.
 
 ![](media/wiki/tpch3_taskDescription.2.png)
