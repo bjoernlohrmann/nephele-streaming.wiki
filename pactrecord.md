@@ -8,7 +8,7 @@ The interpretation of a field is up to the user code. Whenever a field in the re
 
 ```java
 @Override
-public void map(PactRecord record, Collector`<PactRecord>` out) throws Exception {
+public void map(PactRecord record, Collector<PactRecord> out) throws Exception {
 	
 	PactInteger theInt = record.getField(1, PactInteger.class);
 	if (theInt.getValue() > RANKFILTER) {
