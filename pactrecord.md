@@ -6,17 +6,16 @@ The Pact Record can be thought of as a schema free tuple that may contain arbitr
 
 The interpretation of a field is up to the user code. Whenever a field in the record is accessed, the user code must specify the position of the field to access and the data type as which to read it. A simple example of a filtering map that accesses a single integer field is given below:
 
-	:::java
-	@Override
-	public void map(PactRecord record, Collector`<PactRecord>` out) throws Exception {
-		
-		PactInteger theInt = record.getField(1, PactInteger.class);
-		if (theInt.getValue() > RANKFILTER) {
-			out.collect(record);
-		}
+```java
+@Override
+public void map(PactRecord record, Collector`<PactRecord>` out) throws Exception {
+	
+	PactInteger theInt = record.getField(1, PactInteger.class);
+	if (theInt.getValue() > RANKFILTER) {
+		out.collect(record);
 	}
-
-
+}
+```
 
 ## Lazy DeSerialization
 
@@ -31,7 +30,7 @@ In the above example of the filtering map, the functions parameter record is re-
 
 PactRecords reuse internal data structures for performance reasons. You should refrain from creating instances in the user function. If the record is unchanged (or only modified at some positions) it is best to emit the instance that was supplied in the function call, as in the above example of the filtering map function. If you emit records whose contents is very much unrelated to the received records, create a single instance outside the function and reuse that one. It is save to reuse any PactRecord object once it has been handed to the Collector. The code below (from the WordCount example) illustrates that:
 
-	:::java
+```java
 	public static class TokenizeLine extends MapStub
 	{
 		// initialize reusable mutable objects
@@ -60,28 +59,28 @@ PactRecords reuse internal data structures for performance reasons. You should r
 			}
 		}
 	}
-
+```
 
 Pact Records are also reused by the runtime. Whenever a function is invoked multiple times, it is typically supplied with the same PactRecord Object, with different contents each time. This means that you cannot keep references to the object across function invocations, because the object's contents will be changed. If you need to keep a copy of the entire record (which is typically an indication for bad code), create a copy of the record via *PactRecord#createCopy()*. In general, it is better to keep a copy of some individual fields, preferably as primitive types.
 
 The following code will cause the list to contain multiple times the same reference:
 
-	:::java
-	public void reduce(Iterator`<PactRecord>` records, Collector`<PactRecord>` out) {
+```java
+	public void reduce(Iterator<PactRecord> records, Collector<PactRecord> out) {
 		List<PactRecord> list = new ArrayList<PactRecord>();
 		while (records.hasNext()) {
 			list.add(records.next());
 		}
 	}
-
+```
 
 A correct and also more efficient version would be the version below. The code saves any unnecessary copying and, depending on a clever implementation of the *IntList*, code might run without ever instantiating an object inside the reduce function.
 
-	:::java
+```java
 	private final IntList list = new IntList();
 	
 	@Override
-	public void reduce(Iterator`<PactRecord>` records, Collector`<PactRecord>` out) {
+	public void reduce(Iterator<PactRecord> records, Collector<PactRecord> out) {
 		list.clear();
 		while (records.hasNext()) {
 			PactInteger i = records.next().getField(1, PactInteger.class);
@@ -90,13 +89,13 @@ A correct and also more efficient version would be the version below. The code s
 	
 		// do something with the list
 	}
-
+```
 
 ## Cached Fields
 
 To save de-serialization effort, the Pact Record caches deserialized fields. That means a successive access to the fields (possibly in a succeeding function) may be a lot cheaper. The implication of that caching mechanism is that you must be careful modifying instances that you obtained from the record. In any case, any object may be reused across different function calls or records obtained from an iterator. The following example shows a possible error source:
 
-	
+```java
 	public void map(PactRecord record, Collector`<PactRecord>` out) {
 		PactInteger i = record.getField(0, PactInteger.class); // deserialized the value and cached the object instance
 		System.out.println(i); // prints the original value
@@ -105,16 +104,16 @@ To save de-serialization effort, the Pact Record caches deserialized fields. Tha
 		PactInteger k = record.getField(1, PactInteger.class); // returns the cached object
 		System.out.println(k); // prints the 42
 	}
-
+```
 
 ## Sparsity
 
 The record may have null fields between fields that are actually set. If a certain field is set, all yet unset fields before that field are considered *null*. IN the following example, fields 2 and 5 are set, while fields 1, 3, 4 are *null*.
 
-	:::java
+```java
 	PactRecord rec = new PactRecord();
 	rec.setField(2, new PactInteger(43290));
 	rec.setField(5, new PactString("some text...");
-
+```
 
 Null fields are sparsely encoded with bit masks and occupy rather little space. They allow to write code that moves little data between the fields.
