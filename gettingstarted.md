@@ -52,9 +52,9 @@ Download, Install, and Configure Stratosphere
 -   Unpack the source code archive   
 
 TAR archive:
-
+```bash
        tar xvfz stratosphere-dist-0.2-bin.tar.gz
-
+```
 **OR** ZIP archive:
 
     unzip stratosphere-dist-0.2-bin.zip
@@ -258,4 +258,3 @@ For example:
     4 file://<yourHome>/dataPoints file://<yourHome>/iter_0 file://<yourHome>/iter_1
 
 -   Compile and run the example job by clicking on `run`
-
