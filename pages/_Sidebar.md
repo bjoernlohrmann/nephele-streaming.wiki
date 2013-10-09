@@ -1,14 +1,11 @@
-*  [Home](Home)
-
-
-**Sections**
+**Main Documentation Sections**
 *  [Setup & Configuration](setupandconfig)
 *  [Pact Programming Model](pactprogrammingmodel)
 *  [Meteor Query Language](meteorql)
 *  [Sopremo Operator Model](sopremoopmod)
 *  [Stratosphere Development](stratospheredev)
 
-**Shortcuts**
+**Popular Pages**
 *  [Getting Started](gettingstarted)
 *  [Write a Pact Program](writepactprogram)
 *  [Example Pact Programs](pactexamples)
