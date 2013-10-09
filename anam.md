@@ -5,7 +5,7 @@ About
 -----
 
 [![Asterios Katsifodimos, Αστέριος
-Κατσιφοδήμος](/./lib/exe/fetch.php?w=200&tok=bdf8ca&media=asterios.katsifodimos.square.jpg "Asterios Katsifodimos, Αστέριος Κατσιφοδήμος")](/./lib/exe/detail.php?id=&media=asterios.katsifodimos.square.jpg "asterios.katsifodimos.square.jpg")
+Κατσιφοδήμος](asterios.katsifodimos.square.jpg "Asterios Katsifodimos, Αστέριος Κατσιφοδήμος")](asterios.katsifodimos.square.jpg "asterios.katsifodimos.square.jpg")
 I am a postdoctoral researcher at the [DIMA
 group](https://www.dima.tu-berlin.de/ "https://www.dima.tu-berlin.de/")
 at [TU Berlin](http://www.tu-berlin.de/ "http://www.tu-berlin.de/")
