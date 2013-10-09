@@ -8,8 +8,6 @@
 *  [Sopremo Operator Model](wiki/sopremoopmod)
 *  [Stratosphere Development](wiki/stratospheredev)
 
-----
-
 **Shortcuts**
 *  [Getting Started](wiki/gettingstarted)
 *  [Write a Pact Program](wiki/writepactprogram)
