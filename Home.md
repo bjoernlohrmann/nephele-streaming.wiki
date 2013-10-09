@@ -1,9 +1,3 @@
-# Our official wiki:
-[Official Stratosphere Wiki](https://stratosphere.eu/wiki/doku.php)
-
-Main
-====
-
 -   **[Getting
     Started](wiki/gettingstarted "wiki:gettingstarted")**
 
