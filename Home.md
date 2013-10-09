@@ -1,8 +1,6 @@
--   **[Getting
-    Started](wiki/gettingstarted "wiki:gettingstarted")**
+-   **[Getting Started](wiki/gettingstarted "wiki:gettingstarted")**
 
--   **[Setup &
-    Configuration](wiki/setupandconfig "wiki:setupandconfig")**
+-   **[Setup &  Configuration](wiki/setupandconfig "wiki:setupandconfig")**
     -   [Cluster
         Setup](wiki/clustersetup "wiki:clustersetup")
     -   [Cloud
@@ -14,8 +12,7 @@
     -   [Using Nephele with Channel
         Compression](wiki/nephelecompression "wiki:nephelecompression")
 
--   **[Pact Programming
-    Model](wiki/pactprogrammingmodel "wiki:pactprogrammingmodel")**
+-   **[Pact Programming  Model](wiki/pactprogrammingmodel "wiki:pactprogrammingmodel")**
     -   [The PACT Programming
         Model](wiki/pactpm "wiki:pactpm")
     -   [Write a PACT
