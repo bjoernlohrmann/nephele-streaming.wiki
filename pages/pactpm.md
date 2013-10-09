@@ -4,9 +4,8 @@ The PACT Programming Model
 PACT and MapReduce
 ------------------
 
-The PACT programming model is a generalization of the MapReduce
-programming model
-([MapReduce](http://research.google.com/archive/mapreduce.html)).
+The PACT programming model is a generalization of the [MapReduce](http://research.google.com/archive/mapreduce.html)
+programming model.
 In the following, we briefly introduce the MapReduce programming model
 and highlight the main differences to the PACT programming model.   
 
