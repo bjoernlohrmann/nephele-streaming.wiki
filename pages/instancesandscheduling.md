@@ -86,7 +86,7 @@ completely reserved, the first medium sized machine is fully allocated,
 and the remaining medium sized machine is assigned one instance. The
 example shows how heterogeneous nodes are treated in Stratosphere.
 
-[![](../media/wiki/resource_allocation.png)](../media/wiki/resource_allocation.png "wiki:resource_allocation.png")
+[![](media/wiki/resource_allocation.png)](media/wiki/resource_allocation.png "wiki:resource_allocation.png")
 
 The following excerpt shows the instance type configuration for the
 above example:

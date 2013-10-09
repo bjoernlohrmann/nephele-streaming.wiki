@@ -112,7 +112,7 @@ the user code and processed by it (see figure below). The PACT
 Programming Model does also support optional Combiners, e.g. for partial
 aggregations.   
 
-![](../media/wiki/reduce.png)
+![](media/wiki/reduce.png)
 
 ##### CROSS
 
@@ -120,7 +120,7 @@ The Cross Input Contract works on two inputs. It builds the Cartesian
 product of the records of both inputs. Each element of the Cartesian
 product (pair of records) is handed to the user code.   
 
-![](../media/wiki/cross.png)
+![](media/wiki/cross.png)
 
 ##### MATCH
 
@@ -130,7 +130,7 @@ different inputs. Hence, it resembles an equality join where the keys of
 both inputs are the attributes to join on. Each matched pair of records
 is handed to the user code.   
 
-![](../media/wiki/match.png)
+![](media/wiki/match.png)
 
 ##### COGROUP
 
@@ -140,7 +140,7 @@ as a Reduce on two inputs. On each input, the records are grouped by key
 the user code is also called for a key if only one input has a pair with
 it (see blue key in example below).
 
-![](../media/wiki/cogroup.png)
+![](media/wiki/cogroup.png)
 
 Pact Record Data Model
 ----------------------
@@ -219,7 +219,7 @@ output of both Map PACTs streams into a PACT with a Match Input
 Contract. The last PACT has a Reduce Input Contract and forwards its
 result to the data sink.
 
-![](../media/wiki/pactprogram.png)
+![](media/wiki/pactprogram.png)
 
 Advantages of PACT over MapReduce
 ---------------------------------

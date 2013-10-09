@@ -27,7 +27,7 @@ Please configure your Eclipse to ensure your code is compliant to the
 projects code style.   
  The Eclipse code style settings of the Stratosphere project are
 collected in the file
-[stratosphere\_codestyle.pref](../media/wiki/stratosphere_codestyle.zip "wiki:stratosphere_codestyle.zip")
+[stratosphere\_codestyle.pref](media/wiki/stratosphere_codestyle.zip "wiki:stratosphere_codestyle.zip")
 that can be imported with File→Import→General/Preferences.
 
 Import Source Code into Eclipse

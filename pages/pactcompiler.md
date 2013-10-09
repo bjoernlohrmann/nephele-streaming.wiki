@@ -81,7 +81,7 @@ strategies and the local strategies.
 In our implementation, the optimization process has three phases, which
 are schematically depicted in the following picture:
 
-[![](../media/wiki/optimization_process.png)](../media/wiki/optimization_process.png "wiki:optimization_process.png")
+[![](media/wiki/optimization_process.png)](media/wiki/optimization_process.png "wiki:optimization_process.png")
 
 All phases happen as a traversal of the graph defined by the Pact Plan.
 The traversals start at the data sinks and proceed depth-first, with
@@ -157,7 +157,7 @@ realized by broadcasting one input and leaving the other partitioned as
 it is. Because no suitable partitioning exists after the *Match*
 contract, the *Reduce* contract requires a re-partitioning step.
 
-[![](../media/wiki/alternative_candidates.png)](../media/wiki/alternative_candidates.png "wiki:alternative_candidates.png")
+[![](media/wiki/alternative_candidates.png)](media/wiki/alternative_candidates.png "wiki:alternative_candidates.png")
 
 ### Cost Model
 
@@ -223,7 +223,7 @@ here:
 
 ### Example
 
-[![](../media/wiki/jobgraph.png)](../media/wiki/jobgraph.png "wiki:jobgraph.png")
+[![](media/wiki/jobgraph.png)](media/wiki/jobgraph.png "wiki:jobgraph.png")
 
 The above example shows the parallel dataflow (degree of parallelism is
 3) created for the two example alternatives that were used to illustrate
