@@ -2,7 +2,7 @@ Meteor Base Operators
 =====================
 
 On this page, we describe the syntax and semantics of the [base
-operators](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=wiki:sopremobase "wiki:sopremobase")
+operators](sopremobase "wiki:sopremobase")
 in Meteor by examples.
 
 Relational operators

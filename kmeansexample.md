@@ -36,7 +36,7 @@ The algorithm operates in five steps (see figure below):
     algorithm terminates. Otherwise, it goes back to step 2 and uses the
     new cluster centers as input.
 
-[![](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/fetch.php?w=800&tok=b703eb&media=wiki:k-means_taskdescription.png)](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/detail.php?id=&media=wiki:k-means_taskdescription.png "wiki:k-means_taskdescription.png")
+[![](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/fetch.php?w=800&tok=b703eb&media=wiki:k-means_taskdescription.png)](media/wikik-means_taskdescription.png "wiki:k-means_taskdescription.png")
 
 A detailed discussion of the K-Means clustering algorithm can be found
 here:
@@ -117,7 +117,7 @@ job:
 4.  `String outputPath`: Destination path for the result.
 
 See
-[here](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=executepactprogram "executepactprogram")
+[here](executepactprogram "executepactprogram")
 for details on how to specify paths for Nephele.
 
 Data Generator

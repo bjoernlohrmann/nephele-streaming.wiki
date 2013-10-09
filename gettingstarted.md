@@ -13,24 +13,24 @@ System](http://hadoop.apache.org/hdfs/ "http://hadoop.apache.org/hdfs/")
 following wiki pages.
 
 -   [Cluster
-    Setup](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=clustersetup "clustersetup")
+    Setup](clustersetup "clustersetup")
 -   [Configuration
-    Reference](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=configreference "configreference")
+    Reference](configreference "configreference")
 
 In its current version, Stratosphere consists of the parallel dataflow
 engine
-[Nephele](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=nephele "nephele")
+[Nephele](nephele "nephele")
 and the
-[PACT](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=pact "pact")
+[PACT](pact "pact")
 programming model and compiler. Please consult the following wiki pages
 for detailed information on the system and its features.
 
 -   [System
-    Architecture](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=systemarchitecture "systemarchitecture")
+    Architecture](systemarchitecture "systemarchitecture")
 -   [Nephele Execution
-    Engine](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=nephele "nephele")
+    Engine](nephele "nephele")
 -   [PACT Programming
-    Model](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=pactpm "pactpm")
+    Model](pactpm "pactpm")
 
 Installing Stratosphere
 =======================
@@ -107,19 +107,19 @@ To check, whether the web client was successfully started you can:
 
 -   You find more details on PACT's clients including the web interface
     in the section about [executing PACT
-    programms](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=executepactprogram "executepactprogram").
+    programms](executepactprogram "executepactprogram").
 
 Run WordCount Example PACT Program
 ==================================
 
 The distribution contains a couple of example data analysis programs.
 See [Pact
-Examples](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=pactexamples "pactexamples")
+Examples](pactexamples "pactexamples")
 for a list of provided PACT examples and detailed documentation. In this
 guide, we will discuss how to setup and execute the classic MapReduce
 WordCount example using the PACT web client. The other clients are
 described
-[here](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=executepactprogram "executepactprogram").
+[here](executepactprogram "executepactprogram").
 
 Example Resources
 -----------------
@@ -136,7 +136,7 @@ locations listed below.
 -   Source Code:
     [/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/wordcount/WordCount.java](https://github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/wordcount/WordCount.java "https://github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/wordcount/WordCount.java")
 -   Documentation: [WordCount Example
-    Documentation](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=wordcountexample "wordcountexample")
+    Documentation](wordcountexample "wordcountexample")
 
 Obtain and Store Test Data
 --------------------------
@@ -168,7 +168,7 @@ The Stratosphere distribution comes with several clients for PACT job
 submission. In this guide we will use the web client. The usage of the
 command-line client and the embedded client is described in the section
 on [Pact
-Clients](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=executepactprogram "executepactprogram").
+Clients](executepactprogram "executepactprogram").
   
  To execute the WordCount example using the PACT web client by following
 these steps:
@@ -225,7 +225,7 @@ at the location given below.
 -   Source Code:
     [/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/datamining/KMeansIteration.java](https://github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/datamining/KMeansIteration.java "https://github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/datamining/KMeansIteration.java")
 -   Documentation: [K-Means Example
-    Documentation](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=kmeansexample "kmeansexample")
+    Documentation](kmeansexample "kmeansexample")
 
 Generate and Upload Test Data
 -----------------------------

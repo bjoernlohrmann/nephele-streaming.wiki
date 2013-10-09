@@ -122,11 +122,11 @@ Use User Code Annotations and Compiler Hints
     operations such as data shipping and sorting. Be sure to attach only
     valid annotations to your function. An incorrect annotation that the
     function violates may cause incorrect results. Refer to the [list of
-    annotations](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=pactpm#user_code_annotations "pactpm")
+    annotations](pactpm#user_code_annotations "pactpm")
     for an overview of available annotations, and to the [programming
-    tutorial](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=writepactprogram "writepactprogram")
+    tutorial](writepactprogram "writepactprogram")
     to learn how to attach them. Our
-    [examples](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=pactexamples "pactexamples")
+    [examples](pactexamples "pactexamples")
     also show how to correctly use them. We are currenlty prototyping
     static code analysis methods to infer those annotations
     automatically.
@@ -135,6 +135,6 @@ Use User Code Annotations and Compiler Hints
     key-cardinality, and values-per-key are important numbers for the
     optimizer that help generating better estimates consequently saving
     costs. See the [Compiler
-    Hints](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=writepactprogram#compiler_hints "writepactprogram")
+    Hints](writepactprogram#compiler_hints "writepactprogram")
     section for the supported compiler hints and how to set them.
 

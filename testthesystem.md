@@ -1,4 +1,4 @@
-[[PageOutline]](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=pageoutline "pageoutline")
+[[PageOutline]](pageoutline "pageoutline")
 
 Effective Testing on StratoSphere
 =================================

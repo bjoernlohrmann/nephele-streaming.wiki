@@ -22,7 +22,7 @@ the graph G.
               for j := 1 to n
                  D[[i]][[j]] = min ( D[[i]][[j]], D[[i]][[m]]+D[[m]][[j]] );
 
-[![](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/fetch.php?w=300&tok=486ccd&media=wiki:allpairs.png)](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/detail.php?id=&media=wiki:allpairs.png "wiki:allpairs.png")
+[![](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/fetch.php?w=300&tok=486ccd&media=wiki:allpairs.png)](media/wikiallpairs.png "wiki:allpairs.png")
 
 Iterative approach
 ------------------
@@ -50,7 +50,7 @@ iteration.
     in the I(k+1) set:
     -   dist(i,j) = min { dist(i,j) | dist(i,m)+dist(m,j) }.
 
-[![](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/fetch.php?w=700&tok=424eb7&media=wiki:all2all_sp_taskdescription.png)](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/detail.php?id=&media=wiki:all2all_sp_taskdescription.png "wiki:all2all_sp_taskdescription.png")
+[![](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/fetch.php?w=700&tok=424eb7&media=wiki:all2all_sp_taskdescription.png)](media/wikiall2all_sp_taskdescription.png "wiki:all2all_sp_taskdescription.png")
 
 PACT Program
 ------------
@@ -61,7 +61,7 @@ shortest path algorithm.
 [eu.stratosphere.pact.example.graph.PairwiseSP.java](https://github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/graph/PairwiseSP.java "https://github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/graph/PairwiseSP.java")
 in the pact-examples module.
 
-[![](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/fetch.php?w=600&tok=03e75d&media=wiki:all2all_sp_pactprogram.png)](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/detail.php?id=&media=wiki:all2all_sp_pactprogram.png "wiki:all2all_sp_pactprogram.png")
+[![](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/fetch.php?w=600&tok=03e75d&media=wiki:all2all_sp_pactprogram.png)](media/wikiall2all_sp_pactprogram.png "wiki:all2all_sp_pactprogram.png")
 
 1.  The PACT program supports two data input formats, namely RDF triples
     with foaf:knows predicates and our custom path format. The single
@@ -101,7 +101,7 @@ job:
     must be provided. Otherwise, the custom path format is required.
 
 See
-[here](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=executepactprogram "executepactprogram")
+[here](executepactprogram "executepactprogram")
 for details on how to specify paths for Nephele.
 
 Test Data Sets

@@ -19,173 +19,173 @@ Bits and pieces:
 
 (Aljoscha Krettek)
 
-[gettingstarted](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=gettingstarted "gettingstarted")–done  
+[gettingstarted](gettingstarted "gettingstarted")–done  
 
-[configreference](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=configreference "configreference")–done  
+[configreference](configreference "configreference")–done  
 
-[cloudsetup](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=cloudsetup "cloudsetup")–done  
+[cloudsetup](cloudsetup "cloudsetup")–done  
 
-[clustersetup](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=clustersetup "clustersetup")–done  
+[clustersetup](clustersetup "clustersetup")–done  
 
-[faq](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=faq "faq")–done  
+[faq](faq "faq")–done  
 
-[helpfulscripts](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=helpfulscripts "helpfulscripts")–done  
+[helpfulscripts](helpfulscripts "helpfulscripts")–done  
 
-[licensing](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=licensing "licensing")–done  
+[licensing](licensing "licensing")–done  
 
-[logos](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=logos "logos")–done  
+[logos](logos "logos")–done  
 
-[updatechangepolicy](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=updatechangepolicy "updatechangepolicy")–done  
+[updatechangepolicy](updatechangepolicy "updatechangepolicy")–done  
 
-[updateschangeson0.1](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=updateschangeson0.1 "updateschangeson0.1")–done  
+[updateschangeson0.1](updateschangeson0.1 "updateschangeson0.1")–done  
 
-[changelogs](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=changelogs "changelogs")–done  
+[changelogs](changelogs "changelogs")–done  
 
-[changesrelease0.1.1](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=changesrelease0.1.1 "changesrelease0.1.1")–done  
+[changesrelease0.1.1](changesrelease0.1.1 "changesrelease0.1.1")–done  
 
-[changesrelease0.1.2](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=changesrelease0.1.2 "changesrelease0.1.2")–done  
+[changesrelease0.1.2](changesrelease0.1.2 "changesrelease0.1.2")–done  
 
 Mostly nephele stuff:
 
 (Stephan Ewen, Fabian Hüske, evtl. Aljoscha, evtl. Daniel, Philipp
 Richter for the Nephele part) (Wir teilen das bei uns auf)
 
-[nephele](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=nephele "nephele")
+[nephele](nephele "nephele")
 done  
 
-[nephelecompression](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=nephelecompression "nephelecompression")
+[nephelecompression](nephelecompression "nephelecompression")
 done  
 
-[nephelevisualization](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=nephelevisualization "nephelevisualization")  
+[nephelevisualization](nephelevisualization "nephelevisualization")  
 
-[jobmanager](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=jobmanager "jobmanager")
+[jobmanager](jobmanager "jobmanager")
 done  
 
-[taskmanager](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=taskmanager "taskmanager")
+[taskmanager](taskmanager "taskmanager")
 done  
 
-[instancemanager](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=instancemanager "instancemanager")
+[instancemanager](instancemanager "instancemanager")
 done  
 
-[instancesandscheduling](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=instancesandscheduling "instancesandscheduling")
+[instancesandscheduling](instancesandscheduling "instancesandscheduling")
 done  
 
-[memorymanager](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=memorymanager "memorymanager")
+[memorymanager](memorymanager "memorymanager")
 done  
 
-[iomanager](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=iomanager "iomanager")
+[iomanager](iomanager "iomanager")
 done  
 
-[writingnehelejobs](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=writingnehelejobs "writingnehelejobs")
+[writingnehelejobs](writingnehelejobs "writingnehelejobs")
 done  
 
 Mostly PACT stuff:
 
-[pact](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=pact "pact")
+[pact](pact "pact")
 done  
 
-[pactcompiler](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=pactcompiler "pactcompiler")
+[pactcompiler](pactcompiler "pactcompiler")
 done  
 
-[pactexamples](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=pactexamples "pactexamples")
+[pactexamples](pactexamples "pactexamples")
 done  
 
-[pactmemorymanagement](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=pactmemorymanagement "pactmemorymanagement")
+[pactmemorymanagement](pactmemorymanagement "pactmemorymanagement")
 done  
 
-[pactmodule](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=pactmodule "pactmodule")
+[pactmodule](pactmodule "pactmodule")
 – SOPREMO   
 
-[pactoptimization](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=pactoptimization "pactoptimization")
+[pactoptimization](pactoptimization "pactoptimization")
 – not public / DELETED  
 
-[pactpm](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=pactpm "pactpm")
+[pactpm](pactpm "pactpm")
 done  
 
-[pactrewriting](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=pactrewriting "pactrewriting")
+[pactrewriting](pactrewriting "pactrewriting")
 – not public / DELETED  
 
-[pactstrategies](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=pactstrategies "pactstrategies")
+[pactstrategies](pactstrategies "pactstrategies")
 done  
 
-[advancedpactprogramming](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=advancedpactprogramming "advancedpactprogramming")
+[advancedpactprogramming](advancedpactprogramming "advancedpactprogramming")
 done  
 
-[writepactprogram](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=writepactprogram "writepactprogram")
+[writepactprogram](writepactprogram "writepactprogram")
 done  
 
-[testpactprogram](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=testpactprogram "testpactprogram")  
+[testpactprogram](testpactprogram "testpactprogram")  
 
-[dataformats](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=dataformats "dataformats")
+[dataformats](dataformats "dataformats")
 done  
 
-[executepactprogram](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=executepactprogram "executepactprogram")
+[executepactprogram](executepactprogram "executepactprogram")
 done  
 
 Examples:
 
 (Rico Bergmann)
 
-[a2aspexample](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=a2aspexample "a2aspexample")
+[a2aspexample](a2aspexample "a2aspexample")
 done  
 
-[kmeansexample](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=kmeansexample "kmeansexample")
+[kmeansexample](kmeansexample "kmeansexample")
 done  
 
-[tpch-q3example](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=tpch-q3example "tpch-q3example")
+[tpch-q3example](tpch-q3example "tpch-q3example")
 done  
 
-[triangleexample](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=triangleexample "triangleexample")
+[triangleexample](triangleexample "triangleexample")
 done  
 
-[weblogexample](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=weblogexample "weblogexample")
+[weblogexample](weblogexample "weblogexample")
 done  
 
 (Aljoscha Krettek)
 
-[wordcountexample](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=wordcountexample "wordcountexample")
+[wordcountexample](wordcountexample "wordcountexample")
 done  
 
-[textmining](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=textmining "textmining")
+[textmining](textmining "textmining")
 done  
 
 For developers:
 
-[sourcecodestructure](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=sourcecodestructure "sourcecodestructure")
+[sourcecodestructure](sourcecodestructure "sourcecodestructure")
 done  
 
-[systemarchitecture](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=systemarchitecture "systemarchitecture")
+[systemarchitecture](systemarchitecture "systemarchitecture")
 done  
 
-[testconfiguration](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=testconfiguration "testconfiguration")
+[testconfiguration](testconfiguration "testconfiguration")
 internal and only draft – DELETED  
 
 (Astrid Rheinländer + student Jörg)
 
-[testingguidelines](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=testingguidelines "testingguidelines")–done  
+[testingguidelines](testingguidelines "testingguidelines")–done  
 
-[testthesystem](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=testthesystem "testthesystem")–done  
+[testthesystem](testthesystem "testthesystem")–done  
 
-[unittests](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=unittests "unittests")–done  
+[unittests](unittests "unittests")–done  
 
-[antdeployment](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=antdeployment "antdeployment")–done  
+[antdeployment](antdeployment "antdeployment")–done  
 
-[buildthesystem](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=buildthesystem "buildthesystem")–done  
+[buildthesystem](buildthesystem "buildthesystem")–done  
 
-[codingguidelines](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=codingguidelines "codingguidelines")–done  
+[codingguidelines](codingguidelines "codingguidelines")–done  
 
-[eclipseimport](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=eclipseimport "eclipseimport")–done  
+[eclipseimport](eclipseimport "eclipseimport")–done  
 
-[eclipsewarningsettings](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=eclipsewarningsettings "eclipsewarningsettings")–done  
+[eclipsewarningsettings](eclipsewarningsettings "eclipsewarningsettings")–done  
 
-[gitworkflow](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=gitworkflow "gitworkflow")–done  
+[gitworkflow](gitworkflow "gitworkflow")–done  
 
 Sopremo:
 
 (Arvid Heise)
-[sopremo](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=sopremo "sopremo")  
+[sopremo](sopremo "sopremo")  
 
-[sopremoimplementation](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=sopremoimplementation "sopremoimplementation")  
+[sopremoimplementation](sopremoimplementation "sopremoimplementation")  
 
-[sopremotopact](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=sopremotopact "sopremotopact")  
+[sopremotopact](sopremotopact "sopremotopact")  
 

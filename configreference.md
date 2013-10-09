@@ -123,7 +123,7 @@ an impact on the scheduling and execution of PACT programs on Nephele.
 
 These parameters configure the PACT web interface. For information on
 how to start, use, and configure the PACT web interface, refer to
-[here](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=executepactprogram "executepactprogram").
+[here](executepactprogram "executepactprogram").
 
 <table>
 <tbody>
@@ -225,7 +225,7 @@ These parameters are relevant for configuration of Nephele channels.
 
 These parameters are relevant if you want to setup Nephele in a Cloud
 environment. See [Cloud
-Setup](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=cloudsetup "cloudsetup")
+Setup](cloudsetup "cloudsetup")
 for information how to setup Nephele in Cloud mode.
 
 <table>
@@ -322,7 +322,7 @@ these parameters must be supplied using job-specific configurations.
 ### nephele-clustermanager
 
 The following parameters configure Nephele's
-[ClusterManager](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=clustermanager "clustermanager")
+[ClusterManager](clustermanager "clustermanager")
 and the types of instances managed by it.
 
 <table>

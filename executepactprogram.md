@@ -40,7 +40,7 @@ The paths for data sources and data sinks must be specified as absolute
 paths with filesystem prefix. Data can be read from single files or
 directories. For more detail consult the Tutorial on [How to write a
 Pact
-Program](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=writepactprogram#reading_data_sources "writepactprogram").
+Program](writepactprogram#reading_data_sources "writepactprogram").
 
 -   HDFS Path hdfs://host:port/path/to/data/in/hdfs
 -   Local Path (for local setup) file:///path/to/data/in/local/fs
@@ -132,7 +132,7 @@ number of instances to use.
  The JobManager to which PACT programs are submitted is configured by
 specifying host and port in *./conf/nephele-user.xml*.   
  Refer to the [Configuration
-Reference](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=configreference "configreference")
+Reference](configreference "configreference")
 for details.
 
 The PACT Web Interface
@@ -159,7 +159,7 @@ The PACT web client has two views:
 The client is started with the submission view. The following screenshot
 shows the client's submission view:
 
-[![](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/fetch.php?w=800&tok=ce4bf9&media=wiki:pactwebclient_submit.png)](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/detail.php?id=&media=wiki:pactwebclient_submit.png "wiki:pactwebclient_submit.png")
+[![](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/fetch.php?w=800&tok=ce4bf9&media=wiki:pactwebclient_submit.png)](media/wikipactwebclient_submit.png "wiki:pactwebclient_submit.png")
 
 **Features of the submission view**
 
@@ -195,7 +195,7 @@ shows the client's submission view:
 
 The following screenshot shows the web client's explain view:
 
-[![](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/fetch.php?w=1024&tok=376df8&media=wiki:pactwebclient_explain.png)](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/detail.php?id=&media=wiki:pactwebclient_explain.png "wiki:pactwebclient_explain.png")
+[![](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/fetch.php?w=1024&tok=376df8&media=wiki:pactwebclient_explain.png)](media/wikipactwebclient_explain.png "wiki:pactwebclient_explain.png")
 
 The view displays a compiled PACT program before it is submitted to
 Nephele for execution and is horizontally split two parts:
@@ -221,7 +221,7 @@ upper plan view. The following information is displayed:
 
 -   PACT Properties: Details on the selected PACT. Refer to the section
     [Writing Pact
-    Programs](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=writepactprogram "writepactprogram")
+    Programs](writepactprogram "writepactprogram")
     to learn how to set Output Contracts and the degree of parallelism.
 -   Global Data Properties: Information on the global properties of the
     data after the PACT (including the user function) was applied, i.e.
@@ -233,14 +233,14 @@ upper plan view. The following information is displayed:
     metrics which are the basis for the applied optimization. Estimates
     for the data sources are obtained through simple sampling. Estimates
     for further nodes are based on the [Compiler
-    Hints](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=writepactprogram#compilerhints "writepactprogram"),
+    Hints](writepactprogram#compilerhints "writepactprogram"),
     or certain default assumptions.
 -   Cost Estimates: Cost estimates of the PACT compiler for the selected
     PACT and cumulative costs for the data flow up to and including the
     selected PACT.
 -   Compiler Hints: Compiler hints that have been attached to the PACT.
     Refer to the [Compiler
-    Hints](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=writepactprogram#compilerhints "writepactprogram")
+    Hints](writepactprogram#compilerhints "writepactprogram")
     section for details.
 
 ### Configure the Web Interface
@@ -253,7 +253,7 @@ number of instances to use.
  The JobManager to which PACT programs are submitted is configured by
 specifying host and port in *./conf/nephele-user.xml*.   
  Refer to the [Configuration
-Reference](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=configreference "configreference")
+Reference](configreference "configreference")
 for details.
 
 The PACT Client API (Embedded Client)
@@ -301,7 +301,7 @@ parameters that define the behavior of the PactCompiler (such as the
 default parallelism, intra-node parallelism, and the limit to the number
 of instances to use) are also drawn from this configuration. Please
 refer to the [Configuration
-Reference](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=configreference "configreference")
+Reference](configreference "configreference")
 for details.
 
 As an alternative, the client can be started with a Java

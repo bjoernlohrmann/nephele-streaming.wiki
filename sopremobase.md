@@ -132,5 +132,5 @@ path
 denormalizes arrays
 
 Please refer to the [Meteor Base
-operator](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=wiki:meteorbaseoperators "wiki:meteorbaseoperators")
+operator](meteorbaseoperators "wiki:meteorbaseoperators")
 page for their usage in Meteor.

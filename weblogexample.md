@@ -6,7 +6,7 @@ Task Description
 
 The Weblog Analysis example shows how analyzing relational data can be
 done with the help of the [PACT Programming
-Model](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=pactpm "pactpm").
+Model](pactpm "pactpm").
 In this case a scenario is considered where the log files for different
 webpages are analyzed. These log files contain information about the
 page ranks and the page visits of the different webpages. The picture
@@ -56,7 +56,7 @@ job:
 5.  `String outputPath`: Destination path for the result.
 
 See
-[here](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=executepactprogram "executepactprogram")
+[here](executepactprogram "executepactprogram")
 for details on how to specify paths for Nephele.
 
 Data Generator

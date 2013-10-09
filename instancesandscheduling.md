@@ -62,7 +62,7 @@ equal amount of resources than it actually determines to have available.
 An instance type is currently defined larger than another instance type,
 if it has more memory, and in case of equal amount of memory, more CPU
 capacity. See [Cluster
-Setup](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=clustersetup#clusterinstanceconfig "clustersetup")
+Setup](clustersetup#clusterinstanceconfig "clustersetup")
 for details.
 
 In the current state, a fix set of instance types is used, which needs
@@ -86,7 +86,7 @@ completely reserved, the first medium sized machine is fully allocated,
 and the remaining medium sized machine is assigned one instance. The
 example shows how heterogeneous nodes are treated in Stratosphere.
 
-[![](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/fetch.php?w=600&tok=56823b&media=wiki:resource_allocation.png)](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/detail.php?id=&media=wiki:resource_allocation.png "wiki:resource_allocation.png")
+[![](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/fetch.php?w=600&tok=56823b&media=wiki:resource_allocation.png)](media/wikiresource_allocation.png "wiki:resource_allocation.png")
 
 The following excerpt shows the instance type configuration for the
 above example:

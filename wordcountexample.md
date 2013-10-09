@@ -45,7 +45,7 @@ implements the above described algorithm.
     sums and obtains the final count for each word.
 4.  The final DataSink contract writes the results back.
 
-[![](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/fetch.php?w=440&tok=19cdcd&media=wiki:wordcount_pactprogram.png)](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/detail.php?id=&media=wiki:wordcount_pactprogram.png "wiki:wordcount_pactprogram.png")
+[![](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/fetch.php?w=440&tok=19cdcd&media=wiki:wordcount_pactprogram.png)](media/wikiwordcount_pactprogram.png "wiki:wordcount_pactprogram.png")
 
 Program Arguments
 -----------------
@@ -58,7 +58,7 @@ example job:
 3.  `String outputPath`: Destination path for the result.
 
 See
-[here](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=executepactprogram "executepactprogram")
+[here](executepactprogram "executepactprogram")
 for details on how to specify paths for Nephele.
 
 Test Data

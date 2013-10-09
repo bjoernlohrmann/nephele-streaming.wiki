@@ -20,7 +20,7 @@ Updates and Bug Fixes on Release 0.1.2
 
 Updates and Bug Fixes are only available in the source distribution
 available in our public Git repository ([build
-instructions](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=buildthesystem "buildthesystem")).
+instructions](buildthesystem "buildthesystem")).
   
  Of course, they will be included in the binary distributions of future
 releases.

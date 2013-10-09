@@ -2,20 +2,20 @@ PACT Task Execution Strategies
 ==============================
 
 Data analysis tasks implemented with the [PACT programming
-model](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=pactpm "pactpm")
+model](pactpm "pactpm")
 are declaratively specified with respect to data parallelism. The [PACT
-Compiler](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=pactcompiler "pactcompiler")
+Compiler](pactcompiler "pactcompiler")
 optimizes PACT programs and chooses strategies to execute the program
 that guarantee that all Parallelization Contract are fulfilled.
 Execution strategies can be divided into [Shipping
-Strategies](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=pactstrategies#shipping_strategies "pactstrategies")
+Strategies](pactstrategies#shipping_strategies "pactstrategies")
 that define how data is shipped over the network and [Local
-Strategies](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=pactstrategies#local_strategies "pactstrategies")
+Strategies](pactstrategies#local_strategies "pactstrategies")
 that define how the data is processed within a Nephele subtask.   
  The [PACT Web
-Frontend](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=executepactprogram#pactwebfrontend "executepactprogram")
+Frontend](executepactprogram#pactwebfrontend "executepactprogram")
 and the [PACT Command-Line
-Client](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=executepactprogram#pactcliclient "executepactprogram")
+Client](executepactprogram#pactcliclient "executepactprogram")
 feature the displaying of compiled PACT programs, such that the chosen
 execution strategies can be checked.   
  This page describes the execution strategies which are currently
@@ -123,7 +123,7 @@ the amount of data to be processed afterward. This strategy is
 especially beneficial for large number\_of\_records / number\_of\_keys
 ratios. The *Combining Sort* strategy is only applicable for *Reduce*
 tasks that implement the *combine()* method (see [Write PACT
-Programs](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=writepactprogram "writepactprogram")).
+Programs](writepactprogram "writepactprogram")).
   
 
 *Combining Sort* is used for:
@@ -140,7 +140,7 @@ The *Sort Merge* strategy operates on two inputs. Usually, both inputs
 are sorted by key and finally aligned by key (merged). The *Sort Merge*
 strategy comes in multiple variations, depending on whether none, the
 second, the first, or both inputs are already sorted. The [PACT
-Compiler](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=pactcompiler "pactcompiler")
+Compiler](pactcompiler "pactcompiler")
 derives existence of the sorting property from existing properties
 (resulting from former sorts), Output Contracts, applied Shipping
 Strategies.   

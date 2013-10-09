@@ -25,7 +25,7 @@ associated with the *variable* *'\$students*'. Variables always start
 with a *'\$*' in Meteor. Note that for Meteor input and output paths the
 same rules apply as for paths of data sources and sinks in PACT
 programs, i.e. [filesystem prefix and absolute
-paths](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=wiki:executepactprogram#specify_data_paths "wiki:executepactprogram").
+paths](executepactprogram#specify_data_paths "wiki:executepactprogram").
 
 The next two lines filter the data by a boolean expression that only
 retains students whose age is less than 20. The boolean expression is
@@ -79,11 +79,11 @@ future usage.
 
 In the second highlighted fragment, we use and configure the
 `remove duplicates` operator from the [cleansing
-package](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=wiki:sopremocleansing "wiki:sopremocleansing").
+package](sopremocleansing "wiki:sopremocleansing").
 The operator has two properties *where* and *retain*, which specify the
 similarity condition and the conflict resolution function. For more
 details, please refer to the [cleansing package
-page](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=wiki:sopremocleansing "wiki:sopremocleansing").
+page](sopremocleansing "wiki:sopremocleansing").
 
 Aside from operators, each Sopremo package may also contain
 [functions](#functions " ↵") and constants. For example, the cleansing

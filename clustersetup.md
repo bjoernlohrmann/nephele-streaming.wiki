@@ -100,7 +100,7 @@ node. After having finished the copy process, you should be able to log
 on to each worker node from your master node via ssh without a password.
 
 **Note:** The [script to execute a command on each
-node](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=helpfulscripts#commandoneachnode "helpfulscripts")
+node](helpfulscripts#commandoneachnode "helpfulscripts")
 may help you to finish the next steps easier.
 
 ### Setting JAVA\_HOME on each Node
@@ -260,7 +260,7 @@ Page](http://stratosphere.eu/downloads "http://stratosphere.eu/downloads")
 or compile the system from source code. This document focuses on the
 first approach. If you want to compile the system on your own, please
 check the instructions on [building the Stratosphere
-system](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=buildthesystem "buildthesystem").
+system](buildthesystem "buildthesystem").
 
 ### Downloading and Installing the Stratosphere System
 
@@ -456,7 +456,7 @@ following parameters:
 -   *channel.network.bufferSizeInBytes*.
 
 Please see the [Configuration
-Reference](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=configreference "configreference")
+Reference](configreference "configreference")
 for details.
 
 ### Launching the Stratosphere System

@@ -2,7 +2,7 @@ The Pact Compiler
 =================
 
 The Pact Compiler is the component that takes a [Pact
-Program](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=writepactprogram "writepactprogram")
+Program](writepactprogram "writepactprogram")
 and translates it into a Nephele DAG. The Pact Programming Model
 specifies the parallelism in a declarative way: What are dependencies
 for parallelization, rather than how to do it exactly. Due to that fact,
@@ -17,14 +17,14 @@ The compiler is found in the project
 and consist of two main components:
 
 1.  The
-    [Optimizer](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=pactcompiler#optimizer "pactcompiler"),
+    [Optimizer](pactcompiler#optimizer "pactcompiler"),
     which evaluates the different alternatives and selects the cheapest
     one. The optimizer works on an internal representation of the
     program DAG and returns its selected best plan in that
     representation. It is inspired by database optimizers such as the
     System-R Optimizer, or the Volcano Optimizer Framework.
 2.  The [Job Graph
-    Generator](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=pactcompiler#job_graph_generator "pactcompiler"),
+    Generator](pactcompiler#job_graph_generator "pactcompiler"),
     which takes the optimizer's representation and turns it into a
     Nephele DAG, specifying all parameters according to the optimizer's
     chosen plan.
@@ -59,7 +59,7 @@ optimizer connects to the JobManager and requests information about the
 available instances. It selects a suitable instance type for the
 program's tasks and records the amount of memory that the instances have
 available. Refer to [Instances and
-Scheduling](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=instancesandscheduling "instancesandscheduling")
+Scheduling](instancesandscheduling "instancesandscheduling")
 for more information on how instances and resources are managed.
 
 The actual optimization process is inspired by the design of the
@@ -81,7 +81,7 @@ strategies and the local strategies.
 In our implementation, the optimization process has three phases, which
 are schematically depicted in the following picture:
 
-[![](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/fetch.php?w=640&tok=c2802e&media=wiki:optimization_process.png)](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/detail.php?id=&media=wiki:optimization_process.png "wiki:optimization_process.png")
+[![](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/fetch.php?w=640&tok=c2802e&media=wiki:optimization_process.png)](media/wikioptimization_process.png "wiki:optimization_process.png")
 
 All phases happen as a traversal of the graph defined by the Pact Plan.
 The traversals start at the data sinks and proceed depth-first, with
@@ -98,7 +98,7 @@ nodes are created, they are connected on the re-ascension of the
 recursive depth-first traversal. When connecting nodes, the size and
 cardinality estimates are created based on the predecessors' estimates
 and the [Compiler
-Hints](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=writepactprogram#compilerhints "writepactprogram").
+Hints](writepactprogram#compilerhints "writepactprogram").
 In the absence of compiler hints, robust default assumptions are used.
 
 **Phase 2:** Another traversal generates *interesting properties* for
@@ -112,7 +112,7 @@ if a certain contract has the potential to generate or preserve them. In
 general, we must assume that the user function modifies fields in its
 records. In that case, any partitioning on the keys that existed before
 the application of the user function, is destroyed. Certain [User Code
-Annotations](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=pactpm#user_code_annotations "pactpm"),
+Annotations](pactpm#user_code_annotations "pactpm"),
 however, allow the compiler to infer that certain properties are
 preserved nonetheless. In phase 2, the compiler also creates auxiliary
 structures that are required to handle Pact Plans that are DAGs but not
@@ -121,9 +121,9 @@ predecessors for two nodes.
 
 **Phase 3:** The final phase generates alternative plan candidates,
 where the [Shipping
-Strategies](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=pactstrategies#shipping_strategies "pactstrategies")
+Strategies](pactstrategies#shipping_strategies "pactstrategies")
 and [Local
-Strategies](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=pactstrategies#local_strategies "pactstrategies")
+Strategies](pactstrategies#local_strategies "pactstrategies")
 are selected. The candidates are generated bottom-up, starting at the
 data sources. To create the candidates for a node, all predecessors are
 taken (or all combinations of predecessors, if the node corresponds to a
@@ -139,11 +139,11 @@ properties makes them overall cheaper.
 
 The example below shows two different plans for the simplified [TPC-H
 Query
-Example](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=tpch-q3example "tpch-q3example").
+Example](tpch-q3example "tpch-q3example").
 The first candidate represents the optimizer's choice to realize the
 *Match* contract though re-partitioning of both inputs. The presence of
 the [User Code
-Annotations](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=pactpm#user_code_annotations "pactpm")
+Annotations](pactpm#user_code_annotations "pactpm")
 announcing the unmodified fields lets the optimizer infer that the
 partition still exists after the user function. The succeeding *Reduce*
 contract can hence be realized without repartitioning the data. Because
@@ -157,7 +157,7 @@ realized by broadcasting one input and leaving the other partitioned as
 it is. Because no suitable partitioning exists after the *Match*
 contract, the *Reduce* contract requires a re-partitioning step.
 
-[![](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/fetch.php?w=800&tok=1bde87&media=wiki:alternative_candidates.png)](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/detail.php?id=&media=wiki:alternative_candidates.png "wiki:alternative_candidates.png")
+[![](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/fetch.php?w=800&tok=1bde87&media=wiki:alternative_candidates.png)](media/wikialternative_candidates.png "wiki:alternative_candidates.png")
 
 ### Cost Model
 
@@ -183,18 +183,18 @@ Job Graph Generator
 The
 [eu.stratosphere.pact.compiler.jobgen.JobGraphGenerator](https://github.com/stratosphere-eu/stratosphere/tree/master/pact/pact-compiler/src/main/java/eu/stratosphere/pact/compiler/jobgen/JobGraphGenerator.java "https://github.com/stratosphere-eu/stratosphere/tree/master/pact/pact-compiler/src/main/java/eu/stratosphere/pact/compiler/jobgen/JobGraphGenerator.java")
 takes an optimized plan and translates it into a Nephele
-[JobGraph](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=writingnehelejobs#connectingtasks "writingnehelejobs").
+[JobGraph](writingnehelejobs#connectingtasks "writingnehelejobs").
 
 In a first step, a JobGraph Vertex is created for each optimizer node.
 The pact-runtime class for the input contract is set as the vertex' code
 to run. That pact-runtime class executes the [Local
-Strategy](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=pactstrategies#local_strategies "pactstrategies")
+Strategy](pactstrategies#local_strategies "pactstrategies")
 that the compiler selected for that Pact. Parameters like the stub class
 name, or the amount of memory to use for the runtime algorithms, are set
 in the task's configuration.
 
 The [Shipping
-Strategies](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=pactstrategies#shipping_strategies "pactstrategies")
+Strategies](pactstrategies#shipping_strategies "pactstrategies")
 selected by the compiler are expressed in the wiring of Job Vertices. In
 a second step, the Job Graph Generator connects the vertices through
 channels as described in the optimized plan. Three parameters are set
@@ -223,7 +223,7 @@ here:
 
 ### Example
 
-[![](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/fetch.php?w=800&tok=ce6da1&media=wiki:jobgraph.png)](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/detail.php?id=&media=wiki:jobgraph.png "wiki:jobgraph.png")
+[![](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/fetch.php?w=800&tok=ce6da1&media=wiki:jobgraph.png)](media/wikijobgraph.png "wiki:jobgraph.png")
 
 The above example shows the parallel dataflow (degree of parallelism is
 3) created for the two example alternatives that were used to illustrate

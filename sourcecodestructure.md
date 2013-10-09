@@ -34,25 +34,25 @@ Nephele is divided into several Maven modules:
 -   **nephele-server** contains basic components of the execution
     engine. This includes
     -   The [Job
-        Manager](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=jobmanager "jobmanager")
+        Manager](jobmanager "jobmanager")
         which is responsible for the coordinating the execution of a
         job's individual tasks
     -   The [Task
-        Manager](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=taskmanager "taskmanager")
+        Manager](taskmanager "taskmanager")
         which runs on the worker nodes and actually executes the tasks
     -   Various services for memory and I/O management
 
 -   **nephele-hdfs** is the Nephele binding to the HDFS file system.
 
 -   **nephele-clustermanager** is the default [instance
-    manager](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=instancemanager "instancemanager")
+    manager](instancemanager "instancemanager")
     Nephele uses in cluster mode. It is responsible for
     -   Providing suitable compute resources according to hardware
         demand of a task
     -   Monitoring the availability of the worker nodes
 
 -   **nephele-ec2cloudmanager** is the default [instance
-    manager](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=instancemanager "instancemanager")
+    manager](instancemanager "instancemanager")
     Nephele uses in cloud mode. It is responsible for
     -   Allocating and deallocating compute resources from a cloud with
         an EC2-compatible interface
@@ -75,7 +75,7 @@ Nephele is divided into several Maven modules:
     -   How to compose the individual tasks to a Nephele JobGraph
     -   How to submit created jobs to the Nephele runtime system
     -   See the [Writing Nephele
-        Jobs](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=writingnehelejobs "writingnehelejobs")
+        Jobs](writingnehelejobs "writingnehelejobs")
         Page to learn how to write your own example
 
 -   **nephele-management** contains management API that goes beyond the
@@ -119,7 +119,7 @@ modules:
     -   Data types (basic data types and abstract classes to write own
         data types)
     -   See [PACT program
-        documentation](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=writepactprogram "writepactprogram")
+        documentation](writepactprogram "writepactprogram")
         to learn how to write PACT programs.
 
 -   **pact-runtime** contains the source code that is executed by the
@@ -146,11 +146,11 @@ modules:
         line
     -   A client library to run PACT programs directly from sourcecode
     -   See [PACT client
-        documentation](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=executepactprogram "executepactprogram")
+        documentation](executepactprogram "executepactprogram")
 
 -   **pact-examples** contains example PACT programs.
     -   Example PACT jobs. See [PACT example
-        documentation](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=pactexamples "pactexamples")
+        documentation](pactexamples "pactexamples")
     -   Job launchers
     -   Test data generators
 

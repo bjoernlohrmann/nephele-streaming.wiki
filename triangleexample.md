@@ -87,7 +87,7 @@ example job:
     triangles.
 
 See
-[here](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=executepactprogram "executepactprogram")
+[here](executepactprogram "executepactprogram")
 for details on how to specify paths for Nephele.
 
 Test Data Sets

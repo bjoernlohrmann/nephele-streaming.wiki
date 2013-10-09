@@ -6,7 +6,7 @@ provides a standalone client that can executed on a different computer
 than the actual Stratosphere cluster.
 
 As a precondition, the [Nephele
-Jobmanager](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=wiki:clustersetup "wiki:clustersetup")
+Jobmanager](clustersetup "wiki:clustersetup")
 and the Sopremo Server must run.
 
 ### Starting Sopremo Server

@@ -14,32 +14,32 @@ understanding the PACT programming model. Hence, the code often written
 in a more understandable way rather than in the most efficient way. If
 you want to learn how to write efficient and fast PACT programs, have a
 look at [advanced PACT
-programming](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=advancedpactprogramming "advancedpactprogramming").
+programming](advancedpactprogramming "advancedpactprogramming").
 
 Classic MapReduce
 -----------------
 
--   [WordCount](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=wordcountexample "wordcountexample")
+-   [WordCount](wordcountexample "wordcountexample")
 
 Relational Queries
 ------------------
 
 -   [TPC-H Query
-    3](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=tpch-q3example "tpch-q3example")
+    3](tpch-q3example "tpch-q3example")
 -   [Weblog
-    Analysis](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=weblogexample "weblogexample")
+    Analysis](weblogexample "weblogexample")
 
 Data Mining
 -----------
 
 -   [K-Means
-    Iteration](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=kmeansexample "kmeansexample")
+    Iteration](kmeansexample "kmeansexample")
 
 Graph Analysis Algorithms
 -------------------------
 
 -   [Pairwise Shortest
-    Paths](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=a2aspexample "a2aspexample")
+    Paths](a2aspexample "a2aspexample")
 -   [Triangle
-    Enumeration](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=triangleexample "triangleexample")
+    Enumeration](triangleexample "triangleexample")
 

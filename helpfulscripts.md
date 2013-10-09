@@ -7,7 +7,7 @@ Execute commands on each cluster/cloud node
 Sometimes it is required to run one command on all nodes of the
 cluster/cloud. If the ssh access is configured properly as described in
 the [cluster
-setup](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=clustersetup#sshaccess "clustersetup")
+setup](clustersetup#sshaccess "clustersetup")
 you are able to set up a small shell script to make this task easier.
 You need a file with the IP/host name of those nodes the command should
 be executed on. Each entry must be separated by a line break. (As that
@@ -27,7 +27,7 @@ Where \<ip-list\> must be replaced with the absolute path to the file
 mentioned above and \<ssh-key\> and with the absolute path to the
 private ssh-key. 'nephele' is the user existing on all nodes as
 described in the [cluster
-setup](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=clustersetup "clustersetup").
+setup](clustersetup "clustersetup").
 Save the script (e.g. as “forall.sh”) and add the the permission to
 execute it.
 
