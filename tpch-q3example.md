@@ -17,7 +17,7 @@ aggregation. The original query contains another join with the
 The picture below shows the schema of the data to be analyzed and the
 corresponding SQL query.
 
-[![](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/fetch.php?media=tpch3_taskdescription.2.png)](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/detail.php?id=&media=tpch3_taskdescription.2.png "tpch3_taskdescription.2.png")
+[![](media/wiki/tpch3_taskdescription.2.png)](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/detail.php?id=&media=tpch3_taskdescription.2.png "tpch3_taskdescription.2.png")
 
 PACT Program
 ------------
@@ -27,7 +27,7 @@ Java class
 [eu.stratosphere.pact.example.relational.TPCHQuery3](https://github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/relational/TPCHQuery3.java "https://github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/relational/TPCHQuery3.java")
 in the pact-examples module.
 
-[![](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/fetch.php?media=tpch3_pactprogram.2.png)](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/detail.php?id=&media=tpch3_pactprogram.2.png "tpch3_pactprogram.2.png")
+[![](media/wiki/tpch3_pactprogram.2.png)](media/wiki/tpch3_pactprogram.2.png "tpch3_pactprogram.2.png")
 
 1.  The program starts with two data sources, one for the *Orders*
     relation and one for the *Lineitem* relation. The input format for

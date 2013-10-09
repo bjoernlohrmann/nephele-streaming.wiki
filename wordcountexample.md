@@ -45,7 +45,7 @@ implements the above described algorithm.
     sums and obtains the final count for each word.
 4.  The final DataSink contract writes the results back.
 
-[![](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/fetch.php?w=440&tok=19cdcd&media=wiki:wordcount_pactprogram.png)](media/wikiwordcount_pactprogram.png "wiki:wordcount_pactprogram.png")
+[![](media/wiki/wordcount_pactprogram.png)](media/wiki/wordcount_pactprogram.png "wiki:wordcount_pactprogram.png")
 
 Program Arguments
 -----------------

@@ -10,7 +10,7 @@ model](sopremoom "wiki:sopremoom"),
 and the [meteor query
 language](meteorquery "wiki:meteorquery").
 
-[![](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/fetch.php?w=500&tok=f40f43&media=wiki:stack.png)](media/wikistack.png "wiki:stack.png")
+[![](media/wiki/stack.png)](media/wiki/stack.png "wiki:stack.png")
 
 -   [Nephele -
     Overview](nephele "nephele")

@@ -159,7 +159,7 @@ The PACT web client has two views:
 The client is started with the submission view. The following screenshot
 shows the client's submission view:
 
-[![](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/fetch.php?w=800&tok=ce4bf9&media=wiki:pactwebclient_submit.png)](media/wikipactwebclient_submit.png "wiki:pactwebclient_submit.png")
+[![](media/wiki/pactwebclient_submit.png)](media/wiki/pactwebclient_submit.png "wiki:pactwebclient_submit.png")
 
 **Features of the submission view**
 
@@ -195,7 +195,7 @@ shows the client's submission view:
 
 The following screenshot shows the web client's explain view:
 
-[![](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/fetch.php?w=1024&tok=376df8&media=wiki:pactwebclient_explain.png)](media/wikipactwebclient_explain.png "wiki:pactwebclient_explain.png")
+[![](media/wiki/pactwebclient_explain.png)](media/wiki/pactwebclient_explain.png "wiki:pactwebclient_explain.png")
 
 The view displays a compiled PACT program before it is submitted to
 Nephele for execution and is horizontally split two parts:

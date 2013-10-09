@@ -26,7 +26,7 @@ acyclic graph of interconnected operator instantiations.
 
 ### Examplary Sopremo Plan
 
-[![](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/fetch.php?w=400&tok=8d95c1&media=wiki:sopremo_plan_bw.png)](media/wikisopremo_plan_bw.png "wiki:sopremo_plan_bw.png")
+[![](media/wiki/sopremo_plan_bw.png)](media/wiki/sopremo_plan_bw.png "wiki:sopremo_plan_bw.png")
 The Sopremo plan represents a query that was formulated in
 [Meteor](meteorquery#mixing_packages "wiki:meteorquery").
 Relational operators co-exist with application-specific operators, e.g.,
@@ -59,7 +59,7 @@ Pact workflow that executes the desired operation.
 An operator may be implemented in different ways. These operator
 instantiations must provide a direct or undirect Pact implementation.
 
-[![](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/fetch.php?w=300&tok=f1e55b&media=wiki:pivotization_transformation.png)](media/wikipivotization_transformation.png "wiki:pivotization_transformation.png")
+[![](media/wiki/pivotization_transformation.png)](media/wiki/pivotization_transformation.png "wiki:pivotization_transformation.png")
 The figure shows how the instantiated operator `Pivotization` is
 implemented as a *partial* Pact plan that consists of a Map and a
 Reduce. The Pact plan for operators are only partial because they cannot
@@ -90,7 +90,7 @@ plan are translated into partial Pact plans. Second, the inputs and
 outputs of the partial Pact plans are rewired to form a single,
 consistent Pact plan.
 
-[![](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/fetch.php?w=300&tok=b8f7b7&media=wiki:sopremo_pact_plan_bw.png)](media/wikisopremo_pact_plan_bw.png "wiki:sopremo_pact_plan_bw.png")
+[![](media/wiki/sopremo_pact_plan_bw.png)](media/wiki/sopremo_pact_plan_bw.png "wiki:sopremo_pact_plan_bw.png")
 The picture shows the result of translation process. Please note that we
 here used naive duplicate detection for visualization purposes only.
 
@@ -117,4 +117,4 @@ script and to translate it into a Sopremo plan. The plan is analyzed by
 the schema inferencer to obtain a global schema that is used in
 conjunction with the Sopremo plan to create a consistent Pact plan.
 
-[![](/Users/asteriosk/Downloads/dokuwiki/bin/lib/exe/fetch.php?w=600&tok=294dfd&media=wiki:sopremo_arch.png)](media/wikisopremo_arch.png "wiki:sopremo_arch.png")
+[![](media/wiki/sopremo_arch.png)](media/wiki/sopremo_arch.png "wiki:sopremo_arch.png")
