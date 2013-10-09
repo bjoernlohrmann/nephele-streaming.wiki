@@ -71,7 +71,7 @@ can utilize the information to obtain more efficient execution plans.
 However, while a missing annotation will not change the result of the
 execution, an incorrect Output Contract produces wrong results.
 
-![](../media/wiki/pact.png)
+![](media/wiki/pact.png)
 
 The currently supported Input Contracts and annotation are presented and
 discussed in the following.
