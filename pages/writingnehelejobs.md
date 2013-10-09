@@ -24,7 +24,7 @@ First, selecting/writing the particular tasks of the overall processing
 job and second, assembling them to a so-called job graph.
 
 [![
-](media/wiki/nephelejobgraphexample.png " ")](media/wiki/nephelejobgraphexample.png "wiki:nephelejobgraphexample.png")
+](../media/wiki/nephelejobgraphexample.png " ")](../media/wiki/nephelejobgraphexample.png "wiki:nephelejobgraphexample.png")
 
 ### Writing a Basic Nephele Task
 

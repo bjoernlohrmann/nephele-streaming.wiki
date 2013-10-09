@@ -21,7 +21,7 @@ The analysis task computes the ranking information of all documents that
 contain a certain set of keywords, have at least a certain rank, and
 have not been visited in a certain year.
 
-[![](media/wiki/weblog_taskdescription.png)](media/wiki/weblog_taskdescription.png "weblog_taskdescription.png")
+[![](../media/wiki/weblog_taskdescription.png)](../media/wiki/weblog_taskdescription.png "weblog_taskdescription.png")
 
 PACT Program
 ------------
@@ -31,7 +31,7 @@ Java class:
 [eu.stratosphere.pact.example.relational.WebLogAnalysis.java](https://github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/relational/WebLogAnalysis.java "https://github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/relational/WebLogAnalysis.java")
 in the pact-examples module.
 
-[![](media/wiki/weblog_pactprogram.png)](media/wiki/weblog_pactprogram.png "weblog_pactprogram.png")
+[![](../media/wiki/weblog_pactprogram.png)](../media/wiki/weblog_pactprogram.png "weblog_pactprogram.png")
 
 1.  Each relation is read by a separate DataSource contract. Each line
     is converted into a key-value-pair.

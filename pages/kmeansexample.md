@@ -36,7 +36,7 @@ The algorithm operates in five steps (see figure below):
     algorithm terminates. Otherwise, it goes back to step 2 and uses the
     new cluster centers as input.
 
-[![](media/wiki/k-means_taskdescription.png)](media/wiki/k-means_taskdescription.png "wiki:k-means_taskdescription.png")
+[![](../media/wiki/k-means_taskdescription.png)](../media/wiki/k-means_taskdescription.png "wiki:k-means_taskdescription.png")
 
 A detailed discussion of the K-Means clustering algorithm can be found
 here:
@@ -99,7 +99,7 @@ sources are annotated with `UniqueKey` OutputContracts.
 -   Finally, the DataSink (new ClusterCenters) writes the results back
     into the HDFS.
 
-[![](media/wiki/k-means_pactprogram.png)](media/wiki/k-means_pactprogram.png "k-means_pactprogram.png")
+[![](../media/wiki/k-means_pactprogram.png)](../media/wiki/k-means_pactprogram.png "k-means_pactprogram.png")
 
 As already mentioned, the PACT program only covers steps 2, 3, and 4.
 The evaluation of the termination criterion and the iterative call of

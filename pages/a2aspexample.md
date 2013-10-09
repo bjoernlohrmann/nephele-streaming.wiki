@@ -22,7 +22,7 @@ the graph G.
               for j := 1 to n
                  D[[i]][[j]] = min ( D[[i]][[j]], D[[i]][[m]]+D[[m]][[j]] );
 
-[![](media/wiki//allpairs.png)](media/wiki/allpairs.png "wiki:allpairs.png")
+[![](../media/wiki//allpairs.png)](../media/wiki/allpairs.png "wiki:allpairs.png")
 
 Iterative approach
 ------------------
@@ -50,7 +50,7 @@ iteration.
     in the I(k+1) set:
     -   dist(i,j) = min { dist(i,j) | dist(i,m)+dist(m,j) }.
 
-[![](media/wiki/all2all_sp_taskdescription.png)](media/wiki/all2all_sp_taskdescription.png "wiki:all2all_sp_taskdescription.png")
+[![](../media/wiki/all2all_sp_taskdescription.png)](../media/wiki/all2all_sp_taskdescription.png "wiki:all2all_sp_taskdescription.png")
 
 PACT Program
 ------------
@@ -61,7 +61,7 @@ shortest path algorithm.
 [eu.stratosphere.pact.example.graph.PairwiseSP.java](https://github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/graph/PairwiseSP.java "https://github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/graph/PairwiseSP.java")
 in the pact-examples module.
 
-[![](media/wiki/all2all_sp_pactprogram.png)](media/wiki/all2all_sp_pactprogram.png "wiki:all2all_sp_pactprogram.png")
+[![](../media/wiki/all2all_sp_pactprogram.png)](../media/wiki/all2all_sp_pactprogram.png "wiki:all2all_sp_pactprogram.png")
 
 1.  The PACT program supports two data input formats, namely RDF triples
     with foaf:knows predicates and our custom path format. The single
@@ -109,7 +109,7 @@ Test Data Sets
 
 We provide a small RDF test data set which is a subset of a
 Billion-Triple-Challenge data set
-[RDFDataSet.tar.gz](media/wiki/rdfdataset.tar.gz "wiki:rdfdataset.tar.gz")
+[RDFDataSet.tar.gz](../media/wiki/rdfdataset.tar.gz "wiki:rdfdataset.tar.gz")
 (77KB, 1.8MB uncompressed). If you want to run the example with (a lot)
 more test data, you can download a larger subset (or the whole)
 Billion-Triple-Challenge data set from

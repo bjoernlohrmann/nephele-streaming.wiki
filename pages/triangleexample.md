@@ -18,7 +18,7 @@ Task Description
 The goal of the triangle enumeration algorithm is to identify all
 triples of nodes, which are pair-wise connected with each other.   
 
-[![](media/wiki/triangleenum_taskdescription.png)](media/wiki/triangleenum_taskdescription.png "triangleenum_taskdescription.png")
+[![](../media/wiki/triangleenum_taskdescription.png)](../media/wiki/triangleenum_taskdescription.png "triangleenum_taskdescription.png")
 
 The figure above shows how the algorithm works to achieve that:
 
@@ -44,7 +44,7 @@ following Java class:
 [eu.stratosphere.pact.example.graph.EnumTriangles.java](https://github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/graph/EnumTriangles.java "https://github.com/stratosphere-eu/stratosphere/blob/master/pact/pact-examples/src/main/java/eu/stratosphere/pact/example/graph/EnumTriangles.java")
 in the pact-examples module.
 
-[![](media/wiki/triangleenum_pactprogram.png)](media/wiki/triangleenum_pactprogram.png "triangleenum_pactprogram.png")
+[![](../media/wiki/triangleenum_pactprogram.png)](../media/wiki/triangleenum_pactprogram.png "triangleenum_pactprogram.png")
 
 1.  The triangle enumeration example PACT program supports RDF triples
     with `<http://xmlns.com/foaf/0.1/knows>` predicates as data input
@@ -95,7 +95,7 @@ Test Data Sets
 
 We provide a small RDF test data set which is a subset of a
 Billion-Triple-Challenge data set
-[rdfdataset.tar.gz](media/wiki/rdfdataset.tar.gz "wiki:rdfdataset.tar.gz")
+[rdfdataset.tar.gz](../media/wiki/rdfdataset.tar.gz "wiki:rdfdataset.tar.gz")
 (77KB, 1.8MB uncompressed). If you want do run the example with (much)
 more test data, you can download a larger subset (or the whole)
 Billion-Triple-Challenge data set from

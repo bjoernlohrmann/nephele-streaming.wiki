@@ -1,7 +1,7 @@
 Nephele Architecture
 ====================
 
-[![Architecture](media/wiki/nephelearch.png "Architecture")](media/wiki/nephelearch.png "wiki:nephelearch.png")
+[![Architecture](../media/wiki/nephelearch.png "Architecture")](../media/wiki/nephelearch.png "wiki:nephelearch.png")
 
 Before submitting a Nephele compute job, a user must start an instance
 inside the cloud which runs the so called [Job
