@@ -101,7 +101,7 @@ single input and assigns each input record to its own subset. Hence, all
 records are processed independently from each other (see figure below).
   
 
-![](../media/wiki/map.png)
+![](wiki/map.png)
 
 ##### REDUCE
 
