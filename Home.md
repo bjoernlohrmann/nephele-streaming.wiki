@@ -4,7 +4,7 @@
 
 **Sections**
 
-*  [Setup & Configuration](setupandconfig)
+*  [Setup & Configuration](wiki/setupandconfig)
 
 *  [Pact Programming Model](pactprogrammingmodel)
 
