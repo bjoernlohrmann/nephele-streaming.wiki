@@ -1,3 +1,6 @@
+*  [Home](Home)
+
+
 **Sections**
 *  [Setup & Configuration](setupandconfig)
 *  [Pact Programming Model](pactprogrammingmodel)

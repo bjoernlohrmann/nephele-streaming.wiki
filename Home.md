@@ -12,7 +12,6 @@
 ----
 
 **Shortcuts**
-
 *  [Getting Started](wiki/gettingstarted)
 *  [Write a Pact Program](wiki/writepactprogram)
 *  [Example Pact Programs](wiki/pactexamples)
