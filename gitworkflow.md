@@ -1,123 +1,109 @@
-# Git workflow
+Git workflow
+============
 
-## Initial import into an empty repository
+Initial import into an empty repository
+---------------------------------------
 
+-   Clone the repository you want to import into your empty repository
 
-*  Clone the repository you want to import into your empty repository
+<!-- -->
 
-	
-	git clone https://`<user>`@dev.stratosphere.eu/git/`<importRep>`.git
-	Cloning into `<importRep>`...
+    git clone https://<user>@dev.stratosphere.eu/git/<importRep>.git
+    Cloning into <importRep>...
 
+-   Change into the repository directory
 
+<!-- -->
 
+    cd <importRep>
 
-*  Change into the repository directory
+-   Push the repository content into the master branch of your empty
+    remote repository
 
-	
-	cd `<importRep>`
+<!-- -->
 
+    git push https://<user>@dev.stratosphere.eu/git/<user>.git HEAD:master
+    Fetching remote heads...
+      refs/
+      refs/tags/
+      refs/heads/
+    updating 'refs/heads/master' using 'HEAD'
+      from 0000000000000000000000000000000000000000
+      to   d62951afd832fdee6f47de8cc755ce6aa3391d88
+        sending 15699 objects
+        done
+    Updating remote server info
+    To https://<user>@dev.stratosphere.eu/git/<user>.git
+      * [[new|branch]]      HEAD -> master
 
+-   Clean up and remove the cloned repository
 
+<!-- -->
 
-*  Push the repository content into the master branch of your empty remote repository
+    cd ..
 
-	
-	git push https://`<user>`@dev.stratosphere.eu/git/`<user>`.git HEAD:master
-	Fetching remote heads...
-	  refs/
-	  refs/tags/
-	  refs/heads/
-	updating 'refs/heads/master' using 'HEAD'
-	  from 0000000000000000000000000000000000000000
-	  to   d62951afd832fdee6f47de8cc755ce6aa3391d88
-	    sending 15699 objects
-	    done
-	Updating remote server info
-	To https://`<user>`@dev.stratosphere.eu/git/`<user>`.git
+    rm -r <importRep>
 
-	  * [[new|branch]]      HEAD -> master
+-   Continue cloning your repository
 
+How to integrate master branch from \<other\_user\>
+---------------------------------------------------
 
+-   Git clone of private repository
 
+<!-- -->
 
-*  Clean up and remove the cloned repository
+      git clone https://<user>@dev.stratosphere.eu/git/<user>.git
+      
+      git branch
+      ->  * master
 
-	
-	cd ..
-	
-	rm -r `<importRep>`
+      git remote
+      -> origin
 
+-   Add branch from other user
 
+<!-- -->
 
-*  Continue cloning your repository
+      git remote add <other_user> https://<user>@dev.stratosphere.eu/git/<other_user>.git
+      
+      git fetch -v <other_user>
+      
+      git branch
+      -> * master
 
-## How to integrate master branch from `<other_user>`
+      git checkout -b <other_user> remotes/<other_user>/master
+      
+      git branch
+      -> * <other_user>
+           master
 
+-   Merge branches
 
-*  Git clone of private repository
+<!-- -->
 
-	
-	  git clone https://`<user>`@dev.stratosphere.eu/git/`<user>`.git
-	  
-	  git branch
-	  ->  * master
-	
-	  git remote
-	  -> origin
+      git checkout master
+      -> Switched to branch 'master'
 
+      git merge <other_user>
+      
+      git branch
+      ->   <other_user>
+          * master
 
+-   Push changes to private directory
 
-*  Add branch from other user
+<!-- -->
 
-	
-	  git remote add `<other_user>` https://`<user>`@dev.stratosphere.eu/git/`<other_user>`.git
-	  
-	  git fetch -v `<other_user>`
-	  
-	  git branch
-	  -> * master
-	
-	  git checkout -b `<other_user>` remotes/`<other_user>`/master
-	  
-	  git branch
-	  -> * `<other_user>`
-	       master
+      git push origin master
 
+How to merge own repository with stratosphere master branch
+-----------------------------------------------------------
 
+    git checkout -b stratosphere remotes/stratosphere/master
 
-*  Merge branches
+    git fetch -v stratosphere
 
-	
-	  git checkout master
-	  -> Switched to branch 'master'
-	
-	  git merge `<other_user>`
-	  
-	  git branch
-	  ->   `<other_user>`
+    git merge master
 
-	      * master
-
-
-
-*  Push changes to private directory
-
-	
-	  git push origin master
-
-
-
-## How to merge own repository with stratosphere master branch
-
-	
-	git checkout -b stratosphere remotes/stratosphere/master
-	
-	git fetch -v stratosphere
-	
-	git merge master
-	
-	git push stratosphere master
-
-
-
+    git push stratosphere master

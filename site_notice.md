@@ -1,2 +1,2 @@
-# Stratosphere Documentation
-
+Stratosphere Documentation
+==========================

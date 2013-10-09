@@ -1,12 +1,14 @@
-# Sopremo Operator Model
+Sopremo Operator Model
+======================
 
+-   [The Sopremo Operator
+    Model](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=wiki:sopremoom "wiki:sopremoom")
+-   [Writing Custom Operators And
+    Packages](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=wiki:sopremooperators "wiki:sopremooperators")
+-   [Evaluation
+    Expressions](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=wiki:sopremoexpressions "wiki:sopremoexpressions")
+-   [Existing Sopremo
+    Packages](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=wiki:sopremopackages "wiki:sopremopackages")
+-   [Serialization to
+    PactRecords](/Users/asteriosk/Downloads/dokuwiki/bin/doku.php?id=wiki:sopremoserialization "wiki:sopremoserialization")
 
-*  [The Sopremo Operator Model](sopremoom)
-
-*  [Writing Custom Operators And Packages](sopremooperators)
-
-*  [Evaluation Expressions](sopremoexpressions)
-
-*  [Existing Sopremo Packages](sopremopackages)
-
-*  [Serialization to PactRecords](sopremoserialization)
