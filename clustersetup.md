@@ -1,3 +1,5 @@
+[[_TOC_]]
+
 Setting up Stratosphere on a Cluster
 ====================================
 
