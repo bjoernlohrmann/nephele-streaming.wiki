@@ -4,44 +4,37 @@ This guide describes the local installation of Stratosphere for operation on a s
 
 For distributed cluster and cloud setups, Stratosphere supports the [[http://hadoop.apache.org/hdfs/|Hadoop Distributed File System]] (HDFS). A complete guide for distributed setups can be found in the following wiki pages.
   * [Cluster Setup](ClusterSetup)
-  * [[ConfigReference|Configuration Reference]]
+  * [Configuration Reference](ConfigReference)
 
 In its current version, Stratosphere consists of the parallel dataflow engine [[Nephele|Nephele]] and the [[PACT|PACT]] programming model and compiler. Please consult the following wiki pages for detailed information on the system and its features.
   * [[SystemArchitecture|System Architecture]]
   * [[Nephele|Nephele Execution Engine]]
   * [[PactPM|PACT Programming Model]]
 
-====== Installing Stratosphere ======
+## Installing Stratosphere
 
-===== Supported Platform and Requirements =====
+### Supported Platform and Requirements
 
 Stratosphere is implemented in Java and currently tested on Ubuntu, Debian and Suse Linux systems.
 To run Stratosphere, you need a Java 1.6 compatible JRE. We highly recommend to use Sun's JRE instead of the OpenJDK, the default Java runtime on many Linux distributions.
 
-===== Download, Install, and Configure Stratosphere =====
+#### Download, Install, and Configure Stratosphere 
 
   * [[http://stratosphere.eu/downloads|Download]] the latest release.
 
   * Unpack the source code archive     
    TAR archive:
-<code>
 
-   tar xvfz stratosphere-dist-0.2-bin.tar.gz
-</code>
+    tar xvfz stratosphere-dist-0.2-bin.tar.gz
+
 
  **OR** ZIP archive:
-<code>
+    unzip stratosphere-dist-0.2-bin.zip
 
-unzip stratosphere-dist-0.2-bin.zip
-</code>
 
 
   * Change into the extracted directory:
-<code>
-
-cd stratosphere-0.2
-</code>
-
+    cd stratosphere-0.2
 
   * The default configuration is tailored towards the local setup to reduce the initial configuration efforts.     
    By default, Nephele's JVM requires 768MB of memory to start. To change the amount of memory dedicated to Nephele's JVM, adjust the parameters ''JM_JHEAP'' and ''TM_JHEAP'' in ''./bin/nephele-config.sh''. ''JM_JHEAP'' defines the amount of memory for the JobManager, which is the master or coordinator node, while ''TM_JHEAP'' defines the amount of memory for the workers (TaskManager). In the local setup, only a single instance exists, which acts as both master and worker, so bear in mind that the sum of both values defines the memory size for local setups.
