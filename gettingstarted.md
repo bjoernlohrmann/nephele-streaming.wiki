@@ -1,9 +1,9 @@
-====== Getting Started ======
+# Getting Started
 
 This guide describes the local installation of Stratosphere for operation on a single machine in a non-distributed fashion. All data will be accessed through the local file system; hence, no additional distributed file system is needed.    
 
 For distributed cluster and cloud setups, Stratosphere supports the [[http://hadoop.apache.org/hdfs/|Hadoop Distributed File System]] (HDFS). A complete guide for distributed setups can be found in the following wiki pages.
-  * [[ClusterSetup|Cluster Setup]]
+  * [Cluster Setup](ClusterSetup)
   * [[ConfigReference|Configuration Reference]]
 
 In its current version, Stratosphere consists of the parallel dataflow engine [[Nephele|Nephele]] and the [[PACT|PACT]] programming model and compiler. Please consult the following wiki pages for detailed information on the system and its features.
