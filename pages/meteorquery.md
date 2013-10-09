@@ -191,14 +191,14 @@ return parameter. The first parameter of a UDF must be the previous
 result of the function. Then there may be an arbitrary number of
 parameters.
 ```java
-    public static IJsonNode sum(final IJsonNode oldResult, final IntNode node1, final IntNode node2) {
-        IJsonNode result = oldResult;
-        if(!(oldResult instanceof IntNode))
-            result = new IntNode(node1.getIntValue() + node2.getIntValue());
-        // reuse old result object
-        else result.setValue(node1.getIntValue() + node2.getIntValue());
-        return result;
-    }
+public static IJsonNode sum(final IJsonNode oldResult, final IntNode node1, final IntNode node2) {
+    IJsonNode result = oldResult;
+    if(!(oldResult instanceof IntNode))
+        result = new IntNode(node1.getIntValue() + node2.getIntValue());
+    // reuse old result object
+    else result.setValue(node1.getIntValue() + node2.getIntValue());
+    return result;
+}
 ```
 As can be seen, all parameters must be subclasses of `IJsonNode`.
 Overloaded methods are resolved at `runtime` by invoking the most
