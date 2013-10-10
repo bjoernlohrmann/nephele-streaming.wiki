@@ -55,20 +55,14 @@
 
 -   **[FAQ](wiki/faq "wiki:faq")**
 
--   **[Stratosphere
-    Development](wiki/stratospheredev "wiki:stratospheredev")**
-    -   [The System's
-        Architecture](wiki/systemarchitecture "wiki:systemarchitecture")
-    -   [Source Code
-        Structure](wiki/sourcecodestructure "wiki:sourcecodestructure")
-    -   [Build
-        Stratosphere](wiki/buildthesystem "wiki:buildthesystem")
-    -   [Stratosphere Development with
-        Eclipse](wiki/eclipseimport "wiki:eclipseimport")
-    -   [Test
-        Stratosphere](wiki/testthesystem "wiki:testthesystem")
-    -   [Coding
-        Guidelines](wiki/codingguidelines "wiki:codingguidelines")
+-   **[Stratosphere Development](wiki/stratospheredev "wiki:stratospheredev")**
+    -   [The System's Architecture](wiki/systemarchitecture "wiki:systemarchitecture")
+    -   [Source Code Structure](wiki/sourcecodestructure "wiki:sourcecodestructure")
+    -   [Build Stratosphere](wiki/buildthesystem "wiki:buildthesystem")
+    -   [Maven Deployment](wiki/mvn_depoyment)
+    -   [Stratosphere Development with Eclipse](wiki/eclipseimport "wiki:eclipseimport")
+    -   [Test Stratosphere](wiki/testthesystem "wiki:testthesystem")
+    -   [Coding Guidelines](wiki/codingguidelines "wiki:codingguidelines")
     -   [Licensing](wiki/licensing "wiki:licensing")
 
 -   **Updates and Changes**
