@@ -18,4 +18,5 @@ The file also contains two `secure` statements, which are the encrypted credenti
 Please see the mentioned files and scripts and these issues to fully understand our maven deployment:
  - https://github.com/dimalabs/ozone/issues/125
  - https://github.com/dimalabs/ozone/pull/64
+ - https://github.com/dimalabs/ozone/issues/95
  - This commit introduced the deployment: https://github.com/dimalabs/ozone/commit/bbfbc4bac3be5349f6ac8a9e33ee691d85226c91
