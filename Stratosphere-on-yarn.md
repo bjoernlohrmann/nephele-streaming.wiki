@@ -7,3 +7,14 @@ Build Stratosphere with Yarn support:
 mvn -Dhadoop.profile=2 clean package -DskipTests
 ```
 
+Download hadoop 2.0.5-beta. 
+Follow this manual: http://hadoop.apache.org/docs/r2.0.6-alpha/hadoop-project-dist/hadoop-common/SingleCluster.html
+
+start yarn 
+```
+./yarn-daemon.sh start resourcemanager
+./yarn-daemon.sh start nodemanager
+```
+
+start Stratosphere JobManager
+
