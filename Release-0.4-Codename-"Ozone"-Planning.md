@@ -1,0 +1,14 @@
+This is a little planning page for the upcoming release
+
+## Changelog
+### Scala Programming Interface
+2 sentences
+
+### Yarn Support
+Stratosphere now runs ontop of a Yarn Cluster.
+
+### Miscellaneous 
+* A new web frontend to monitor the progress and status of running jobs
+* The configuration of Stratosphere has been changed to YAML
+* Availability in Sonatype Snapshot Repository
+* Stability and Usability improvements with many bug fixes.
