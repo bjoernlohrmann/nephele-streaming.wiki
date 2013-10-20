@@ -5,3 +5,4 @@ You can always ask the developers on the mailinglist or on GitHub for Help. We w
 
 * JDBC Input / Output format for Stratosphere
 This is actually a quite simple job as you don't really need to know how stratosphere works internally. You just have to implement an Interface for each Input and Output.
+* Make Stratosphere part of Apache Bigtop.
