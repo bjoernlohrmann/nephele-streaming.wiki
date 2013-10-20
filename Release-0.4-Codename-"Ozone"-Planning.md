@@ -10,5 +10,6 @@ Stratosphere now runs ontop of a Yarn Cluster.
 ### Miscellaneous 
 * A new web frontend to monitor the progress and status of running jobs
 * The configuration of Stratosphere has been changed to YAML
+* HBase support
 * Availability in Sonatype Snapshot Repository
 * Stability and Usability improvements with many bug fixes.
