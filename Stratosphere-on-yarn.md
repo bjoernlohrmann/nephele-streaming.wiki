@@ -16,10 +16,5 @@ start yarn
 ./yarn-daemon.sh start nodemanager
 ```
 
-start Stratosphere JobManager
 
-NM_HOST=localhost ./nephele-yarn-jm-launcher.sh
-better
-```
-NM_HOST=localhost AM_CONTAINER_ID=container_0_0_0_0 NEPHELE_HOME=/home/robert/Projekte/ozone/ozone/stratosphere-dist/target/stratosphere-dist-0.4-ozone-SNAPSHOT-bin/stratosphere-0.4-ozone-SNAPSHOT/ ./nephele-yarn-jm-launcher.sh
-```
+To start the job, run the following code `YarnTestJob` in nephele-common-yarn.
