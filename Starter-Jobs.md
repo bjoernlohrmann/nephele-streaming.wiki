@@ -4,7 +4,8 @@ Please talk to us or mark somehow that you are working on a Task if you do so!
 You can always ask the developers on the mailinglist or on GitHub for Help. We will to the best we can to help you. 
 We really appreciate every contribution.
 
-* JDBC Input / Output format for Stratosphere
+* JDBC Input / Output format for Stratosphere (Assigned to @emrehasan (See: https://github.com/stratosphere/stratosphere/issues/261))
 This is actually a quite simple job as you don't really need to know how stratosphere works internally. You just have to implement an Interface for each Input and Output.
+
 * Make Stratosphere part of Apache Bigtop.
 * Add "Stratosphere Streaming". A general purpose API to run Contracts with arbitrary binaries. So this will allow to run Stratosphere Programs written in Python, JavaScript, Go or whatever you like. We suggest using Google Protocol Buffers for that. This is the list of languages that currently support ProtoBuf: https://code.google.com/p/protobuf/wiki/ThirdPartyAddOns
