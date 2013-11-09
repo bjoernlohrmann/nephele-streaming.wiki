@@ -9,3 +9,4 @@ This is actually a quite simple job as you don't really need to know how stratos
 
 * Make Stratosphere part of Apache Bigtop.
 * Add "Stratosphere Streaming". A general purpose API to run Contracts with arbitrary binaries. So this will allow to run Stratosphere Programs written in Python, JavaScript, Go or whatever you like. We suggest using Google Protocol Buffers for that. This is the list of languages that currently support ProtoBuf: https://code.google.com/p/protobuf/wiki/ThirdPartyAddOns
+(A first implementation could also use a "string stream" interface for communication)
