@@ -15,3 +15,7 @@ Stratosphere now runs ontop of a Yarn Cluster.
 * HBase support
 * Availability in Sonatype Snapshot Repository
 * Stability and Usability improvements with many bug fixes.
+
+## Migration guide
+
+FileInputFormat.FILE_PARAMETER_KEY has been removed. use the `setFilePath()` method on the format.
