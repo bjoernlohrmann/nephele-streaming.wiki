@@ -11,4 +11,7 @@ This is actually a quite simple job as you don't really need to know how stratos
 (A first implementation could also use a "string stream" interface for communication)
 * Stratosphere Connector to other systems such as MongoDB
 * Improve Webinterface (self-updating job graph)
+* Explore how Java 8 Lambdas could make the Stratosphere Java Api more fluent.
+
+
 
