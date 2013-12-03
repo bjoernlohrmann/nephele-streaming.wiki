@@ -14,4 +14,4 @@ This is actually a quite simple job as you don't really need to know how stratos
 * Explore how Java 8 Lambdas could make the Stratosphere Java Api more fluent.
 * Add Tachyon support to Stratosphere. Also see: https://github.com/stratosphere/stratosphere/issues/178
 * SerDe/HCatalog support
-
+* Stratosphere on MapReduce (similar to Giraph: Not using the MR framework, just piggy-bagging it)
