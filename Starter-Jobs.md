@@ -15,3 +15,4 @@ This is actually a quite simple job as you don't really need to know how stratos
 * Add Tachyon support to Stratosphere. Also see: https://github.com/stratosphere/stratosphere/issues/178
 * SerDe/HCatalog support
 * Stratosphere on MapReduce (similar to Giraph: Not using the MR framework, just piggy-bagging it)
+* Integrate Stratosphere with Apache Ambari http://ambari.apache.org/ A Monitoring Framework
