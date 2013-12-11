@@ -12,6 +12,7 @@ This is actually a quite simple job as you don't really need to know how stratos
 For Ruby: https://github.com/infochimps-labs/wukong
 * (Reserved) Stratosphere Connector to other systems such as MongoDB
 * Improve Webinterface (self-updating job graph)
+* (Taken) EC2 scripts
 * Explore how Java 8 Lambdas could make the Stratosphere Java Api more fluent.
 * Add Tachyon support to Stratosphere. Also see: https://github.com/stratosphere/stratosphere/issues/178
 * SerDe/HCatalog support
