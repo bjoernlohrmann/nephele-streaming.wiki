@@ -8,3 +8,5 @@ https://github.com/TU-Berlin/dopa-scheduler
 A repository containing Vagrant / Puppet files to start a testing and development VM. It will build Stratosphere and contains some test-data.
 
 https://github.com/TU-Berlin/dopa-vm
+
+https://github.com/rbzn/project-mlp
