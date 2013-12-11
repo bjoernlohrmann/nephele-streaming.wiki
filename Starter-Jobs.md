@@ -7,13 +7,14 @@ We really appreciate every contribution.
 * JDBC Input / Output format for Stratosphere (Assigned to @emrehasan (See: https://github.com/stratosphere/stratosphere/issues/261))
 This is actually a quite simple job as you don't really need to know how stratosphere works internally. You just have to implement an Interface for each Input and Output.
 * Make Stratosphere part of Apache Bigtop.
-* Add "Stratosphere Streaming". A general purpose API to run Contracts with arbitrary binaries. So this will allow to run Stratosphere Programs written in Python, JavaScript, Go or whatever you like. We suggest using Google Protocol Buffers for that. This is the list of languages that currently support ProtoBuf: https://code.google.com/p/protobuf/wiki/ThirdPartyAddOns
+* (Reserved) Add "Stratosphere Streaming". A general purpose API to run Contracts with arbitrary binaries. So this will allow to run Stratosphere Programs written in Python, JavaScript, Go or whatever you like. We suggest using Google Protocol Buffers for that. This is the list of languages that currently support ProtoBuf: https://code.google.com/p/protobuf/wiki/ThirdPartyAddOns
 (A first implementation could also use a "string stream" interface for communication)
 For Ruby: https://github.com/infochimps-labs/wukong
-* Stratosphere Connector to other systems such as MongoDB
+* (Reserved) Stratosphere Connector to other systems such as MongoDB
 * Improve Webinterface (self-updating job graph)
 * Explore how Java 8 Lambdas could make the Stratosphere Java Api more fluent.
 * Add Tachyon support to Stratosphere. Also see: https://github.com/stratosphere/stratosphere/issues/178
 * SerDe/HCatalog support
 * Stratosphere on MapReduce (similar to Giraph: Not using the MR framework, just piggy-bagging it)
 * Integrate Stratosphere with Apache Ambari http://ambari.apache.org/ A Monitoring Framework
+* Integrate Stratosphere with Oozie
