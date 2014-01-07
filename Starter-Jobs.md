@@ -17,9 +17,13 @@ This is actually a quite simple job as you don't really need to know how stratos
 A general purpose API to run Contracts with arbitrary binaries. So this will allow to run Stratosphere Programs written in Python, JavaScript, Go or whatever you like. We suggest using Google Protocol Buffers for that. This is the list of languages that currently support ProtoBuf: https://code.google.com/p/protobuf/wiki/ThirdPartyAddOns
 First draft with python: https://github.com/rmetzger/scratch/tree/learn-protobuf
 (A first implementation could also use a "string stream" interface for communication)
+
 For Ruby: https://github.com/infochimps-labs/wukong
+
 Issue for language binding: https://github.com/stratosphere/stratosphere/issues/377
-Once the language binding is done
+
+Once the language binding framework is done, we are looking for support for more languages
+
 ## Stratosphere Connector to other systems such as MongoDB
   (Reserved) .. Please write on the ML or github if you are interested in this (even if it says "reserved"!)
 ## Improve Webinterface 
