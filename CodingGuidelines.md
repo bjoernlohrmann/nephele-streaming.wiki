@@ -3,7 +3,7 @@ I (@rmetzger) started to create a unordered list of coding guidelines:
 
 ### if, while etc.
 
-We use thise parantheses:
+We use these parentheses:
 
 ```
 for(...) {
