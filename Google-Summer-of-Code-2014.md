@@ -55,3 +55,18 @@ Java, Distributed System Knowledge, Bootstrap, Javascript, HTML
 Java, Distributed Systems, Machine Learning
 
 **Mentor**: Stephan Ewen. He is a core committer and architect of the Stratosphere system.
+
+## Spatial Data Processing Library for Stratosphere
+
+**Summary**:
+Processing of spatial data is a compute intensive task it often requires fuzzy and approximate techniques. For example, joining GPS traces with spatial map data such as OpenStreetMap to identify routes needs to tolerate imprecise GPS signals. If done on a large scale, spatial processing tasks can benefit from massively parallel processing platforms such as MapReduce or Stratosphere.
+We propose a project to draft and bootstrap a geo-spatial processing library for the parallel Stratosphere analytics system.
+
+**Expected results**:
+* A library to process spatial data in a massively parallel fashion with Stratosphere. 
+* The library could include a variety of processing algorithms such as a fuzzy spatial join for different applications (containment in area, minimum distance to object, intersection of polygons), and spatial partitioning and indexing techniques.
+
+**Knowledge Prerequisite**:
+Java or Scala, distributed algorithm design or spatial data processing
+
+**Mentor**: Fabian Hueske. He is a core committer and architect of the Stratosphere system.
