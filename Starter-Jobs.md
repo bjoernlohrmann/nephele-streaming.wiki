@@ -6,10 +6,6 @@ We really appreciate every contribution.
 
 * Create and input format for Parquet.
 
-* JDBC Input / Output format 
-(Assigned to @emrehasan (See: https://github.com/stratosphere/stratosphere/issues/261))
-This is actually a quite simple job as you don't really need to know how stratosphere works internally. You just have to implement an Interface for each Input and Output.
-
 * Make Stratosphere part of Apache Bigtop.
 
 * Add "Stratosphere Streaming"/Stratosphere Language Binding
