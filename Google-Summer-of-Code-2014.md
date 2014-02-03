@@ -1,5 +1,6 @@
 This page contains a list of suggested task for the [Google Summer of Code 2014](https://www.google-melange.com/gsoc/homepage/google/gsoc2014) application.
 
+The Stratosphere Team is very open to own suggestions for a GSoC project!
 
 ## Project Template
 (Reference http://community.kde.org/GSoC/2011/Ideas) 
@@ -23,9 +24,12 @@ This page contains a list of suggested task for the [Google Summer of Code 2014]
 **Summary**:
 Stratosphere has a web-based monitoring interface that allows to review running and finished tasks.
 We want to extract more information from running tasks such as memory consumption, network and disk I/O or emitted tuples. 
-Ideally, these information should be visible in real-time.
+Ideally, these information should be visible in real-time. 
+Nice to have: Integration with [Apache Ambari](http://ambari.apache.org/) using a REST Interface.
 
 **Expected results**:
+* A service within Stratosphere that collects various runtime statistics from the engine.
+* A REST-based web-interface that can display the statistics in real-time
 
 **Knowledge Prerequisite**:
 Java, Distributed System Knowledge, Bootstrap, Javascript, HTML
