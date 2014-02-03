@@ -9,12 +9,6 @@ We really appreciate every contribution.
 * Make Stratosphere part of Apache Bigtop.
 
 
-For Ruby: https://github.com/infochimps-labs/wukong
-
-Issue for language binding: https://github.com/stratosphere/stratosphere/issues/377
-
-Once the language binding framework is done, we are looking for support for more languages
-
 * Stratosphere Connector to other systems such as MongoDB
   (Reserved) .. Please write on the ML or github if you are interested in this (even if it says "reserved"!)
 *  Improve Webinterface 
