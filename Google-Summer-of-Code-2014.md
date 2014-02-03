@@ -31,3 +31,18 @@ Ideally, these information should be visible in real-time.
 Java, Distributed System Knowledge, Bootstrap, Javascript, HTML
 
 **Mentor**: Ufuk Celebi. He works for over a year on the Stratosphere project and oversees the development of the web interface.
+
+## Parallel & Distributed Machine Learning using Parameter Servers and Stratosphere
+
+**Summary**:
+[Parameter Servers](http://www.cs.cmu.edu/~muli/file/ps.pdf) a promising approach to parallelize certain classes of machine learning algorithms efficiently. For distributed machine learning algorithms that train a model, parameter servers are a way of storing the distributed model and to facilitate fast access and updates to that model. [Stratosphere](https://getstratosphere.org) is a system for parallel distributed data processing. Stratosphere covers a broad range of use cases and has many advanced capabilities, including efficient support for parallel iterative algorithms. This coding project would add a parameter server API to the Stratosphere system and create a uniquely efficient platform for distributed machine learning algorithms.
+
+**Expected results**:
+  - A prototypical implementation of a parameter server integrated with the Stratosphere Java API
+  - An implementation of a few machine algorithms in Stratosphere against the parameter server API
+  - A small experimental evaluation comparing the performance of the parameter-server based algorithms against the algorithms based on Stratosphere regular iteration API.
+
+**Knowledge Prerequisite**:
+Java, Distributed Systems, Machine Learning
+
+**Mentor**: Stephan Ewen. He is a core committer and architect of the Stratosphere system.
