@@ -30,4 +30,4 @@ Ideally, these information should be visible in real-time.
 **Knowledge Prerequisite**:
 Java, Distributed System Knowledge, Bootstrap, Javascript, HTML
 
-**Mentor**: Ufuk Celebi. He works for over a year on the Stratosphere project and oversees the development of the webinterface.
+**Mentor**: Ufuk Celebi. He works for over a year on the Stratosphere project and oversees the development of the web interface.
