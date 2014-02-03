@@ -7,6 +7,7 @@ The Stratosphere Team is very open to own suggestions for a GSoC project!
 * Stratosphere Hadoop Compatibility Layer (execute Map Reduce Jobs on Stratosphere, without changing a line of code)
 * Support for NodeJS (aka server side javascript) via the Language Binding.
 * Sophisticated web-based visualization of tasks in execution (as a graph, visualizing dataflow, showing statistics etc.) Look at [this](https://github.com/twitter/ambrose)
+* Port Stratosphere to Reef
 
 ## Project Template
 (Reference http://community.kde.org/GSoC/2011/Ideas) 
@@ -19,10 +20,7 @@ The Stratosphere Team is very open to own suggestions for a GSoC project!
 
 **Mentor**:
 
-## Port Stratosphere to Reef
-**Tags:** 
-**Mentor**: ?
-**Description**:  
+
 
 
 ## Enhance Stratosphere's Monitoring Capabilities
