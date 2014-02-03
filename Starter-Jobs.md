@@ -8,11 +8,6 @@ We really appreciate every contribution.
 
 * Make Stratosphere part of Apache Bigtop.
 
-* Add "Stratosphere Streaming"/Stratosphere Language Binding
-(in progress)
-A general purpose API to run Contracts with arbitrary binaries. So this will allow to run Stratosphere Programs written in Python, JavaScript, Go or whatever you like. We suggest using Google Protocol Buffers for that. This is the list of languages that currently support ProtoBuf: https://code.google.com/p/protobuf/wiki/ThirdPartyAddOns
-First draft with python: https://github.com/rmetzger/scratch/tree/learn-protobuf
-(A first implementation could also use a "string stream" interface for communication)
 
 For Ruby: https://github.com/infochimps-labs/wukong
 
