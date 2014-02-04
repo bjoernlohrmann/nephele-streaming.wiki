@@ -31,6 +31,7 @@ Stratosphere has a web-based monitoring interface that allows to review running 
 We want to extract more information from running tasks such as memory consumption, network and disk I/O or emitted tuples. 
 Ideally, these information should be visible in real-time. 
 Nice to have: Integration with [Apache Ambari](http://ambari.apache.org/) using a REST Interface.
+See also this [issue](https://github.com/stratosphere/stratosphere/issues/456)
 
 **Expected results**:
 * A service within Stratosphere that collects various runtime statistics from the engine.
