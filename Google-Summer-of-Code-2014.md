@@ -10,6 +10,8 @@ The Stratosphere Team is very open to own suggestions for a GSoC project!
 * Port Stratosphere to Reef
 * Add Stratosphere Support for Summingbird (Aljoscha)
 
+Please also see our standard list of starter jobs: https://github.com/stratosphere/stratosphere/wiki/Starter-Jobs
+and issues tagged as enhancements: https://github.com/stratosphere/stratosphere/issues?direction=desc&labels=enhancement&page=1&sort=updated&state=open
 ## Project Template
 (Reference http://community.kde.org/GSoC/2011/Ideas) 
 
