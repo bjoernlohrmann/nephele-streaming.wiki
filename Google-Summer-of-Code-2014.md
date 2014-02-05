@@ -2,10 +2,18 @@ This page contains a list of suggested task for the [Google Summer of Code 2014]
 
 The Stratosphere Team is very open to own suggestions for a GSoC project!
 
+## For all applying GSoC Students
+
+Thanks for your interest in the Stratosphere project. Stratosphere is a Apache 2.0 licensed distributed data processing platform. The project started in 2009 as a university research project in the Berlin area in Germany. Over the last months, we transformed Stratosphere from a university research project into an open source community effort. As you can see from our GitHub page, we are very active.
+Since most of the team members come from the university we are very used to working together with students. This project is a very good chance for you to work with the latest research in database systems but also get in touch with an open-source community effort. Our goal of your GSoC contribution is however not focused on research by default. We are actually more interested in coding and engineering. And we have fun tasks for everyone. 
+This includes web development tasks for our management console, infrastructure and build system tasks, system integration and also machine learning or distributed systems engineering.
+Please get in touch with us via our Mailing list (https://groups.google.com/forum/#!forum/stratosphere-dev) to discuss the ideas we suggest here or to discuss your own ideas for a project!
+The reason why we applied and participate in GSoC is to get more people involved with the development of Stratosphere! We want your code in the Stratosphere core! 
+
 ## Project ideas (to discuss)
 * Stratosphere support for executing Cascading jobs (Robert)
 * Stratosphere Hadoop Compatibility Layer (execute Map Reduce Jobs on Stratosphere, without changing a line of code)
-* Support for NodeJS (aka server side javascript) via the Language Binding. (Robert and Filip)
+* Support for NodeJS (aka server side javascript) via the Language Binding. (Robert and Filip) (Other languages are welcome as well)
 * Sophisticated web-based visualization of tasks in execution (as a graph, visualizing dataflow, showing statistics etc.) Look at [this](https://github.com/twitter/ambrose)
 * Port Stratosphere to Reef
 * Add Stratosphere Support for Summingbird (Aljoscha)
