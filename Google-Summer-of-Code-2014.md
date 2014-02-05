@@ -10,7 +10,7 @@ Since most of the team members come from the university we are very used to work
 This includes web development tasks for our management console, infrastructure and build system tasks, system integration and also machine learning or distributed systems engineering.
 Please get in touch with us via our [Mailing list](https://groups.google.com/forum/#!forum/stratosphere-dev) to discuss the ideas we suggest here or to discuss your own ideas for a project!
 
-The reason why we applied and participate in GSoC is to get more people involved with the development of Stratosphere! We want your code in the Stratosphere core! 
+The reason why we applied and participate in GSoC is to get more people involved with the development of Stratosphere! We want your code in the Stratosphere core! Since we are a young project your chances of becoming a committer to our project are high.
 
 ## Project ideas (to discuss)
 * Stratosphere support for executing Cascading jobs (Robert)
