@@ -3,12 +3,12 @@ This page contains a list of suggested task for the [Google Summer of Code 2014]
 The Stratosphere Team is very open to own suggestions for a GSoC project!
 
 ## Project ideas (to discuss)
-* Stratosphere support for executing Cascading jobs
+* Stratosphere support for executing Cascading jobs (Robert)
 * Stratosphere Hadoop Compatibility Layer (execute Map Reduce Jobs on Stratosphere, without changing a line of code)
-* Support for NodeJS (aka server side javascript) via the Language Binding.
+* Support for NodeJS (aka server side javascript) via the Language Binding. (Robert and Filip)
 * Sophisticated web-based visualization of tasks in execution (as a graph, visualizing dataflow, showing statistics etc.) Look at [this](https://github.com/twitter/ambrose)
 * Port Stratosphere to Reef
-* Add Stratosphere Support for Summingbird
+* Add Stratosphere Support for Summingbird (Aljoscha)
 
 ## Project Template
 (Reference http://community.kde.org/GSoC/2011/Ideas) 
