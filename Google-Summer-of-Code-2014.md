@@ -17,7 +17,8 @@ Students applying for a GSoC project have to fulfill the following criterions to
 
 **Application**
 
-* Sign up at our [development mailing list](https://groups.google.com/forum/#!forum/stratosphere-dev) and introduce yourself. Where are you studing?, what programming langues do you like, which operating system are you using, what are your goals for GSoC. Also mention the project you want to do with Stratosphere. The community will discuss your proposal with you.
+* Sign up at our [development mailing list](https://groups.google.com/forum/#!forum/stratosphere-dev) and introduce yourself. Where are you studing?, what programming langues do you like, which operating system are you using, what are your goals for GSoC. Tell us something about you. Also mention the project you want to do with Stratosphere. The community will discuss your proposal with you.
+* Submit your project application at [Google Summer of Code 2014](https://www.google-melange.com/gsoc/homepage/google/gsoc2014).
 * Submit a patch/pull request at the Stratosphere project. This ensures that you are able to work with our development process. Please ask if you have any troubles (for example with git or maven). 
 
 **Pariticpation**
@@ -30,7 +31,7 @@ For a successful participation, we expect:
 We don't expect you to know how everything works in the beginning. Your mentor and the community will help you with all problems. However, we expect that you can take responsibility for your project and that you regularly report on the progress, get in contact if problems arise and that you comply with the requirements from Google.
 
 ## Project ideas (to discuss)
-* Stratosphere support for executing Cascading jobs (Robert)
+* Stratosphere support for executing [Cascading](http://www.cascading.org/) jobs (Robert)
 * Stratosphere Hadoop Compatibility Layer (execute Map Reduce Jobs on Stratosphere, without changing a line of code)
 * Support for NodeJS (aka server side javascript) via the Language Binding. (Robert and Filip) (Other languages are welcome as well)
 * Sophisticated web-based visualization of tasks in execution (as a graph, visualizing dataflow, showing statistics etc.) Look at [this](https://github.com/twitter/ambrose)
@@ -39,6 +40,7 @@ We don't expect you to know how everything works in the beginning. Your mentor a
 
 Please also see our standard list of starter jobs: https://github.com/stratosphere/stratosphere/wiki/Starter-Jobs
 and issues tagged as enhancements: https://github.com/stratosphere/stratosphere/issues?direction=desc&labels=enhancement&page=1&sort=updated&state=open
+
 ## Project Template
 (Reference http://community.kde.org/GSoC/2011/Ideas) 
 
