@@ -22,12 +22,12 @@ Students applying for a GSoC project have to fulfill the following criterions to
 
 **Pariticpation**
 For a successful participation, we expect:
-* Stable and production-ready code that is well documented and peer-reviewed.
+* Stable and production-ready code that is well documented and reviewed by the community.
 * Active community participation: Regular pull requests, activity in GitHub (also commenting on issues from other people, reviewing pull requests)
 * Proactive communication with your mentor and the community. 
 * At least one blog post in our blog describing your work. We recommend that you set up your own blog to document your work.
 
-We don't expect you to know how everything works. Your mentor will help you with all problems in the beginning. However, we expect that you can take responsibility for your project and that you regularly report on the progress, get in contact if problems arise and that you comply with the requirements from Google.
+We don't expect you to know how everything works in the beginning. Your mentor and the community will help you with all problems. However, we expect that you can take responsibility for your project and that you regularly report on the progress, get in contact if problems arise and that you comply with the requirements from Google.
 
 ## Project ideas (to discuss)
 * Stratosphere support for executing Cascading jobs (Robert)
