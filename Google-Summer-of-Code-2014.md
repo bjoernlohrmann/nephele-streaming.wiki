@@ -15,9 +15,19 @@ The reason why we applied and participate in GSoC is to get more people involved
 
 Students applying for a GSoC project have to fulfill the following criterions to be mentored by Stratosphere.
 
+**Application**
+
 * Sign up at our [development mailing list](https://groups.google.com/forum/#!forum/stratosphere-dev) and introduce yourself. Where are you studing?, what programming langues do you like, which operating system are you using, what are your goals for GSoC. Also mention the project you want to do with Stratosphere. The community will discuss your proposal with you.
 * Submit a patch/pull request at the Stratosphere project. This ensures that you are able to work with our development process. Please ask if you have any troubles (for example with git or maven). 
 
+**Pariticpation**
+For a successful participation, we expect:
+* Stable and production-ready code that is well documented and peer-reviewed.
+* Active community participation: Regular pull requests, activity in GitHub (also commenting on issues from other people, reviewing pull requests)
+* Proactive communication with your mentor and the community. 
+* At least one blog post in our blog describing your work. We recommend that you set up your own blog to document your work.
+
+We don't expect you to know how everything works. Your mentor will help you with all problems in the beginning. However, we expect that you can take responsibility for your project and that you regularly report on the progress, get in contact if problems arise and that you comply with the requirements from Google.
 
 ## Project ideas (to discuss)
 * Stratosphere support for executing Cascading jobs (Robert)
