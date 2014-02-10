@@ -1,16 +1,23 @@
-This page contains a list of suggested task for the [Google Summer of Code 2014](https://www.google-melange.com/gsoc/homepage/google/gsoc2014) application.
+This page contains a list of suggested projects for the [Google Summer of Code 2014](https://www.google-melange.com/gsoc/homepage/google/gsoc2014).
 
-The Stratosphere Team is very open to own suggestions for a GSoC project!
 
 ## For all applying GSoC Students
 
-Thanks for your interest in the Stratosphere project. Stratosphere is a Apache 2.0 licensed distributed data processing platform. The project started in 2009 as a university research project in the Berlin area in Germany. Over the last months, we transformed Stratosphere from a university research project into an open source community effort. As you can see from our GitHub page, we are very active.
+Thanks for your interest in the Stratosphere project. Stratosphere is a Apache 2.0 licensed distributed data processing platform. The project started in 2009 as a university research project in the Berlin area in Germany. Over the last months, we transformed Stratosphere from a university research project into an open source community effort.
 
 Since most of the team members come from the university we are very used to working together with students. This project is a very good chance for you to work with the latest research in database systems but also get in touch with an open-source community effort. Our goal of your GSoC contribution is however not focused on research by default. We are actually more interested in coding and engineering. And we have fun tasks for everyone. 
 This includes web development tasks for our management console, infrastructure and build system tasks, system integration and also machine learning or distributed systems engineering.
 Please get in touch with us via our [Mailing list](https://groups.google.com/forum/#!forum/stratosphere-dev) to discuss the ideas we suggest here or to discuss your own ideas for a project!
 
 The reason why we applied and participate in GSoC is to get more people involved with the development of Stratosphere! We want your code in the Stratosphere core! Since we are a young project your chances of becoming a committer to our project are high.
+
+## Requirements for Students
+
+Students applying for a GSoC project have to fulfill the following criterions to be mentored by Stratosphere.
+
+* Sign up at our [development mailing list](https://groups.google.com/forum/#!forum/stratosphere-dev) and introduce yourself. Where are you studing?, what programming langues do you like, which operating system are you using, what are your goals for GSoC. Also mention the project you want to do with Stratosphere. The community will discuss your proposal with you.
+* Submit a patch/pull request at the Stratosphere project. This ensures that you are able to work with our development process. Please ask if you have any troubles (for example with git or maven). 
+
 
 ## Project ideas (to discuss)
 * Stratosphere support for executing Cascading jobs (Robert)
