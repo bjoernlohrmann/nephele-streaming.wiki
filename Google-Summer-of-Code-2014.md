@@ -71,7 +71,7 @@ See also this [issue](https://github.com/stratosphere/stratosphere/issues/456)
 **Knowledge Prerequisite**:
 Java, Distributed System Knowledge, Bootstrap, Javascript, HTML
 
-**Mentor**: Ufuk Celebi. He works for over a year on the Stratosphere project and oversees the development of the web interface.
+**Mentor**: Ufuk Celebi. He is a core committer and has been working on the Stratosphere project for over a year.
 
 ## Parallel & Distributed Machine Learning using Parameter Servers and Stratosphere
 
