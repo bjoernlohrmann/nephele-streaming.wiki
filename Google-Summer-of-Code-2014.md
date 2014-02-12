@@ -74,22 +74,40 @@ Also have a look at [ambrose](https://github.com/twitter/ambrose).
 After that you would have to do some research on [HDFS caching](https://issues.apache.org/jira/browse/HDFS-4949) and see how we can use it with Stratosphere.
 This task requires skills with distributed systems (commodity hardware clusters) and has a medium difficulty.
 
-* New Example Jobs / Development of a Stratosphere Standard Library with common operators.
+### New Example Jobs / Development of a Stratosphere Standard Library with common operators.
 
 The examples Stratosphere currently has are often very academic. A student could suggest to implement a few (2-4) new examples that are more relevant to industry users. After that, the student probably knows what's lacking the most in Stratosphere to conduct common analysis task. Therefore, the student should develop a Standard Library for Stratosphere that contains code for some standard operations such as building a histogram, sampling over data or doing some standard aggregations (min, max, avg). 
 
 
-* Automated Benchmarking Infrastructure: Data Generation, test jobs, automated execution, performance reporting.
+### Automated Benchmarking Infrastructure: Data Generation, test jobs, automated execution, performance reporting.
 
 This task requires knowledge of Bash-scripting, Linux and Cloud infrastructures such as OpenStack.
 
 Stratosphere has automated unit-tests but no end-to-end tests that run nightly on a cluster. We already have started developing a [testjob](https://github.com/stratosphere/testjob) that uses most of our operators. The test job needs some more tests and an end-to-end automated integration so that we can run it automatically.
+Additionally, we would like to have an infrastructure that measures the execution performance of this and other test jobs to see if new features improve the performance of the system.
 
 
+### Support the SQL-on-Stratosphere implementation. 
 
-* Support the SQL-on-Stratosphere implementation. One of our core team members is starting to implement SQL support into Stratosphere soon. A GSoC student could support the implementation.
-* Implement one or multiple machine learning algorithms for Stratosphere
-* Add Stratosphere to Apache BigTop.
+This task is difficult (java and SQL skills required) and requires outstanding communication skills.
+
+One of our core team members is starting to implement SQL support into Stratosphere. A GSoC student can support the implementation. Our current plan is to use [optiq](https://github.com/julianhyde/optiq) for the SQL implementation. Since we start from ground off, there are a lot of important architecture decisions to be made, so this task involves a lot of communication with other community members.
+
+
+### Implement one or multiple machine learning algorithms for Stratosphere
+
+**Requires machine learning skills**
+Since Stratosphere's runtime is perfectly suited for machine learning and graph processing algorithms, we want to provide a set of standard ML algorithms. 
+
+### Add Stratosphere to Apache BigTop.
+
+Requires very good understanding of build systems (maven, apt, rpm) and bash scripting.
+
+Apache Bigtop is an open source distribution for big data systems (probably similar what debian is to linux). The goal of this task is to interact with both the BigTop and the Stratosphere community to fulfill all requirements BigTop has to accept new projects.
+This includes Stratosphere packages for debian and red-hat linux, integration into their integration tests and automated builds for their virtual machines.
+
+
+### Other sources for project ideas within our project
 
 Please also see our list of starter jobs: https://github.com/stratosphere/stratosphere/wiki/Starter-Jobs
 and issues tagged as enhancements: https://github.com/stratosphere/stratosphere/issues?direction=desc&labels=enhancement&page=1&sort=updated&state=open
