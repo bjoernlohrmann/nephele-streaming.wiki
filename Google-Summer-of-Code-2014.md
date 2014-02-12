@@ -1,27 +1,28 @@
-This page contains a list of suggested projects for the [Google Summer of Code 2014](https://www.google-melange.com/gsoc/homepage/google/gsoc2014).
+This page contains a list of ideas for the [Google Summer of Code 2014](https://www.google-melange.com/gsoc/homepage/google/gsoc2014).
 
 
 ## For all applying GSoC Students
 
-Thanks for your interest in the Stratosphere project. Stratosphere is a Apache 2.0 licensed distributed data processing platform. The project started in 2009 as a university research project in the Berlin area in Germany. Over the last months, we transformed Stratosphere from a university research project into an open source community effort.
+Thank you for your interest in the Stratosphere project. Stratosphere is a Apache 2.0 licensed distributed data processing platform. The project started in 2009 as a university research project in the Berlin area in Germany. Over the last months, we transformed Stratosphere from a university research project into an open source community effort. Have a look at our [main website](stratosphere.eu) to learn more about the project.
 
 Since most of the team members come from the university we are very used to working together with students. This project is a very good chance for you to work with the latest research in database systems but also get in touch with an open-source community effort. Our goal of your GSoC contribution is however not focused on research by default. We are actually more interested in coding and engineering. And we have fun tasks for everyone. 
 This includes web development tasks for our management console, infrastructure and build system tasks, system integration and also machine learning or distributed systems engineering.
 Please get in touch with us via our [Mailing list](https://groups.google.com/forum/#!forum/stratosphere-dev) to discuss the ideas we suggest here or to discuss your own ideas for a project!
 
-The reason why we applied and participate in GSoC is to get more people involved with the development of Stratosphere! We want your code in the Stratosphere core! 
 
 ## Requirements for Students
 
-Students applying for a GSoC project have to fulfill the following criterions to be mentored by Stratosphere.
+Students applying for a GSoC project have to fulfill the following criteria to be mentored by Stratosphere.
 
 **Application**
 
-* Sign up at our [development mailing list](https://groups.google.com/forum/#!forum/stratosphere-dev) and introduce yourself. Where are you studing?, what programming langues do you like, which operating system are you using, what are your goals for GSoC. Tell us something about you. Also mention the project you want to do with Stratosphere. The community will discuss your proposal with you.
-* Submit your project application at [Google Summer of Code 2014](https://www.google-melange.com/gsoc/homepage/google/gsoc2014).
+* Sign up at our [development mailing list](https://groups.google.com/forum/#!forum/stratosphere-dev) and introduce yourself. Where are you studing?, what programming langues do you like, which operating system are you using, what are your goals for GSoC. Tell us something about you. Also mention the project you want to do with Stratosphere. The community will discuss your proposal with you. During the discussion process, you'll also find a mentor.
+* You can use our Wiki to draft your project proposal. Ask on the ML if you want a quick review.
 * Submit a patch/pull request at the Stratosphere project. This ensures that you are able to work with our development process. Please ask if you have any troubles (for example with git or maven). 
+* Submit your project application at [Google Summer of Code 2014](https://www.google-melange.com/gsoc/homepage/google/gsoc2014).
 
-**Pariticpation**
+
+**Participation**
 For a successful participation, we expect:
 * Stable and production-ready code that is well documented and reviewed by the community.
 * Active community participation: Regular pull requests, activity in GitHub (also commenting on issues from other people, reviewing pull requests)
@@ -33,27 +34,28 @@ We don't expect you to know how everything works in the beginning. Your mentor a
 ## Project ideas (to discuss)
 * Stratosphere support for executing [Cascading](http://www.cascading.org/) jobs (Robert)
 * Stratosphere Hadoop Compatibility Layer (execute Map Reduce Jobs on Stratosphere, without changing a line of code)
-* Support for NodeJS (aka server side javascript) via the Language Binding. (Robert and Filip) (Other languages are welcome as well)
+* Support for NodeJS (aka server side javascript) via the Language Binding. (Robert and Filip) (Other languages (Go, C++, PHP) are welcome as well)
 * Sophisticated web-based visualization of tasks in execution (as a graph, visualizing dataflow, showing statistics etc.) Look at [this](https://github.com/twitter/ambrose)
 * Port Stratosphere to Reef
 * Add Stratosphere Support for Summingbird (Aljoscha)
+* Add Tachyon support to Stratosphere
+* Development of a Stratosphere Standard Library with common operators.
+* Automated Benchmarking Infrastructure: Data Generation, test jobs, automated execution, performance reporting.
+* Support the SQL-on-Stratosphere implementation. One of our core team members is starting to implement SQL support into Stratosphere soon. A GSoC student could support the implementation.
+* Implement one or multiple machine learning algorithms for Stratosphere
+* Add Stratosphere to Apache BigTop.
 
-Please also see our standard list of starter jobs: https://github.com/stratosphere/stratosphere/wiki/Starter-Jobs
+Please also see our list of starter jobs: https://github.com/stratosphere/stratosphere/wiki/Starter-Jobs
 and issues tagged as enhancements: https://github.com/stratosphere/stratosphere/issues?direction=desc&labels=enhancement&page=1&sort=updated&state=open
 
-## Project Template
-(Reference http://community.kde.org/GSoC/2011/Ideas) 
+## Mentors
+* Aljoscha Krettek
+* Stephan Ewen
+* Fabian Hüske
+* Ufuk Celebi
+* Robert Metzger
 
-**Summary**:
-
-**Expected results**:
-
-**Knowledge Prerequisite**:
-
-**Mentor**:
-
-
-
+**Candidates (Backup)**: Markus Holzemer, Filip Haase, Alexander Alexandrov
 
 ## Enhance Stratosphere's Monitoring Capabilities
 
