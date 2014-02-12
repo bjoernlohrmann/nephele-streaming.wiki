@@ -36,38 +36,57 @@ We don't expect you to know how everything works in the beginning. Your mentor a
 All projects require a **good understanding of Java**. We are working with git and Maven, you should have at least a basic idea what these tools do.
 
 
-* Stratosphere support for executing [Cascading](http://www.cascading.org/) jobs (Robert)
+### Stratosphere support for executing [Cascading](http://www.cascading.org/) jobs (Robert)
 
 Cascading is a high level abstraction for Hadoop MapReduce. The goal of this task is to create an interface for Stratosphere that is able to accept Cascading jobs. The main challenge here is to understand both Cascading and Stratosphere. We have contacts to a Cascading core-committer.
 The task has a average difficulty, you should be able to understand large systems quickly.
 
-* Stratosphere Hadoop Compatibility Layer (execute Map Reduce Jobs on Stratosphere, without changing a line of code)
+### Stratosphere Hadoop Compatibility Layer (execute Map Reduce Jobs on Stratosphere, without changing a line of code)
 
 Stratosphere's operators are a superset of Hadoop's operators (e.g., Stratosphere also can execute MapReduce Jobs). For this task we want to provide full compatibility with Hadoop's interfaces. 
 We already implemented a wrapper for Hadoop input formats. Students must be able to understand large systems quickly. (however, not very deep. The task is mainly on the surfaces). Some skills regarding java serialization are a plus.
 
-* Support for NodeJS (aka server side javascript) via the Language Binding. (Robert and Filip) (Other languages (Go, C++, PHP) are welcome as well)
+### Support for other languages via the language binding. (Robert and Filip)
 
 We are currently developing a generic language binding into Stratosphere to allow more programming languages than just Java. Our reference implementation is based on Python, the data serialization is done using Google's Protocol Buffers.
-The task is simple if you are very experienced with the target language (javascript, php, c, go etc.). The only thing you have to learn is google protobuf and how Stratosphere's operators work. We only accept students here that are experienced with the target language because it is very important to us that the integration feels "natural" to the user.
+The task is simple if you are very experienced with the target language (**javascript, ruby, php, c++, go or others**). The only thing you have to learn is google protobuf and how Stratosphere's operators work. We only accept students here that are experienced with the target language because it is very important to us that the integration feels "natural" to the user.
 
-* Sophisticated web-based visualization of tasks in execution (as a graph, visualizing dataflow, showing statistics etc.) Look at [this](https://github.com/twitter/ambrose)
+### Web-based visualization of tasks in execution (as a graph, visualizing dataflow, showing statistics etc.) 
 
+**Requires web development skills (JavaScript, JSON, HTML, Bootstrap)**
 Stratosphere has already a very simple web-based monitoring tool. If there is a lot of interest among students, we can offer to split this into two tasks.
 Depending on what you pick, the task can be fairly easy, since you can use existing API's within the system.
 What needs to be done: a) Add a nicer, more interactive web frontend b) Gather and visualize real-time information about running jobs and the overall system health c) Provide debugging and tuning facilities. This also includes performance indicators.
+Also have a look at [ambrose](https://github.com/twitter/ambrose).
 
-* Port Stratosphere to Reef
+### Port Stratosphere to Reef
 
-[Reef](http://strataconf.com/stratany2013/public/schedule/detail/30895) is a new execution runtime for big data systems. The goal of this task is to port Stratosphere on top of Reef and see the performance implications. This task is very challenging and we will only accept this for a student if he/she proves to be able to successfully do this. We will ask very specific to check your understanding.
+[Reef](http://strataconf.com/stratany2013/public/schedule/detail/30895) is a new execution runtime for big data systems. The goal of this task is to port Stratosphere on top of Reef and see the performance implications. This task is **very challenging** and we will only accept this for a student if he/she proves to be able to successfully do this. We will ask very specific to check your understanding.
 
-* Add Stratosphere Support for Summingbird (Aljoscha)
+### Add Stratosphere Support for Summingbird (Aljoscha)
+
+**Requires Scala skills!**
+[Summingbird](https://github.com/twitter/summingbird) is a tool developed by Twitter to create data analysis jobs in Scala and run them on different platforms (batch processing like MapReduce and stream processing like Storm). Summingbird is extensible to new runtimes. The goal of this task is to allow to run Summingbird jobs with Stratosphere. We expect to see a great performance improvements for Summingbird jobs executed with Stratosphere.
+
+### Add Tachyon support to Stratosphere / Research on HDFS caching.
+
+[Tachyon](http://tachyon-project.org/) is a distributed cluster in-memory file system. The first step for this task would simple be adding support for writing to and reading from Tachyon from Stratosphere. This task is relatively simple since we have a nice abstraction for Stratosphere. 
+After that you would have to do some research on [HDFS caching](https://issues.apache.org/jira/browse/HDFS-4949) and see how we can use it with Stratosphere.
+This task requires skills with distributed systems (commodity hardware clusters) and has a medium difficulty.
+
+* New Example Jobs / Development of a Stratosphere Standard Library with common operators.
+
+The examples Stratosphere currently has are often very academic. A student could suggest to implement a few (2-4) new examples that are more relevant to industry users. After that, the student probably knows what's lacking the most in Stratosphere to conduct common analysis task. Therefore, the student should develop a Standard Library for Stratosphere that contains code for some standard operations such as building a histogram, sampling over data or doing some standard aggregations (min, max, avg). 
 
 
-
-* Add Tachyon support to Stratosphere
-* Development of a Stratosphere Standard Library with common operators.
 * Automated Benchmarking Infrastructure: Data Generation, test jobs, automated execution, performance reporting.
+
+This task requires knowledge of Bash-scripting, Linux and Cloud infrastructures such as OpenStack.
+
+Stratosphere has automated unit-tests but no end-to-end tests that run nightly on a cluster. We already have started developing a [testjob](https://github.com/stratosphere/testjob) that uses most of our operators. The test job needs some more tests and an end-to-end automated integration so that we can run it automatically.
+
+
+
 * Support the SQL-on-Stratosphere implementation. One of our core team members is starting to implement SQL support into Stratosphere soon. A GSoC student could support the implementation.
 * Implement one or multiple machine learning algorithms for Stratosphere
 * Add Stratosphere to Apache BigTop.
