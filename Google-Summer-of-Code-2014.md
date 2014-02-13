@@ -23,6 +23,7 @@ Students applying for a GSoC project have to fulfill the following criteria to b
 
 
 **Participation**
+
 For a successful participation, we expect:
 * Stable and production-ready code that is well documented and reviewed by the community.
 * Active community participation: Regular pull requests, activity in GitHub (also commenting on issues from other people, reviewing pull requests)
@@ -148,7 +149,7 @@ Non-coding/engineering | 40%
 Language/technology | Java, (optional Scala)
 Possible Mentor | Ufuk 
 
-## Parallel & Distributed Machine Learning using Parameter Servers and Stratosphere
+### Parallel & Distributed Machine Learning using Parameter Servers and Stratosphere
 
 [Parameter Servers](http://www.cs.cmu.edu/~muli/file/ps.pdf) a promising approach to parallelize certain classes of machine learning algorithms efficiently. For distributed machine learning algorithms that train a model, parameter servers are a way of storing the distributed model and to facilitate fast access and updates to that model. [Stratosphere](https://getstratosphere.org) is a system for parallel distributed data processing. Stratosphere covers a broad range of use cases and has many advanced capabilities, including efficient support for parallel iterative algorithms. This coding project would add a parameter server API to the Stratosphere system and create a uniquely efficient platform for distributed machine learning algorithms.
 
@@ -179,7 +180,7 @@ Non-coding/engineering | 50%
 Language/technology | Java, Scripting, Infrastructure
 Possible Mentor | Alexander 
 
-## Spatial Data Processing Library for Stratosphere
+### Spatial Data Processing Library for Stratosphere
 
 **Summary**:
 Processing of spatial data is a compute intensive task it often requires fuzzy and approximate techniques. For example, joining GPS traces with spatial map data such as OpenStreetMap to identify routes needs to tolerate imprecise GPS signals. If done on a large scale, spatial processing tasks can benefit from massively parallel processing platforms such as MapReduce or Stratosphere.
@@ -196,7 +197,7 @@ Non-coding/engineering | 40%
 Language/technology | Java or Scala, distributed algorithm design or spatial data processing
 Possible Mentor | Fabian Hueske 
 
-## Enhance Stratosphere's Monitoring Capabilities
+### Enhance Stratosphere's Monitoring Capabilities
 
 Stratosphere has a web-based monitoring interface that allows to review running and finished tasks.
 We want to extract more information from running tasks such as memory consumption, network and disk I/O or emitted tuples. 
@@ -261,6 +262,7 @@ Possible Mentor | Robert
 
 Please also see our list of starter jobs: https://github.com/stratosphere/stratosphere/wiki/Starter-Jobs
 and issues tagged as enhancements: https://github.com/stratosphere/stratosphere/issues?direction=desc&labels=enhancement&page=1&sort=updated&state=open
+
 
 ## Mentors
 * Aljoscha Krettek
