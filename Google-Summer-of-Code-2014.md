@@ -3,9 +3,9 @@ This page contains a list of ideas for the [Google Summer of Code 2014](https://
 
 ## For all applying GSoC Students
 
-Thank you for your interest in the Stratosphere project. Stratosphere is a Apache 2.0 licensed distributed data processing platform. The project started in 2009 as a university research project in the Berlin area in Germany. Over the last months, we transformed Stratosphere from a university research project into an open source community effort. Have a look at our [main website](stratosphere.eu) to learn more about the project.
+Thank you for your interest in the Stratosphere project. Stratosphere is a Apache 2.0 licensed distributed data processing platform. The project started in 2009 as a university research project in the Berlin area in Germany. Over the last months, we transformed Stratosphere from a university research project into an open source community effort. Have a look at our [main website](stratosphere.eu) to learn more about the project. We don't expect you to fully understand our system in the beginning. Many projects do not require a full understanding out the system internals.
 
-Since most of the team members come from the university we are very used to working together with students. This project is a very good chance for you to work with the latest research in database systems but also get in touch with an open-source community effort. Our goal of your GSoC contribution is however not focused on research by default. We are actually more interested in coding and engineering. And we have fun tasks for everyone. 
+Since most of the team members come from a university we are very used to working together with students. This project is a very good chance for you to work with the latest research in database systems but also get in touch with an open-source community effort. Our goal of your GSoC contribution is however not focused on research by default. We are actually more interested in coding and engineering. And we have fun tasks for everyone. 
 This includes web development tasks for our management console, infrastructure and build system tasks, system integration and also machine learning or distributed systems engineering.
 Please get in touch with us via our [Mailing list](https://groups.google.com/forum/#!forum/stratosphere-dev) to discuss the ideas we suggest here or to discuss your own ideas for a project!
 
@@ -19,7 +19,7 @@ Students applying for a GSoC project have to fulfill the following criteria to b
 * Sign up at our [development mailing list](https://groups.google.com/forum/#!forum/stratosphere-dev) and introduce yourself. Where are you studing?, what programming langues do you like, which operating system are you using, what are your goals for GSoC. Tell us something about you. Also mention the project you want to do with Stratosphere. The community will discuss your proposal with you. During the discussion process, you'll also find a mentor.
 * You can use our Wiki to draft your project proposal. Ask on the ML if you want a quick review.
 * Submit a patch/pull request at the Stratosphere project. This ensures that you are able to work with our development process. Please ask if you have any troubles (for example with git or maven). 
-* Submit your project application at [Google Summer of Code 2014](https://www.google-melange.com/gsoc/homepage/google/gsoc2014).
+* Submit your project application/proposal at [Google Summer of Code 2014](https://www.google-melange.com/gsoc/homepage/google/gsoc2014).
 
 
 **Participation**
@@ -31,10 +31,22 @@ For a successful participation, we expect:
 
 We don't expect you to know how everything works in the beginning. Your mentor and the community will help you with all problems. However, we expect that you can take responsibility for your project and that you regularly report on the progress, get in contact if problems arise and that you comply with the requirements from Google.
 
-## Project ideas (to discuss)
+## Project ideas
 
 All projects require a **good understanding of Java**. We are working with git and Maven, you should have at least a basic idea what these tools do.
 
+### Idea template
+
+... Some Text ...
+
+Property | Rating 
+--- | --- 
+Overall difficulty | From + to +++
+Non-coding/engineering | 0%-100%
+Language/technology | Java, ..
+Possible Mentor | A name
+
+Non-coding/engineering means tasks like: researching on other systems, automation (scripting, configuring), documenting, unusual high communication requirements.
 
 ### Stratosphere support for executing [Cascading](http://www.cascading.org/) jobs (Robert)
 
