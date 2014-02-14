@@ -3,11 +3,11 @@ This page contains a list of ideas for the [Google Summer of Code 2014](https://
 
 ## For all applying GSoC Students
 
-Thank you for your interest in the Stratosphere project. Stratosphere is a Apache 2.0 licensed distributed data processing platform. The project started in 2009 as a university research project in the Berlin area in Germany. Over the last months, we transformed Stratosphere from a university research project into an open source community effort. Have a look at our [main website](stratosphere.eu) to learn more about the project. We don't expect you to fully understand our system in the beginning. Many projects do not require a full understanding out the system internals.
+Thank you for your interest in the Stratosphere project. Stratosphere is a Apache 2.0 licensed distributed data processing platform. The project started in 2009 as a university research project in the Berlin area in Germany. Over the last months, we transformed Stratosphere from a university research project into an open source community effort. Have a look at our [main website](stratosphere.eu) to learn more about the project. We don't expect you to fully understand our system in the beginning. Many projects do not require a full understanding of the system internals.
 
-Since most of the team members come from a university we are very used to working together with students. This project is a very good chance for you to work with the latest research in database systems but also get in touch with an open-source community effort. Our goal of your GSoC contribution is however not focused on research by default. We are actually more interested in coding and engineering. And we have fun tasks for everyone. 
-This includes web development tasks for our management console, infrastructure and build system tasks, system integration and also machine learning or distributed systems engineering.
-Please get in touch with us via our [Mailing list](https://groups.google.com/forum/#!forum/stratosphere-dev) to discuss the ideas we suggest here or to discuss your own ideas for a project!
+Since many of the team members have been student or research assistants at universities, we are used to work together with students. This project is a very good chance for you to learn about cutting-edge research in analytical data processing but also to get in touch with an open-source community effort. Even though Stratosphere originates from a research project, this does not mean that your GSoC contribution should be primarily targeted towards a research. We are actually very interested in solid coding and engineering and offer a wide variety of fun tasks. 
+This includes web development tasks for our management console, infrastructure and build system tasks, system integration, and also machine learning or distributed systems engineering.
+Please get in touch with us via our [Mailing list](https://groups.google.com/forum/#!forum/stratosphere-dev) to discuss the ideas we suggest here or propose your own ideas for a project!
 
 
 ## Requirements for Students
@@ -16,9 +16,9 @@ Students applying for a GSoC project have to fulfill the following criteria to b
 
 **Application**
 
-* Sign up at our [development mailing list](https://groups.google.com/forum/#!forum/stratosphere-dev) and introduce yourself. Where are you studing?, what programming langues do you like, which operating system are you using, what are your goals for GSoC. Tell us something about you. Also mention the project you want to do with Stratosphere. The community will discuss your proposal with you. During the discussion process, you'll also find a mentor.
+* Sign up to our [development mailing list](https://groups.google.com/forum/#!forum/stratosphere-dev) and introduce yourself. Tell us something about you and present your idea of a GSoC project. We will discuss your proposal with you. During the discussion process, you'll also find a mentor.
 * You can use our Wiki to draft your project proposal. Ask on the ML if you want a quick review.
-* Submit a patch/pull request at the Stratosphere project. This ensures that you are able to work with our development process. Please ask if you have any troubles (for example with git or maven). 
+* Submit a patch/pull request at the Stratosphere project. This ensures that you are able to work with our development process. Please let us know if you have any troubles (for example with git or maven). 
 * Submit your project application/proposal at [Google Summer of Code 2014](https://www.google-melange.com/gsoc/homepage/google/gsoc2014).
 
 
@@ -30,7 +30,7 @@ For a successful participation, we expect:
 * Proactive communication with your mentor and the community. 
 * At least one blog post in our blog describing your work. We recommend that you set up your own blog to document your work.
 
-We don't expect you to know how everything works in the beginning. Your mentor and the community will help you with all problems. However, we expect that you can take responsibility for your project and that you regularly report on the progress, get in contact if problems arise and that you comply with the requirements from Google.
+We don't expect you to know how everything works in the beginning. Your mentor and the community will help you with all problems. However, we expect that you can take responsibility for your project and that you regularly report on the progress, get in contact if problems arise, and that you comply with Google's requirements.
 
 ## Project ideas
 
@@ -42,10 +42,10 @@ All projects require a **good understanding of Java**. We are working with git a
 
 Property | Rating 
 --- | --- 
-Overall difficulty | From + to +++
+Overall difficulty | From + to ++++
 Non-coding/engineering | 0%-100%
 Language/technology | Java, ..
-Preferred Mentor | A name
+Suggested Mentor | A name
 
 Non-coding/engineering means tasks like: researching on other systems, automation (scripting, configuring), documenting, unusual high communication requirements.
 
@@ -59,7 +59,7 @@ Property | Rating
 Overall difficulty | +
 Non-coding/engineering | 20%
 Language/technology | Java, Gradle, Maven, Hadoop
-Preferred Mentor | Robert, Stephan
+Suggested Mentor | Robert, Stephan
 
 ### Stratosphere Hadoop Compatibility Layer (execute Map Reduce Jobs on Stratosphere, without changing a line of code)
 
@@ -71,19 +71,19 @@ Property | Rating
 Overall difficulty | ++
 Non-coding/engineering | 30%
 Language/technology | Java, Hadoop
-Preferred Mentor | Robert
+Suggested Mentor | Robert
 
 ### Support for other languages via the language binding.
 
 We are currently developing a generic language binding into Stratosphere to allow more programming languages than just Java. Our reference implementation is based on Python, the data serialization is done using Google's Protocol Buffers.
-The task is simple if you are very experienced with the target language (**javascript, ruby, php, c++, go or others**). The only thing you have to learn is google protobuf and how Stratosphere's operators work. We only accept students here that are experienced with the target language because it is very important to us that the integration feels "natural" to the user.
+The task is simple if you are very experienced with the target language (**javascript, ruby, php, c++, go, or others**). The only thing you have to learn is Google protobuf and how Stratosphere's operators work. We only accept students here that are experienced with the target language because it is very important to us that the integration feels "natural" to the user.
 
 Property | Rating 
 --- | --- 
 Overall difficulty | +
 Non-coding/engineering | 10%
 Language/technology | Java, target language, Data Serialization, Protobufs
-Preferred Mentor | Filip
+Suggested Mentor | Filip
 
 
 ### Web-based visualization of tasks in execution (as a graph, visualizing dataflow, showing statistics etc.) 
@@ -99,11 +99,11 @@ Property | Rating
 Overall difficulty | +
 Non-coding/engineering | 40%
 Language/technology | Java, Jetty, JavaScript, JSON, HTML, Bootstrap
-Preferred Mentor | Ufuk
+Suggested Mentor | Ufuk
 
 ### Port Stratosphere to Reef
 
-[Reef](http://strataconf.com/stratany2013/public/schedule/detail/30895) is a new execution runtime for big data systems. The goal of this task is to port Stratosphere on top of Reef and see the performance implications. This task is **very challenging** and we will only accept this for a student if he/she proves to be able to successfully do this. We will ask very specific to check your understanding.
+[Reef](http://www.reef-project.org/) is a new framework for parallel data processing systems. The goal of this task is to port Stratosphere on top of Reef and see the performance implications. This task is **very challenging** and we will only accept this for a student if she/he proves to be able to successfully do this. We will ask very specific to check your understanding.
 
 Property | Rating 
 --- | --- 
@@ -140,7 +140,7 @@ Possible Mentor | Fabian
 
 ### New Example Jobs / Development of a Stratosphere Standard Library with common operators.
 
-The examples Stratosphere currently has are often very academic. A student could suggest to implement a few (2-4) new examples that are more relevant to industry users. After that, the student probably knows what's lacking the most in Stratosphere to conduct common analysis task. Therefore, the student should develop a Standard Library for Stratosphere that contains code for some standard operations such as building a histogram, sampling over data or doing some standard aggregations (min, max, avg). 
+At the current state, Stratosphere's examples are a bit academic and we would like to have more realistic ones. A student could suggest to implement a set of new examples that are more relevant to industry users. After that, the student probably knows what's lacking the most in Stratosphere to conduct common analysis task. Therefore, the student should develop a Standard Library for Stratosphere that contains code for some standard operations such as building a histogram, sampling over data or doing some standard aggregations (min, max, avg). 
 
 Property | Rating 
 --- | --- 
@@ -151,7 +151,7 @@ Possible Mentor | Ufuk
 
 ### Parallel & Distributed Machine Learning using Parameter Servers and Stratosphere
 
-[Parameter Servers](http://www.cs.cmu.edu/~muli/file/ps.pdf) a promising approach to parallelize certain classes of machine learning algorithms efficiently. For distributed machine learning algorithms that train a model, parameter servers are a way of storing the distributed model and to facilitate fast access and updates to that model. [Stratosphere](https://getstratosphere.org) is a system for parallel distributed data processing. Stratosphere covers a broad range of use cases and has many advanced capabilities, including efficient support for parallel iterative algorithms. This coding project would add a parameter server API to the Stratosphere system and create a uniquely efficient platform for distributed machine learning algorithms.
+[Parameter Servers](http://www.cs.cmu.edu/~muli/file/ps.pdf) a promising approach to parallelize certain classes of machine learning algorithms efficiently. For distributed machine learning algorithms that train a model, parameter servers are a way of storing the distributed model and to facilitate fast access and updates to that model. Stratosphere is a system for parallel distributed data processing. Stratosphere covers a broad range of use cases and has many advanced capabilities, including efficient support for parallel iterative algorithms. This coding project would add a parameter server API to the Stratosphere system and create a uniquely efficient platform for distributed machine learning algorithms.
 
 **Expected results**:
   - A prototypical implementation of a parameter server integrated with the Stratosphere Java API
@@ -183,7 +183,7 @@ Possible Mentor | Alexander
 ### Spatial Data Processing Library for Stratosphere
 
 **Summary**:
-Processing of spatial data is a compute intensive task it often requires fuzzy and approximate techniques. For example, joining GPS traces with spatial map data such as OpenStreetMap to identify routes needs to tolerate imprecise GPS signals. If done on a large scale, spatial processing tasks can benefit from massively parallel processing platforms such as MapReduce or Stratosphere.
+Processing of spatial data is a compute intensive task as it often requires fuzzy and approximate techniques. For example, joining GPS traces with spatial map data such as OpenStreetMap to identify routes needs to tolerate imprecise GPS signals. If done on a large scale, spatial processing tasks can benefit from massively parallel processing platforms such as MapReduce or Stratosphere.
 We propose a project to draft and bootstrap a geo-spatial processing library for the parallel Stratosphere analytics system.
 
 **Expected results**:
@@ -219,7 +219,7 @@ Possible Mentor | Ufuk
 
 ### Support the SQL-on-Stratosphere implementation. 
 
-This task is difficult (java and SQL skills required) and requires outstanding communication skills.
+This task is difficult (Java and SQL skills required) and requires outstanding communication skills.
 
 One of our core team members is starting to implement SQL support into Stratosphere. A GSoC student can support the implementation. Our current plan is to use [optiq](https://github.com/julianhyde/optiq) for the SQL implementation. Since we start from ground off, there are a lot of important architecture decisions to be made, so this task involves a lot of communication with other community members.
 
