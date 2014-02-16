@@ -115,6 +115,7 @@ Possible Mentor | Stephan, Ufuk
 ### Add Stratosphere Support for Summingbird
 
 **Requires Scala skills!**
+
 [Summingbird](https://github.com/twitter/summingbird) is a tool developed by Twitter to create data analysis jobs in Scala and run them on different platforms (batch processing like MapReduce and stream processing like Storm). Summingbird is extensible to new runtimes. The goal of this task is to allow to run Summingbird jobs with Stratosphere. We expect to see a great performance improvements for Summingbird jobs executed with Stratosphere.
 
 Property | Rating 
@@ -137,6 +138,20 @@ Overall difficulty | +
 Non-coding/engineering | 10%
 Language/technology | Java, Hadoop (HDFS), distributed systems
 Possible Mentor | Fabian 
+
+### Allow to execute KNIME-flows with Stratosphere
+
+[KNIME](http://www.knime.org/) is an open-source information mining platform. It is [Eclipse](http://www.eclipse.org/)-based and allows to visually create data analysis tasks. These tasks are composed of nodes that provide a certain functionality. These range from simple transformations to machine learning, R (a statistical programming language) or connectors to other systems (databases etc.).
+The KNIME evaluations only run within the main memory of a single machine. They are therefore limited in the size of the data analysis task. There is a [commercial provider](http://bigdata.pervasive.com/Partners/KNIME.aspx) for running KNIME-flows on Hadoop. Since Stratosphere has native support for advanced data flow graphs and KNIME-flows are written in Java it should be possible to execute KNIME-analysis jobs with Stratosphere. A Stratosphere-based KNIME engine would allow KNIME users to run their data analysis tasks on very large data sets.
+
+We are in contact with an engineer from the startup behind KNIME who offered us to help if we want to integrate Stratosphere with KNIME.
+
+Property | Rating 
+--- | --- 
+Overall difficulty | ++
+Non-coding/engineering | 20%
+Language/technology | Java, Eclipse
+Possible Mentor | Robert (with support by a KNIME-employee we know) 
 
 ### New Example Jobs / Development of a Stratosphere Standard Library with common operators.
 
