@@ -164,6 +164,22 @@ Non-coding/engineering | 40%
 Language/technology | Java, (optional Scala)
 Possible Mentor | Ufuk 
 
+
+### Stratosphere on Hadoop MapReduce v1 (similar to SIMR)
+
+There are many options to run Stratosphere in a cluster. The recommended approach is using YARN, which is available since Hadoop 2.2.0.
+Another approach is installing Stratosphere on the cluster, similar to MapReduce. If users are not willing to do this, there is currently not way to execute Stratosphere on a cluster running Hadoop v1. Spark recently introduced an approach called [SIMR](http://databricks.github.io/simr/). It piggybags the mappers of the MapReduce framework to distribute Spark in the cluster. Other systems such as [Giraph](https://giraph.apache.org/) have followed this approach before.
+
+The student project would be implementing a "fake MapReduce" job that launches Stratosphere in a cluster.
+Problems to solve: distribution of the files required for Stratosphere in the cluster. Proper integration with the MR framework (progress reporting), testing (there might be interferences with HDFS for example) and documentation.
+
+Property | Rating 
+--- | --- 
+Overall difficulty | +
+Non-coding/engineering | 20%
+Language/technology | Java, Hadoop, some Scala
+Possible Mentor | Robert 
+
 ### Parallel & Distributed Machine Learning using Parameter Servers and Stratosphere
 
 [Parameter Servers](http://www.cs.cmu.edu/~muli/file/ps.pdf) a promising approach to parallelize certain classes of machine learning algorithms efficiently. For distributed machine learning algorithms that train a model, parameter servers are a way of storing the distributed model and to facilitate fast access and updates to that model. Stratosphere is a system for parallel distributed data processing. Stratosphere covers a broad range of use cases and has many advanced capabilities, including efficient support for parallel iterative algorithms. This coding project would add a parameter server API to the Stratosphere system and create a uniquely efficient platform for distributed machine learning algorithms.
