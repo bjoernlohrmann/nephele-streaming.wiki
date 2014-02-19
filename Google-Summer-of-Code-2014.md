@@ -49,17 +49,6 @@ Suggested Mentor | A name
 
 Non-coding/engineering means tasks like: researching on other systems, automation (scripting, configuring), documenting, unusual high communication requirements.
 
-### Stratosphere support for executing [Cascading](http://www.cascading.org/) jobs
-
-Cascading is a high level abstraction for Hadoop MapReduce. The goal of this task is to create an interface for Stratosphere that is able to accept Cascading jobs. The main challenge here is to understand both Cascading and Stratosphere. We have contacts to a Cascading core-committer.
-The task has a average difficulty, you should be able to understand large systems quickly.
-
-Property | Rating 
---- | --- 
-Overall difficulty | +
-Non-coding/engineering | 20%
-Language/technology | Java, Gradle, Maven, Hadoop
-Suggested Mentor | Robert, Stephan
 
 ### Stratosphere Hadoop Compatibility Layer (execute Map Reduce Jobs on Stratosphere, without changing a line of code)
 
@@ -72,6 +61,164 @@ Overall difficulty | ++
 Non-coding/engineering | 30%
 Language/technology | Java, Hadoop
 Suggested Mentor | Robert
+
+### Enhance Stratosphere's Monitoring Capabilities
+
+Stratosphere has a web-based monitoring interface that allows to review running and finished tasks.
+We want to extract more information from running tasks such as memory consumption, network and disk I/O or emitted tuples. 
+Ideally, these information should be visible in real-time. 
+Nice to have: Integration with [Apache Ambari](http://ambari.apache.org/) using a REST Interface.
+See also this [issue](https://github.com/stratosphere/stratosphere/issues/456)
+
+**Expected results**:
+* A service within Stratosphere that collects various runtime statistics from the engine.
+* A REST-based web-interface that can display the statistics in real-time
+
+
+Property | Rating 
+--- | --- 
+Overall difficulty | +
+Non-coding/engineering | 40%
+Language/technology | Java, Distributed System Knowledge, Bootstrap, Javascript, HTML
+Possible Mentor | Ufuk 
+
+### Web-based visualization of tasks in execution (as a graph, visualizing dataflow, showing statistics etc.) 
+
+Stratosphere has already a very simple web-based monitoring tool. If there is a lot of interest among students, we can offer to split this into two tasks.
+Depending on what you pick, the task can be fairly easy, since you can use existing API's within the system.
+What needs to be done: a) Add a nicer, more interactive web frontend b) Gather and visualize real-time information about running jobs and the overall system health c) Provide debugging and tuning facilities. This also includes performance indicators.
+Also have a look at [ambrose](https://github.com/twitter/ambrose).
+
+Property | Rating 
+--- | --- 
+Overall difficulty | +
+Non-coding/engineering | 40%
+Language/technology | Java, Jetty, JavaScript, JSON, HTML, Bootstrap
+Suggested Mentor | Ufuk
+
+### Support the SQL-on-Stratosphere implementation. 
+
+This task is difficult (Java and SQL skills required) and requires outstanding communication skills.
+
+One of our core team members is starting to implement SQL support into Stratosphere. A GSoC student can support the implementation. Our current plan is to use [optiq](https://github.com/julianhyde/optiq) for the SQL implementation. Since we start from ground off, there are a lot of important architecture decisions to be made, so this task involves a lot of communication with other community members.
+
+Property | Rating 
+--- | --- 
+Overall difficulty | ++
+Non-coding/engineering | 50%
+Language/technology | Java, SQL
+Possible Mentor | Fabian 
+
+### Automated Benchmarking Infrastructure: Data Generation, test jobs, automated execution, performance reporting.
+
+This task requires knowledge of Bash-scripting, Linux and Cloud infrastructures such as OpenStack.
+
+Stratosphere has automated unit-tests but no end-to-end tests that run nightly on a cluster. We already have started developing a [testjob](https://github.com/stratosphere/testjob) that uses most of our operators. The test job needs some more tests and an end-to-end automated integration so that we can run it automatically.
+Additionally, we would like to have an infrastructure that measures the execution performance of this and other test jobs to see if new features improve the performance of the system.
+
+Property | Rating 
+--- | --- 
+Overall difficulty | ++
+Non-coding/engineering | 50%
+Language/technology | Java, Scripting, Infrastructure
+Possible Mentor | Alexander 
+
+### Implement one or multiple machine learning algorithms for Stratosphere
+
+**Requires machine learning skills**
+Since Stratosphere's runtime is perfectly suited for machine learning and graph processing algorithms, we want to provide a set of standard ML algorithms. 
+Implementing machine learning algorithms for distributed systems is a very challenging task. Some problems are difficult to scale, strong mathematical and statistics skills are required here.
+A possible project suggestion could use a research paper as a reference for an implementation. Ask on our mailing list for that.
+
+Property | Rating 
+--- | --- 
+Overall difficulty | +++
+Non-coding/engineering | 40%
+Language/technology | Java
+Possible Mentor | Alexander 
+
+### New Example Jobs / Development of a Stratosphere Standard Library with common operators.
+
+At the current state, Stratosphere's examples are a bit academic and we would like to have more realistic ones. A student could suggest to implement a set of new examples that are more relevant to industry users. After that, the student probably knows what's lacking the most in Stratosphere to conduct common analysis task. Therefore, the student should develop a Standard Library for Stratosphere that contains code for some standard operations such as building a histogram, sampling over data or doing some standard aggregations (min, max, avg). 
+
+Property | Rating 
+--- | --- 
+Overall difficulty | +
+Non-coding/engineering | 40%
+Language/technology | Java, (optional Scala)
+Possible Mentor | Ufuk 
+
+### Spatial Data Processing Library for Stratosphere
+
+**Summary**:
+Processing of spatial data is a compute intensive task as it often requires fuzzy and approximate techniques. For example, joining GPS traces with spatial map data such as OpenStreetMap to identify routes needs to tolerate imprecise GPS signals. If done on a large scale, spatial processing tasks can benefit from massively parallel processing platforms such as MapReduce or Stratosphere.
+We propose a project to draft and bootstrap a geo-spatial processing library for the parallel Stratosphere analytics system.
+
+**Expected results**:
+* A library to process spatial data in a massively parallel fashion with Stratosphere. 
+* The library could include a variety of processing algorithms such as a fuzzy spatial join for different applications (containment in area, minimum distance to object, intersection of polygons), and spatial partitioning and indexing techniques.
+
+Property | Rating 
+--- | --- 
+Overall difficulty | +
+Non-coding/engineering | 40%
+Language/technology | Java or Scala, distributed algorithm design or spatial data processing
+Possible Mentor | Fabian Hueske 
+
+### Stratosphere support for executing [Cascading](http://www.cascading.org/) jobs
+
+Cascading is a high level abstraction for Hadoop MapReduce. The goal of this task is to create an interface for Stratosphere that is able to accept Cascading jobs. The main challenge here is to understand both Cascading and Stratosphere. We have contacts to a Cascading core-committer.
+The task has a average difficulty, you should be able to understand large systems quickly.
+
+Property | Rating 
+--- | --- 
+Overall difficulty | +
+Non-coding/engineering | 20%
+Language/technology | Java, Gradle, Maven, Hadoop
+Suggested Mentor | Robert, Stephan
+
+### Add Tachyon support to Stratosphere / Research on HDFS caching.
+
+[Tachyon](http://tachyon-project.org/) is a distributed cluster in-memory file system. The first step for this task would simple be adding support for writing to and reading from Tachyon from Stratosphere. This task is relatively simple since we have a nice abstraction for Stratosphere. 
+After that you would have to do some research on [HDFS caching](https://issues.apache.org/jira/browse/HDFS-4949) and see how we can use it with Stratosphere.
+This task requires skills with distributed systems (commodity hardware clusters) and has a medium difficulty.
+
+Property | Rating 
+--- | --- 
+Overall difficulty | +
+Non-coding/engineering | 10%
+Language/technology | Java, Hadoop (HDFS), distributed systems
+Possible Mentor | Fabian 
+
+### Add Stratosphere to Apache BigTop.
+
+Requires very good understanding of build systems (maven, apt, rpm) and bash scripting.
+
+Apache Bigtop is an open source distribution for big data systems (probably similar what debian is to linux). The goal of this task is to interact with both the BigTop and the Stratosphere community to fulfill all requirements BigTop has to accept new projects.
+This includes Stratosphere packages for debian and red-hat linux, integration into their integration tests and automated builds for their virtual machines.
+
+Property | Rating 
+--- | --- 
+Overall difficulty | ++
+Non-coding/engineering | 40%
+Language/technology | Java, (Bash-)Scripting, Maven (important!), Linux skills
+Possible Mentor | Robert 
+
+### Stratosphere on Hadoop MapReduce v1 (similar to SIMR)
+
+There are many options to run Stratosphere in a cluster. The recommended approach is using YARN, which is available since Hadoop 2.2.0.
+Another approach is installing Stratosphere on the cluster, similar to MapReduce. If users are not willing to do this, there is currently not way to execute Stratosphere on a cluster running Hadoop v1. Spark recently introduced an approach called [SIMR](http://databricks.github.io/simr/). It piggybags the mappers of the MapReduce framework to distribute Spark in the cluster. Other systems such as [Giraph](https://giraph.apache.org/) have followed this approach before.
+
+The student project would be implementing a "fake MapReduce" job that launches Stratosphere in a cluster.
+Problems to solve: distribution of the files required for Stratosphere in the cluster. Proper integration with the MR framework (progress reporting), testing (there might be interferences with HDFS for example) and documentation.
+
+Property | Rating 
+--- | --- 
+Overall difficulty | +
+Non-coding/engineering | 20%
+Language/technology | Java, Hadoop, some Scala
+Possible Mentor | Robert 
+
 
 ### Support for other languages via the language binding.
 
@@ -86,20 +233,22 @@ Language/technology | Java, target language, Data Serialization, Protobufs
 Suggested Mentor | Filip
 
 
-### Web-based visualization of tasks in execution (as a graph, visualizing dataflow, showing statistics etc.) 
+### Parallel & Distributed Machine Learning using Parameter Servers and Stratosphere
 
+[Parameter Servers](http://www.cs.cmu.edu/~muli/file/ps.pdf) a promising approach to parallelize certain classes of machine learning algorithms efficiently. For distributed machine learning algorithms that train a model, parameter servers are a way of storing the distributed model and to facilitate fast access and updates to that model. Stratosphere is a system for parallel distributed data processing. Stratosphere covers a broad range of use cases and has many advanced capabilities, including efficient support for parallel iterative algorithms. This coding project would add a parameter server API to the Stratosphere system and create a uniquely efficient platform for distributed machine learning algorithms.
 
-Stratosphere has already a very simple web-based monitoring tool. If there is a lot of interest among students, we can offer to split this into two tasks.
-Depending on what you pick, the task can be fairly easy, since you can use existing API's within the system.
-What needs to be done: a) Add a nicer, more interactive web frontend b) Gather and visualize real-time information about running jobs and the overall system health c) Provide debugging and tuning facilities. This also includes performance indicators.
-Also have a look at [ambrose](https://github.com/twitter/ambrose).
+**Expected results**:
+  - A prototypical implementation of a parameter server integrated with the Stratosphere Java API
+  - An implementation of a few machine algorithms in Stratosphere against the parameter server API
+  - A small experimental evaluation comparing the performance of the parameter-server based algorithms against the algorithms based on Stratosphere regular iteration API.
 
 Property | Rating 
 --- | --- 
-Overall difficulty | +
-Non-coding/engineering | 40%
-Language/technology | Java, Jetty, JavaScript, JSON, HTML, Bootstrap
-Suggested Mentor | Ufuk
+Overall difficulty | +++
+Non-coding/engineering | 20%
+Language/technology | Java, Distributed Systems, Machine Learning
+Possible Mentor | Stephan 
+
 
 ### Port Stratosphere to Reef
 
@@ -125,20 +274,6 @@ Non-coding/engineering | 20%
 Language/technology | Strong Scala skills
 Possible Mentor | Aljoscha 
 
-
-### Add Tachyon support to Stratosphere / Research on HDFS caching.
-
-[Tachyon](http://tachyon-project.org/) is a distributed cluster in-memory file system. The first step for this task would simple be adding support for writing to and reading from Tachyon from Stratosphere. This task is relatively simple since we have a nice abstraction for Stratosphere. 
-After that you would have to do some research on [HDFS caching](https://issues.apache.org/jira/browse/HDFS-4949) and see how we can use it with Stratosphere.
-This task requires skills with distributed systems (commodity hardware clusters) and has a medium difficulty.
-
-Property | Rating 
---- | --- 
-Overall difficulty | +
-Non-coding/engineering | 10%
-Language/technology | Java, Hadoop (HDFS), distributed systems
-Possible Mentor | Fabian 
-
 ### Allow to execute KNIME-flows with Stratosphere
 
 [KNIME](http://www.knime.org/) is an open-source information mining platform. It is [Eclipse](http://www.eclipse.org/)-based and allows to visually create data analysis tasks. These tasks are composed of nodes that provide a certain functionality. These range from simple transformations to machine learning, R (a statistical programming language) or connectors to other systems (databases etc.).
@@ -153,141 +288,6 @@ Non-coding/engineering | 20%
 Language/technology | Java, Eclipse
 Possible Mentor | Robert (with support by a KNIME-employee we know) 
 
-### New Example Jobs / Development of a Stratosphere Standard Library with common operators.
-
-At the current state, Stratosphere's examples are a bit academic and we would like to have more realistic ones. A student could suggest to implement a set of new examples that are more relevant to industry users. After that, the student probably knows what's lacking the most in Stratosphere to conduct common analysis task. Therefore, the student should develop a Standard Library for Stratosphere that contains code for some standard operations such as building a histogram, sampling over data or doing some standard aggregations (min, max, avg). 
-
-Property | Rating 
---- | --- 
-Overall difficulty | +
-Non-coding/engineering | 40%
-Language/technology | Java, (optional Scala)
-Possible Mentor | Ufuk 
-
-
-### Stratosphere on Hadoop MapReduce v1 (similar to SIMR)
-
-There are many options to run Stratosphere in a cluster. The recommended approach is using YARN, which is available since Hadoop 2.2.0.
-Another approach is installing Stratosphere on the cluster, similar to MapReduce. If users are not willing to do this, there is currently not way to execute Stratosphere on a cluster running Hadoop v1. Spark recently introduced an approach called [SIMR](http://databricks.github.io/simr/). It piggybags the mappers of the MapReduce framework to distribute Spark in the cluster. Other systems such as [Giraph](https://giraph.apache.org/) have followed this approach before.
-
-The student project would be implementing a "fake MapReduce" job that launches Stratosphere in a cluster.
-Problems to solve: distribution of the files required for Stratosphere in the cluster. Proper integration with the MR framework (progress reporting), testing (there might be interferences with HDFS for example) and documentation.
-
-Property | Rating 
---- | --- 
-Overall difficulty | +
-Non-coding/engineering | 20%
-Language/technology | Java, Hadoop, some Scala
-Possible Mentor | Robert 
-
-### Parallel & Distributed Machine Learning using Parameter Servers and Stratosphere
-
-[Parameter Servers](http://www.cs.cmu.edu/~muli/file/ps.pdf) a promising approach to parallelize certain classes of machine learning algorithms efficiently. For distributed machine learning algorithms that train a model, parameter servers are a way of storing the distributed model and to facilitate fast access and updates to that model. Stratosphere is a system for parallel distributed data processing. Stratosphere covers a broad range of use cases and has many advanced capabilities, including efficient support for parallel iterative algorithms. This coding project would add a parameter server API to the Stratosphere system and create a uniquely efficient platform for distributed machine learning algorithms.
-
-**Expected results**:
-  - A prototypical implementation of a parameter server integrated with the Stratosphere Java API
-  - An implementation of a few machine algorithms in Stratosphere against the parameter server API
-  - A small experimental evaluation comparing the performance of the parameter-server based algorithms against the algorithms based on Stratosphere regular iteration API.
-
-Property | Rating 
---- | --- 
-Overall difficulty | +++
-Non-coding/engineering | 20%
-Language/technology | Java, Distributed Systems, Machine Learning
-Possible Mentor | Stephan 
-
-
-### Automated Benchmarking Infrastructure: Data Generation, test jobs, automated execution, performance reporting.
-
-This task requires knowledge of Bash-scripting, Linux and Cloud infrastructures such as OpenStack.
-
-Stratosphere has automated unit-tests but no end-to-end tests that run nightly on a cluster. We already have started developing a [testjob](https://github.com/stratosphere/testjob) that uses most of our operators. The test job needs some more tests and an end-to-end automated integration so that we can run it automatically.
-Additionally, we would like to have an infrastructure that measures the execution performance of this and other test jobs to see if new features improve the performance of the system.
-
-Property | Rating 
---- | --- 
-Overall difficulty | ++
-Non-coding/engineering | 50%
-Language/technology | Java, Scripting, Infrastructure
-Possible Mentor | Alexander 
-
-### Spatial Data Processing Library for Stratosphere
-
-**Summary**:
-Processing of spatial data is a compute intensive task as it often requires fuzzy and approximate techniques. For example, joining GPS traces with spatial map data such as OpenStreetMap to identify routes needs to tolerate imprecise GPS signals. If done on a large scale, spatial processing tasks can benefit from massively parallel processing platforms such as MapReduce or Stratosphere.
-We propose a project to draft and bootstrap a geo-spatial processing library for the parallel Stratosphere analytics system.
-
-**Expected results**:
-* A library to process spatial data in a massively parallel fashion with Stratosphere. 
-* The library could include a variety of processing algorithms such as a fuzzy spatial join for different applications (containment in area, minimum distance to object, intersection of polygons), and spatial partitioning and indexing techniques.
-
-Property | Rating 
---- | --- 
-Overall difficulty | +
-Non-coding/engineering | 40%
-Language/technology | Java or Scala, distributed algorithm design or spatial data processing
-Possible Mentor | Fabian Hueske 
-
-### Enhance Stratosphere's Monitoring Capabilities
-
-Stratosphere has a web-based monitoring interface that allows to review running and finished tasks.
-We want to extract more information from running tasks such as memory consumption, network and disk I/O or emitted tuples. 
-Ideally, these information should be visible in real-time. 
-Nice to have: Integration with [Apache Ambari](http://ambari.apache.org/) using a REST Interface.
-See also this [issue](https://github.com/stratosphere/stratosphere/issues/456)
-
-**Expected results**:
-* A service within Stratosphere that collects various runtime statistics from the engine.
-* A REST-based web-interface that can display the statistics in real-time
-
-
-Property | Rating 
---- | --- 
-Overall difficulty | +
-Non-coding/engineering | 40%
-Language/technology | Java, Distributed System Knowledge, Bootstrap, Javascript, HTML
-Possible Mentor | Ufuk 
-
-### Support the SQL-on-Stratosphere implementation. 
-
-This task is difficult (Java and SQL skills required) and requires outstanding communication skills.
-
-One of our core team members is starting to implement SQL support into Stratosphere. A GSoC student can support the implementation. Our current plan is to use [optiq](https://github.com/julianhyde/optiq) for the SQL implementation. Since we start from ground off, there are a lot of important architecture decisions to be made, so this task involves a lot of communication with other community members.
-
-Property | Rating 
---- | --- 
-Overall difficulty | ++
-Non-coding/engineering | 50%
-Language/technology | Java, SQL
-Possible Mentor | Fabian 
-
-### Implement one or multiple machine learning algorithms for Stratosphere
-
-**Requires machine learning skills**
-Since Stratosphere's runtime is perfectly suited for machine learning and graph processing algorithms, we want to provide a set of standard ML algorithms. 
-Implementing machine learning algorithms for distributed systems is a very challenging task. Some problems are difficult to scale, strong mathematical and statistics skills are required here.
-A possible project suggestion could use a research paper as a reference for an implementation. Ask on our mailing list for that.
-
-Property | Rating 
---- | --- 
-Overall difficulty | +++
-Non-coding/engineering | 40%
-Language/technology | Java
-Possible Mentor | Alexander 
-
-### Add Stratosphere to Apache BigTop.
-
-Requires very good understanding of build systems (maven, apt, rpm) and bash scripting.
-
-Apache Bigtop is an open source distribution for big data systems (probably similar what debian is to linux). The goal of this task is to interact with both the BigTop and the Stratosphere community to fulfill all requirements BigTop has to accept new projects.
-This includes Stratosphere packages for debian and red-hat linux, integration into their integration tests and automated builds for their virtual machines.
-
-Property | Rating 
---- | --- 
-Overall difficulty | ++
-Non-coding/engineering | 40%
-Language/technology | Java, (Bash-)Scripting, Maven (important!), Linux skills
-Possible Mentor | Robert 
 
 ### Other sources for project ideas within our project
 
