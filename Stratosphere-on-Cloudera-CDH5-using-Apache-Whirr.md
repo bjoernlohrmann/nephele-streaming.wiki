@@ -20,8 +20,8 @@ whirr.instance-templates=1 hadoop-namenode+yarn-resourcemanager+mapreduce-histor
 whirr.provider=aws-ec2
 whirr.identity=<cloud-provider-identity>
 whirr.credential=<cloud-provider-credential>
-whirr.private-key-file=${sys:user.home}/.ssh/id_rsa
-whirr.public-key-file=${sys:user.home}/.ssh/id_rsa.pub
+whirr.private-key-file=${sys:user.home}/.ssh/id_rsa_whirr
+whirr.public-key-file=${sys:user.home}/.ssh/id_rsa_whirr.pub
 whirr.env.mapreduce_version=2
 whirr.env.repo=cdh5
 whirr.hadoop.install-function=install_cdh_hadoop
@@ -50,5 +50,7 @@ bin/whirr destroy-cluster --config recipes/zookeeper.properties --private-key-fi
 ```
 
 Used material:
-
+http://www.cloudera.com/content/cloudera-content/cloudera-docs/CDH5/latest/CDH5-Installation-Guide/cdh5ig_topic_22_5.html
 http://archive.cloudera.com/cdh5/cdh/5/whirr/whirr-in-5-minutes.html
+
+Note: Whirr does not run with the latest version of java (I also used 1.7.0_51): https://cloudifysource.zendesk.com/entries/38520133-EC2-bootstrap-problem-
