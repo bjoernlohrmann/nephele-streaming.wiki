@@ -39,6 +39,19 @@ whirr.location-id=us-east-1
 bin/whirr launch-cluster --config cdh-yarn.properties --private-key-file ~/.ssh/id_rsa_whirr 
 ```
 
+The output will look like this:
+```
+Running on provider aws-ec2 using identity XXXXX
+Bootstrapping cluster
+Configuring template for bootstrap-hadoop-namenode_yarn-resourcemanager_mapreduce-historyserver
+Configuring template for bootstrap-hadoop-datanode_yarn-nodemanager
+Starting 1 node(s) with roles [hadoop-namenode, yarn-resourcemanager, mapreduce-historyserver]
+Starting 2 node(s) with roles [hadoop-datanode, yarn-nodemanager]
+```
+... Wait for 5 minutes ...
+
+
+
 Start a SOCKS proxy on localhost:6666
 ```bash
  . ~/.whirr/myhadoopcluster/hadoop-proxy.sh
