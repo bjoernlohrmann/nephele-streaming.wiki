@@ -5,4 +5,4 @@
 ![](http://i.snag.gy/kppvl.jpg)
 
 ## Compiler Overview
-![](http://i.snag.gy/6cWtS.jpg)
+![](http://i.snag.gy/ggycp.jpg)
