@@ -177,7 +177,9 @@ Non-coding/engineering | 20%
 Language/technology | Java, Gradle, Maven, Hadoop
 Suggested Mentor | Robert, Stephan
 
-### Add Tachyon support to Stratosphere / Research on HDFS caching.
+### (Add Tachyon support to Stratosphere / Research on HDFS caching) 
+
+Please see on the mailing list regarding this project: https://groups.google.com/forum/#!topic/stratosphere-dev/-QvPxJO1sto
 
 [Tachyon](http://tachyon-project.org/) is a distributed cluster in-memory file system. The first step for this task would simple be adding support for writing to and reading from Tachyon from Stratosphere. This task is relatively simple since we have a nice abstraction for Stratosphere. 
 After that you would have to do some research on [HDFS caching](https://issues.apache.org/jira/browse/HDFS-4949) and see how we can use it with Stratosphere.
@@ -303,7 +305,6 @@ and issues tagged as enhancements: https://github.com/stratosphere/stratosphere/
 * Robert Metzger
 
 **Candidates (Backup)**: Markus Holzemer, Filip Haase, Alexander Alexandrov
-
 
 
 
