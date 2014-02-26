@@ -1,22 +1,27 @@
 **Name:** Billy Doohyun Lee
+
 **Email:** dlee167@jhu.edu
 
 **Educational and Professional Experience**
+
 Back-end Development Intern @ One Shore, Fall 2013
 - Developed REST APIs used for provisioning software test environments on Amazon Web Services.
-- Used Python, Flask, SQLAlchemy, Node.js, Express, MongoDB, Amazon Web Services.
+- Used Python, Flask, SQLAlchemy, Node.js, Express, MongoDB.
+
 Multi-discipline Analyst Intern @ Department of Defense, Summer 2012
 - Implemented and maintained scripts for parsing, reformatting, and extracting analytics from a variety of text/data sources.
 - Used Scala, Perl, and Linux Command Line Utilities(grep, sed, cut, etc.).
-M.S. in Computer Science @ Johns Hopkins University 2014-2016
-B.A. in Computer Science @ Middlebury College 2009-2013
+
+M.S. in Computer Science @ Johns Hopkins University, 2014-2016
+
+B.A. in Computer Science @ Middlebury College, 2009-2013
 
 **Why do I want to work with the Stratosphere team?**
 My internship with the federal government got me excited about the kinds of actionable information that good tools could squeeze out from mountains of noisy data.
-My internship with a startup gave me an appreciation of how much value (monetary or otherwise) could come from a business built with an open-source technology stack.
-Because good, easily available tools will only make lives easier for budding, hopeful data analysts/software engineers like myself, I'm hoping to by making the Stratosphere platform more accessible to others through extended support for other programming languages and clear documentation. 
+And it was my internship with a startup that gave me an appreciation of how much value (monetary or otherwise) could come from a business built with an open-source technology stack.
+Because good, easily available tools will only make lives easier for budding, hopeful data analysts/software engineers like myself, I'm hoping to make the Stratosphere platform more accessible to others through extended support for other programming languages and clear documentation. 
 
 **Short Project Description**
 I plan on spending this Google Summer of Code supporting Stratosphere's goal of developing language bindings into Stratosphere.
-My first and most important milestone will be met by successfully porting the the Python implementation in development (https://github.com/filiphaase/ProtocollBufferPython) to JavaScript.  The biggest challenge I foresee wouldn't be anything with the syntax but getting the JavaScript to work with the underlying architecture.  
+My first and most important milestone will be met by successfully porting the the Python implementation in development (https://github.com/filiphaase/ProtocollBufferPython) to JavaScript.  Most challenges I foresee would have less to do with the syntax than getting the JavaScript to work with the underlying architecture.  
 When I've developed a functioning JavaScript language binding, this will most likely mean that I've gained a more-than-basic understanding of the Stratosphere platform.  I hope to use any remaining time towards the suggested stretch goal of "developing examples for the JS and python language binding, especially for machine learning use-cases."
