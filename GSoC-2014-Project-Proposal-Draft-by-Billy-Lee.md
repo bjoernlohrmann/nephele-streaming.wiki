@@ -18,7 +18,7 @@ B.A. in Computer Science @ Middlebury College, 2009-2013
 
 **Why do I want to work with the Stratosphere team?**
 My internship with the federal government got me excited about the kinds of actionable information that good tools could squeeze out from mountains of noisy data.
-And it was my internship with a startup that gave me an appreciation of how much value (monetary or otherwise) could come from a business built with an open-source technology stack.
+And it was my internship with a startup that gave me an appreciation of how much value (monetary or otherwise) could come from a business built with a tested and proven open-source technology stack.
 Because good, easily available tools will only make lives easier for budding, hopeful data analysts/software engineers like myself, I'm hoping to make the Stratosphere platform more accessible to others through extended support for other programming languages and clear documentation. 
 
 **Short Project Description**
