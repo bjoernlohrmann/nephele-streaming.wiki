@@ -9,6 +9,7 @@ Since many of the team members have been student or research assistants at unive
 This includes web development tasks for our management console, infrastructure and build system tasks, system integration, and also machine learning or distributed systems engineering.
 Please get in touch with us via our [Mailing list](https://groups.google.com/forum/#!forum/stratosphere-dev) to discuss the ideas we suggest here or propose your own ideas for a project!
 
+**Note**: the project ideas presented on this page are only propsals. Feel free to come up with your own ideas or adapt our porposals.
 
 ## Requirements for Students
 
