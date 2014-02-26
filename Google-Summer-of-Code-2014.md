@@ -177,21 +177,6 @@ Non-coding/engineering | 20%
 Language/technology | Java, Gradle, Maven, Hadoop
 Suggested Mentor | Robert, Stephan
 
-### (Add Tachyon support to Stratosphere / Research on HDFS caching) 
-
-Please see on the mailing list regarding this project: https://groups.google.com/forum/#!topic/stratosphere-dev/-QvPxJO1sto
-
-[Tachyon](http://tachyon-project.org/) is a distributed cluster in-memory file system. The first step for this task would simple be adding support for writing to and reading from Tachyon from Stratosphere. This task is relatively simple since we have a nice abstraction for Stratosphere. 
-After that you would have to do some research on [HDFS caching](https://issues.apache.org/jira/browse/HDFS-4949) and see how we can use it with Stratosphere.
-This task requires skills with distributed systems (commodity hardware clusters) and has a medium difficulty.
-
-Property | Rating 
---- | --- 
-Overall difficulty | +
-Non-coding/engineering | 10%
-Language/technology | Java, Hadoop (HDFS), distributed systems
-Possible Mentor | Fabian 
-
 ### Add Stratosphere to Apache BigTop.
 
 Requires very good understanding of build systems (maven, apt, rpm) and bash scripting.
@@ -221,7 +206,6 @@ Non-coding/engineering | 20%
 Language/technology | Java, Hadoop, some Scala
 Possible Mentor | Robert 
 
-
 ### Support for other languages via the language binding.
 
 We are currently developing a generic language binding into Stratosphere to allow more programming languages than just Java. Our reference implementation is based on Python, the data serialization is done using Google's Protocol Buffers.
@@ -233,7 +217,6 @@ Overall difficulty | +
 Non-coding/engineering | 10%
 Language/technology | Java, target language, Data Serialization, Protobufs
 Suggested Mentor | Filip
-
 
 ### Parallel & Distributed Machine Learning using Parameter Servers and Stratosphere
 
@@ -250,7 +233,6 @@ Overall difficulty | +++
 Non-coding/engineering | 20%
 Language/technology | Java, Distributed Systems, Machine Learning
 Possible Mentor | Stephan 
-
 
 ### Port Stratosphere to Reef
 
@@ -290,6 +272,22 @@ Non-coding/engineering | 20%
 Language/technology | Java, Eclipse
 Possible Mentor | Robert (with support by a KNIME-employee we know) 
 
+### (Add Tachyon support to Stratosphere / Research on HDFS caching) 
+
+**Note**: this has been already implemented outside of GSoC (see https://github.com/stratosphere/stratosphere/pull/512).
+
+Please see on the mailing list regarding this project: https://groups.google.com/forum/#!topic/stratosphere-dev/-QvPxJO1sto
+
+[Tachyon](http://tachyon-project.org/) is a distributed cluster in-memory file system. The first step for this task would simple be adding support for writing to and reading from Tachyon from Stratosphere. This task is relatively simple since we have a nice abstraction for Stratosphere. 
+After that you would have to do some research on [HDFS caching](https://issues.apache.org/jira/browse/HDFS-4949) and see how we can use it with Stratosphere.
+This task requires skills with distributed systems (commodity hardware clusters) and has a medium difficulty.
+
+Property | Rating 
+--- | --- 
+Overall difficulty | +
+Non-coding/engineering | 10%
+Language/technology | Java, Hadoop (HDFS), distributed systems
+Possible Mentor | Fabian 
 
 ### Other sources for project ideas within our project
 
