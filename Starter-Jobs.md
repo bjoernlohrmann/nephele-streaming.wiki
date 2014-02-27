@@ -1,5 +1,8 @@
 This page contains tasks that we consider easy for people who want to start contributing to Stratosphere.
 
+See also https://github.com/stratosphere/stratosphere/wiki/Google-Summer-of-Code-2014
+
+
 Please talk to us or mark somehow that you are working on a Task if you do so!
 You can always ask the developers on the mailinglist or on GitHub for Help. We will to the best we can to help you. 
 We really appreciate every contribution.
