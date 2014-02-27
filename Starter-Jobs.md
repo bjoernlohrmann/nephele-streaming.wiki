@@ -22,7 +22,6 @@ We really appreciate every contribution.
 * Add Tachyon support to Stratosphere
 Also see: https://github.com/stratosphere/stratosphere/issues/178
 
-* Explore how Java 8 Lambdas could make the Stratosphere Java Api more fluent.
 * SerDe/HCatalog support
 * Stratosphere on MapReduce (similar to Giraph: Not using the MR framework, just piggy-bagging it)
 * Integrate Stratosphere with Apache Ambari http://ambari.apache.org/ A Monitoring Framework
