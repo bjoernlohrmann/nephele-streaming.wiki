@@ -5,7 +5,7 @@
 **Synopsis**
 I plan on spending this Google Summer of Code supporting Stratosphere's goal of developing language bindings into Stratosphere.
 My most important tasks will be extending and successfully porting the Python implementation in development (https://github.com/filiphaase/stratosphere/tree/langbinding) to JavaScript by the time mid-term evaluations are due.  Most challenges I foresee would have less to do with the syntax than getting the bindings to work with the underlying architecture.  
-Successfully developing and extending a functioning language binding will most likely mean that I've gained a more-than-basic understanding of the Stratosphere platform.  I hope to use the remaining period before final evaluations to meet the stretch goal developing examples for the JavaScript and Python language bindings, especially for machine learning use-cases.
+Successfully developing and extending a functioning language binding will most likely mean that I've gained a more-than-basic understanding of the Stratosphere platform.  I hope to use the remaining period before final evaluations to meet the stretch goal of developing examples for the JavaScript and Python language bindings, especially for machine learning use-cases.
 
 **Educational and Professional Experience**
 
