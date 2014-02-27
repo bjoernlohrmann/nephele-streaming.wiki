@@ -30,7 +30,7 @@ Finally, I am finishing my undergraduate degree in Operations Research and Compu
 *21 April - 19 May*
 
 
-1. Understand Stratosphere as much as possible. Focus on the job execution APIs.
+1. Understand Stratosphere as much as possible. Focus on the job execution APIs. (week 1)
 
 2. Understand fully the work that has already been done on the wrappings of Hadoop's input formats (https://github.com/stratosphere/stratosphere/tree/master/stratosphere-addons/hadoop-compatibility) and the status of the on-going work on output formats. These are crucial in order to implement any wrappers for Hadoop interfaces. Decide if it is a necessity to assist to the development of outputformats. (week 2)
 
