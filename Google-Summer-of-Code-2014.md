@@ -97,6 +97,10 @@ Non-coding/engineering | 40%
 Language/technology | Java, Jetty, JavaScript, JSON, HTML, Bootstrap
 Suggested Mentor | Ufuk
 
+
+
+
+
 ### Support the SQL-on-Stratosphere implementation. 
 
 This task is difficult (Java and SQL skills required) and requires outstanding communication skills.
@@ -272,6 +276,20 @@ Overall difficulty | ++
 Non-coding/engineering | 20%
 Language/technology | Java, Eclipse
 Possible Mentor | Robert (with support by a KNIME-employee we know) 
+
+### Eclipse Plugin for Stratosphere development.
+
+Most Stratosphere users are using the Eclipse IDE to develop data analysis jobs. Special IDE support for developing Stratosphere jobs could include the following:
+* A button to run a job on a remote server.
+* A live-preview of the current plan (using Eclipse's ability to render HTML pages)
+* Some tooling to ease common tasks such as creating a new job, testing it, adding operators etc.
+
+Property | Rating 
+--- | --- 
+Overall difficulty | ++
+Non-coding/engineering | 20%
+Language/technology | Java, Eclipse, JavaScript, HTML
+Suggested Mentor | Robert
 
 ### (Add Tachyon support to Stratosphere / Research on HDFS caching) 
 
