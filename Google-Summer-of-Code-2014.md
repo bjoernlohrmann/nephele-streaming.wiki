@@ -291,6 +291,24 @@ Non-coding/engineering | 20%
 Language/technology | Java, Eclipse, JavaScript, HTML
 Suggested Mentor | Robert
 
+
+### Parallel Debugging Support
+
+We would like to enable Stratosphere developers to debug a job on the cluster just like one that runs locally. While local debugging will eliminate some of your bugs, there are issues hidden in large data sets that a developer can only tackle once the jobs runs on the cluster, crunching away on the actual data.
+We envision an Eclipse and/or IntelliJ plugin that allows to user to:
+* set (conditional) breakpoints
+* step trough code
+* inspect local variables and class members
+... on all nodes that the job is currently running on.
+
+Property | Rating 
+--- | --- 
+Overall difficulty | +++
+Non-coding/engineering | 5%
+Language/technology | Java, Eclipse, IntelliJ
+Suggested Mentor | Marcus
+
+
 ### (Add Tachyon support to Stratosphere / Research on HDFS caching) 
 
 **Note**: this has been already implemented outside of GSoC (see https://github.com/stratosphere/stratosphere/pull/512).
@@ -322,7 +340,3 @@ and issues tagged as enhancements: https://github.com/stratosphere/stratosphere/
 * Robert Metzger
 
 **Candidates (Backup)**: Markus Holzemer, Filip Haase, Alexander Alexandrov
-
-
-
-
