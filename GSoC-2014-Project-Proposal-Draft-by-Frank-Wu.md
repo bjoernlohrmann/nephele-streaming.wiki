@@ -1,6 +1,6 @@
 Name: Frank Wu
 
-Email: wu.yj0616@gmail.com
+Email: wu.yj0616 AT gmail.com
 
 **Synopsis**
 
