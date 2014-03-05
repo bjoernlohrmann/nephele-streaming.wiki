@@ -21,11 +21,12 @@ My current background inspires me to investigate deeply on the current big data 
 
 19 MAY - 27 JUNE (Midterm)
 (Required) Cement understanding of current implementation by developing a small example with Scala/java.
-(Required) Implement a stream processing component for Stratosphere with optimized internal state management and fault tolerance support.
+(Required) Implement a stream processing component for Stratosphere based on Storm-like model, with fault tolerance guarantee. Building online sampling and machine learning blocks on top of the stream processing component. Design APIs for stream processing.
+(Optional) Investigate the window-based stream processing model, and implement related runtime components (e.g., fault tolerance).
 
 27 JUNE - 11 AUGUST
-(Required) Extend the current stream processing component with some advanced techniques such as sampling.
-(Optional) Investigate the possibility of supporting (iterative) machine learning on stream data.
+(Required) Incrementally build sampling and machine learning blocks and investigate the optimizer in stream processing.
+(Optional) Incrementally build window-based stream processing model and optimize state management and fault tolerance strategies.
 
 11 AUGUST - 18 AUGUST (Final)
 (Required) Write clear documentation, run thorough tests, and finish administrative tasks.
