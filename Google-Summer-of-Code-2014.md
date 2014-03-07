@@ -20,7 +20,7 @@ Students applying for a GSoC project have to fulfill the following criteria to b
 * Sign up to our [development mailing list](https://groups.google.com/forum/#!forum/stratosphere-dev) and introduce yourself. Tell us something about you and present your idea of a GSoC project. We will discuss your proposal with you. During the discussion process, you'll also find a mentor.
 * You can use our Wiki to draft your project proposal. Ask on the ML if you want a quick review.
 * Submit a patch/pull request at the Stratosphere project. This ensures that you are able to work with our development process. Please let us know if you have any troubles (for example with git or maven). 
-* Submit your project application/proposal at [Google Summer of Code 2014](https://www.google-melange.com/gsoc/homepage/google/gsoc2014).
+* Submit your project application/proposal at [Google Summer of Code 2014](https://www.google-melange.com/gsoc/homepage/google/gsoc2014). Please remember to include your GitHub username so that we can associate your application with your contribution.
 
 
 **Participation**
