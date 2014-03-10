@@ -16,17 +16,22 @@ My current background inspires me to investigate deeply on the current big data 
 
 **Deliverables**
 
-**21 APRIL - 19 MAY**
-(Required) Read up on the current code as well as Stratosphere in general.
+**Up until 19 MAY**
+* (Required) Read up on the current code as well as Stratosphere in general, understand the current implementation by developing a small example with Scala/java. 
+
+**Comments:** Pay special attention to iterative processing, since currently few system supports iterative processing on streaming data. Stratosphere supports both bulk iterations and incremental iterations [1], however currently this model is not extended to stream processing environment. A system that supports iterative and incremental processing on streaming data is Naiad [2], which we may follow.
 
 **19 MAY - 27 JUNE (Midterm)**
-(Required) Cement understanding of current implementation by developing a small example with Scala/java.
-(Required) Implement a stream processing component for Stratosphere based on Storm-like model, with fault tolerance guarantee. Building online sampling and machine learning blocks on top of the stream processing component. Design APIs for stream processing.
-(Optional) Investigate the window-based stream processing model, and implement related runtime components (e.g., fault tolerance).
+* (Required) Implement a stream processing component for Stratosphere based on Storm-like model, with fault tolerance guarantee.  Building online sampling and machine learning blocks on top of the stream processing component. Design APIs for stream processing.
+* (Optional) Investigate the window-based stream processing model, and implement related runtime components (e.g., fault tolerance).
 
 **27 JUNE - 11 AUGUST**
-(Required) Incrementally build sampling and machine learning blocks and investigate the optimizer in stream processing.
-(Optional) Incrementally build window-based stream processing model and optimize state management and fault tolerance strategies.
+* (Required) Incrementally build sampling and machine learning blocks and investigate the optimizer in stream processing.
+* (Optional) Incrementally build window-based stream processing model and optimize state management and fault tolerance strategies.
 
 **11 AUGUST - 18 AUGUST (Final)**
 (Required) Write clear documentation, run thorough tests, and finish administrative tasks.
+
+**Reference**
+* [1] Spinning Fast Iterative Data Flows, VLDB 2012.
+* [2] Naiad: A Timely Dataflow System, SOSP 2013.
