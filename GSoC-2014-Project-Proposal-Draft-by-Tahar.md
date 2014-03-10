@@ -128,22 +128,6 @@ Provide test units to maintain testability of the project.
 * **Visualization Tools**: 
   * JS/D3.JS [14] : To build geometric collections, an map interface to apply algorithms.  
 
-* **Performance**: We use Akka [15]. 
-Akka : Akka is an actor based, event-driven framework for building highly concurrent, reliable applications. 
-they allow non-blocking, CPU-effective asynchronous programming but they feel like imperative, single-threaded programming. It's the best choice to build parallel processing lib. 
-
-Akka is better then Java Threads, because:     
-
-   * Concurrency is intrinsically difficult.
-   * Concurrency with threads is really difficult.
-   * More distributed systems and multi-core processors mean we need to be able to support more concurrency.
-   * The growth of big data applications also demands more effective use of concurrency to cope with all that extra processing (you can't do everything in Hadoop).
-   * We need to make concurrency simpler in order to build robust, scalable, maintainable systems.
-   * Akka offers a way to achieve this.
-
-Who is using Akka 
-http://www.typesafe.com/company/casestudies 
-
 
 [1]: http://stratosphere.eu/
 [2]: https://www.arcgis.com/features/
@@ -159,4 +143,3 @@ http://www.typesafe.com/company/casestudies
 [12]: http://www.scala-lang.org/
 [13]: http://www.playframework.com/
 [14]: http://d3js.org/
-[15]: http://akka.io/
