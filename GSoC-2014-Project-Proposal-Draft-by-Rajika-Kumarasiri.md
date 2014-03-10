@@ -171,6 +171,7 @@ This section will implement a generic REST API to access the JMX service in orde
 * (Required) Understand Stratosphere application logic, flow and source code. 
 * (Required) Refresh knowledge on Boostrap framework.
 * (Required) Initial version of the JMX service(sub-task #1).
+* (Required) Initial version of the Java API for the service.
 * (Required) Initial version of the JMX service client(sub-task #3).
 
 **19 May - 9 June**
