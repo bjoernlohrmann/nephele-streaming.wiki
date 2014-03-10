@@ -33,9 +33,9 @@ Based on the above description following sub tasks(deliverables) must be impleme
 
 The JMX service is the central component which collect various statistics in Stratosphere platform. Clients will send their collected statistics into this service where this service will persist them and provide an API to access those statistics. The JMX service will be implemented as a JMX connector. In order to do this we need to have a local RMI registry(JNDI) port. If the JMX server connector shall be used in a firewalled environment, additionally a fixed RMI port should be provided and both ports should be opened in the firewall. Configuration options will be given to configure the two ports(assume default ports in case of missing configurations) and the JMX server connector url at Stratosphere start up will look like below. A configuration options will be provided to turn off this JMX service.
 
-service:jmx:rmi:///jndi/rmi://<hostname>:<jndiPort> - JMX URL used if only JNDI port is provided.
+``service:jmx:rmi:///jndi/rmi://<hostname>:<jndiPort>`` - JMX URL used if only JNDI port is provided.
 
-service:jmx:rmi://<hostname>:<rmiPort>/jndi/rmi://<hostname>:<jndiPort> - JMX URL used if JNDI port and RMI port are provided.
+``service:jmx:rmi://<hostname>:<rmiPort>/jndi/rmi://<hostname>:<jndiPort>`` - JMX URL used if JNDI port and RMI port are provided.
 
 Then there will be a 'MBeanRegister' API which will actually register various MBeans at various locations in JobManager and TaskManager  into the above JMX server connector. It's API will look like below.
 
