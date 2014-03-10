@@ -25,6 +25,8 @@ My current background inspires me to investigate deeply on the current big data 
 * (Required) Implement a stream processing component for Stratosphere based on Storm-like model, with fault tolerance guarantee.  Building online sampling and machine learning blocks on top of the stream processing component. Design APIs for stream processing.
 * (Optional) Investigate the window-based stream processing model, and implement related runtime components (e.g., fault tolerance).
 
+**Comments:** Implementing a stateless stream processing component would not confront much difficulty since we can directly extend the current Stratosphere model without much change. One difficult operator in stream processing engine is join operator. We need to investigate how to correlate multiple input streams in one operator. Particularly, We can delve into the problem how to support machine learning in streaming scenario. Most machine learning algorithm are iterative. Stratosphere system handles iterative computation by setting a synchronization fence for each iteration. However, such synchronization fence should be removed in stream processing scenario. To stream processing, fault tolerance is particularly important, since stream processing jobs are usually long-running. We need to figure out how to guarantee fault tolerance in Stratosphere model.
+
 **27 JUNE - 11 AUGUST**
 * (Required) Incrementally build sampling and machine learning blocks and investigate the optimizer in stream processing.
 * (Optional) Incrementally build window-based stream processing model and optimize state management and fault tolerance strategies.
