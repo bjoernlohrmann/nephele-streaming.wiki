@@ -24,7 +24,7 @@ In order to implement the JMX support in Stratosphere there are two aspects that
 Based on the above description following sub tasks(deliverables) must be implemented. 
 
 1. Implement the JMX service in JobManager to collect the MBeans in the cluster.
-2. MBeans for JobManager’s internal states(for example execution graph). 
+2. Implement the MBeans(for JobManager’s internal states such as execution states of a task),system related statistics and MBeans collectors. 
 3. Implement the JMX service client, MBeans and collectors in TaskManager. 
 4. Improve the web-component to visualize the statistics from JMX service collected from JobManager(master) and TaskManager(s)(workers).
 5. Build a unified REST interface exposing the JMX service. 
@@ -75,9 +75,17 @@ Using this 'MBeanRegistrar' API, other components will be able to register their
 
 ```
 
-**MBeans for JobManager’s internal states**
+**MBeans(for JobManager’s internal states such as execution states of a task), system related statistics and MBeans collectors**
 
-In order to expose the JobManager’s internal states via JMX those statistics first need express using MBeans. An example MBean to represent systems statistics is given below. Similar MBeans representing the JobManager’s internal states will be developed. 
+The JMX statistics infrastructure will be used to collect the system-related run-time statistics and user-related metrics in the system. Some of the interested system-related statistics are given below.
+
+1. CPU utilization.
+2. Memory utilization.
+3. Network utilization. 
+4. Disk utilization.
+5. Network connections.
+
+An example MBean to represent systems statistics related to memory consumption is given below. 
 
 ```Java
 public interface SystemStatisticsMBean {
@@ -131,18 +139,15 @@ public class SystemStatistics implements SystemStatisticsMBean {
 The above statistics can be seen from the JConsole as follows. 
 ![](https://raw.github.com/danrk/misc/master/jconsole-s.png)
 
-Since JobManager resides within the same Java process as the JMX service these MBeans will use the mentioned ‘MBeanRegistrar’ API (MBeanRegistrar#registerMBean(Object mBeanInstance, String id)
-) to persist the MBeans into the JMX service. Initially following statistics of JobManager is expected to expose (basically performance metrics). 
+In order to monitor the above system related parameters I am proposing to use a combination of a platform MBeans([http://docs.oracle.com/javase/7/docs/technotes/guides/management/overview.html](http://docs.oracle.com/javase/7/docs/technotes/guides/management/overview.html)) and a JNI library. The JNI library  I am proposing is SIGAR,(https://support.hyperic.com/display/SIGAR/Home) a Apache 2.0, well-maintained(https://github.com/hyperic/sigar) JNI library which is used by some other popular open source projects as well.In order maintain/distribute the JNI library with Stratosphere, we can compile the shared library (or dll) of JNI library for popular platforms(Linux, MacOSX) + Java API jar and have it inside stratosphere-dist/src/main/stratosphere-bin/bin/native(in the main source tree) and just bundle that into the distribution at compile time. Due to some reason if the JNI library is not available the metrics that depends on this library will be turned off(with a info level log for information). I am planning to discuss other options with Stratosphere community and pick the best option. The others statistics(such as active thread count) will be implemented into the application logic itself.Since JobManager resides within the same Java process as the JMX service these MBeans will use the mentioned ‘MBeanRegistrar’ API (MBeanRegistrar#registerMBean(Object mBeanInstance, String id)) to persist the MBeans into the JMX service. 
+
+In order to expose the JobManager’s internal states via JMX those statistics first need express using MBeans. Similar MBeans representing the JobManager’s internal states will be developed. Following are some of the example statistics of JobManager that are expected to expose (basically performance metrics). 
 
 1. Execution graph.
 2. CPU utilization.
-3. Memory/Network/Disk utilization.
-4. Active Thread count. 
-5. Network connections.
-6. States of the states of the distributed tasks (running, starting, finished, failed )
+3. Active Thread count. 
+4. States of the states of the distributed tasks (running, starting, finished, failed )
 
-In order to monitor the above system related parameters I am proposing to use a combination of a platform MBeans([http://docs.oracle.com/javase/7/docs/technotes/guides/management/overview.html](http://docs.oracle.com/javase/7/docs/technotes/guides/management/overview.html)) and a JNI library. The JNI library  I am proposing is SIGAR,(https://support.hyperic.com/display/SIGAR/Home) a Apache 2.0, well-maintained(https://github.com/hyperic/sigar) JNI library which is used by some other popular open source projects as well.In order maintain/distribute the JNI library with Stratosphere, we can compile the shared library (or dll) of JNI library for popular platforms(Linux, MacOSX) + Java API jar and have it inside stratosphere-dist/src/main/stratosphere-bin/bin/native(in the main source tree) and just bundle that into the distribution at compile time. I am planning to discuss other options with Stratosphere community and pick the best option. The others statistics(such as active thread count) will be implemented into the application logic itself.
- 
 Another key point of these MBeans is their ability to accumulate statistics over a time. This feature will collect statistics similar to below ([https://github.com/stratosphere/stratosphere/issues/456](https://github.com/stratosphere/stratosphere/issues/456)) over a period of time. Again MBeans will be produced which will accumulate statistics over time and they will be used to persist the accumulated statistics  in the JMX service.  
 
 1. total number of input / output records per operator
@@ -154,9 +159,10 @@ Another key point of these MBeans is their ability to accumulate statistics over
 
 _Note:I will work with the Stratosphere community to decide the other additional statistics that need to expose from each components. Above are the initial set of statistics._
 
+
 **Implement the JMX service client, MBeans and collectors in TaskManager**
 
-One another major component that’s interested in exposing statistics is the TaskManager component. Similar to exposing JobManagers statistics using MBeans, MBeans related to local performance metrics of TaskManager will be developed. Note that some time it’s possible that TaskManager runs on a separate JVM process than the JobManager. In order to send the collected statistics a client for the JMX service will be developed and the responsibility of this client is to send the collected statistics (MBeans) to the central JMX service. This client is denoted as “JMX service client” in the architecture diagram above. Once the MBeans collected the statistics MBeans collectors in TaskMaanger will forward them to the JMX service using the JMX service client. There will be a configuration to turn off these statistics collectors at the TaskManager level. Where necessary these MBeans will be developed to denote aggregated statistics (for example the CPU utilization of all cluster nodes combined).  Initially following statistics of TaskManager is expected to expose and those will be extended incrementally to expose the other statistics.
+One another major component that’s interested in exposing statistics is the TaskManager component. Similar to exposing JobManagers statistics using MBeans, MBeans related to local performance metrics of TaskManager will be developed. Note that some time it’s possible that TaskManager runs on a separate JVM process than the JobManager. In order to send the collected statistics a client for the JMX service will be developed and the responsibility of this client is to send the collected statistics (MBeans) to the central JMX service. This client is denoted as “JMX service client” in the architecture diagram above. Once the MBeans collected the statistics MBeans collectors in TaskMaanger will forward them to the JMX service using the JMX service client. There will be a configuration to turn off these statistics collectors at the TaskManager level(see the last paragraph in this section). Where necessary these MBeans will be developed to denote aggregated statistics (for example the CPU utilization of all cluster nodes combined).  Following are some example statistics of TaskManager that are expected to expose and those will be extended incrementally to expose the other statistics.
  
 1. Task execution state
 2. Task submission results
@@ -184,6 +190,8 @@ Catch(Exception e) {
 ```
 _Note:I will work with the Stratosphere community to decide the other additional statistics that need to expose from each components. Above are the initial set of statistics._
 
+The whole statistics collection infrastructure will operate under three monitoring stages. That's No Monitoring, Standard Monitoring, Full Monitoring in order to reduce the affect of monitoring on the system performance. In order to achieve this the statistics collectors(both in JobManager and TaskManager) will be designed to operate in three states; no-monitoring, standard-monitoring and full-monitoring. User will be given the configuration option to configure each statistics collector in each component to configure under these states. At the system start up statistics collector infrastructure will initialize each of the collectors based on the configurations. By default no-monitoring will be assumed.  
+
 **Improving the web-component to visualize the new statistics collected from JMX**
 
 In this step the existing web-component will be extended to visualize the newly exposed statistics in JobManager and Task Managers or other interested components. For example in order to display the new JobManager statitics I am going to extend the file startso-runtime/resources/web-docs-infoeserver/index.html. There will be another table for JobManager statistics (under JobManager left hand tab) and a separate tab for TaskManager similar to JobManager. When user clicks the TaskManager tab,  that page will appear with TaskManager stats. The web-component will consume the Java API of JMX service to access the statistics. This Java API will be developed in #1. This work will be done using Bootstrap, Javascript and HTML. I am planning to improve the web interface iteratively based on the community inputs.
@@ -203,11 +211,11 @@ This section will implement a generic REST API to access the JMX service in orde
 
 **19 May - 9 June**
 * (Required) Finish implementing the JMX service(sub-task #1), JUnit test cases.
-* (Required) Implement JMX MBeans for JobManager statistics(sub-task #2) and JUnit test cases.
+* (Required) Implement JMX MBeans and MBeans collectors for JobManager statistics(sub-task #2), and JUnit test cases.
 
 **9 June - 27 June(Midterm)** 
 * (Required) Finish implementing the JMX service client, JUnit test cases (sub-task #3). 
-* (Required) MBeans and MBeans collectors in TaskManager(sub-task #3) and JUnit test cases.
+* (Required) MBeans and MBeans collectors in TaskManager(sub-task #3), and JUnit test cases.
 
 **27 June - 17 July** 
 * (Required) Implement the web-component(sub-task #4)
