@@ -81,29 +81,56 @@ In order to expose the JobManager’s internal states via JMX those statistics f
 
 ```Java
 public interface SystemStatisticsMBean {
-    public Map<String, String> getOSStatistics();
+
+    public String getJavaVersion();
+    public String getOSName();
+    public String getOSVersion();
+    public long getFreeMemory();
+    public long getMaxMemory();
+    public long getTotalMemory();
+
 }
+
 
 public class SystemStatistics implements SystemStatisticsMBean {
 
     @Override
-    public Map<String, String> getOSStatistics() {
-       
-        Map<String, String> result = new LinkedHashMap<>();
+    public String getJavaVersion() {
+        return System.getProperty("java.version");
+    }
 
-        result.put("java version", System.getProperty("java.version"));
-        result.put("java vendor", System.getProperty("java.vendor"));
-        result.put("operating system", System.getProperty("os.name")+"("+
-System.getProperty("os.version") + ")");
+    @Override
+    public String getOSName() {
+        return System.getProperty("os.name");
+    }
 
+    @Override
+    public String getOSVersion() {
+        return System.getProperty("os.version");
+    }
+
+    @Override
+    public long getFreeMemory() {
         Runtime rt = Runtime.getRuntime();
-        result.put("free memory", "" + rt.freeMemory() / (1024 * 1024) + "MB");
-        result.put("total memory", "" + rt.totalMemory() / (1024 * 1024) + "MB");
-        result.put("max memory", "" + rt.maxMemory() / (1024 * 1024) + "MB");
-        return result;
+        return rt.freeMemory() / (1024 * 1024);
+    }
+
+    @Override
+    public long getMaxMemory() {
+        Runtime rt = Runtime.getRuntime();
+        return rt.maxMemory() / (1024 * 1024);
+    }
+
+    @Override
+    public long getTotalMemory() {
+        Runtime rt = Runtime.getRuntime();
+        return rt.totalMemory() / (1024 * 1024);
     }
 }
 ```
+The above statistics can be seen from the JConsole as follows. 
+![](https://raw.github.com/danrk/misc/master/jconsole-s.png)
+
 Since JobManager resides within the same Java process as the JMX service these MBeans will use the mentioned ‘MBeanRegistrar’ API (MBeanRegistrar#registerMBean(Object mBeanInstance, String id)
 ) to persist the MBeans into the JMX service. Initially following statistics of JobManager is expected to expose (basically performance metrics). 
 
