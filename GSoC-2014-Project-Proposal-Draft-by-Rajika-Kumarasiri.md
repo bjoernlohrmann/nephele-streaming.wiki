@@ -157,6 +157,8 @@ Another key point of these MBeans is their ability to accumulate statistics over
 5. histogram of time spend in UDF calls
 6. number of local and remote bytes read (not via accumulators)
 
+Stratosphere already have implemented the accumulators(in stratosphere-core\src\main\java\eu\stratosphere\api\common\accumulators) in order to collect some statistics and these accumulators will be used to produce the user-related metrics. So above statistics list will be collected via accumulators. Currently couple of statistics are collected in JobClient in Stratosphere run-time after the job completion and this has to be extended to support the above list and any other interested statistics.    
+
 A possible library that can be used for this project is http://metrics.codahale.com/getting-started/ and I will be doing more investigation into that and the possibility of using/re-using this for this project.
 
 _Note:I will work with the Stratosphere community to decide the other additional statistics that need to expose from each components. Above are the initial set of statistics._
@@ -166,11 +168,13 @@ _Note:I will work with the Stratosphere community to decide the other additional
 
 One another major component that’s interested in exposing statistics is the TaskManager component. Similar to exposing JobManagers statistics using MBeans, MBeans related to local performance metrics of TaskManager will be developed. Note that some time it’s possible that TaskManager runs on a separate JVM process than the JobManager. In order to send the collected statistics a client for the JMX service will be developed and the responsibility of this client is to send the collected statistics (MBeans) to the central JMX service. This client is denoted as “JMX service client” in the architecture diagram above. Once the MBeans collected the statistics MBeans collectors in TaskMaanger will forward them to the JMX service using the JMX service client. There will be a configuration to turn off these statistics collectors at the TaskManager level(see the last paragraph in this section). Where necessary these MBeans will be developed to denote aggregated statistics (for example the CPU utilization of all cluster nodes combined).  Following are some example statistics of TaskManager that are expected to expose and those will be extended incrementally to expose the other statistics.
  
-1. Task execution state
-2. Task submission results
+1. Task execution state.
+2. Task submission results.
 3. Number of input/output records of an operator.
 4. Various TaskManage runtime information.
 5. Other runtime information of task execution.
+
+#1 and #2 are already being sent to JobManager. And those statistics will be collected in JobManager. 
 
 A code fragment which shows how the JMX service client will be implemented is given below. 
 
