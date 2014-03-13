@@ -174,7 +174,7 @@ One another major component that’s interested in exposing statistics is the Ta
 4. Various TaskManage runtime information.
 5. Other runtime information of task execution.
 
-#1 and #2 are already being sent to JobManager. And those statistics will be collected in JobManager. 
+First and the second item from the above list are already being sent to JobManager. And those statistics will be collected in JobManager. 
 
 A code fragment which shows how the JMX service client will be implemented is given below. 
 
