@@ -157,6 +157,8 @@ Another key point of these MBeans is their ability to accumulate statistics over
 5. histogram of time spend in UDF calls
 6. number of local and remote bytes read (not via accumulators)
 
+A possible library that can be used for this project is http://metrics.codahale.com/getting-started/ and I will be doing more investigation into that and the possibility of using/re-using this for this project.
+
 _Note:I will work with the Stratosphere community to decide the other additional statistics that need to expose from each components. Above are the initial set of statistics._
 
 
