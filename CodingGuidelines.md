@@ -1,5 +1,3 @@
-# General Coding Guidelines for Stratosphere Developers
-
 This is a first version of coding and style guidelines that we follow in the Stratosphere project.
 
 ## Guidelines for Pull Requests / Patches
