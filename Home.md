@@ -1,7 +1,10 @@
 # Welcome to Stratosphere's Wiki
 
-Here you will find developed-specific information. 
 
-Here is the [list of all pages](https://github.com/stratosphere/stratosphere/wiki/_pages) in this WIki
+#### General documentation about Stratosphere is on the project's homepage ([http://stratosphere.eu/docs/](http://stratosphere.eu/docs/)). This Wiki contains development related information. 
 
-In case you are searching for the documentation of the Stratosphere project, you can find it [here](http://stratosphere.eu/docs/). 
+
+--- 
+  - Here are our [coding guidelines](CodingGuidelines).
+  - Here is a list of [developer starter tasks](Starter-Jobs), which are useful to get into the development.
+  - Here is the [list of all pages](_pages) in this Wiki
