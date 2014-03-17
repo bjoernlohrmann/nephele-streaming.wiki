@@ -6,14 +6,16 @@
 
 **Synopsis**
 
-I would really like to participate in the Google Summer of Code 2014 by taking part of a project in the open-source project of Stratosphere. "Stratosphere is the next generation Big Data Analytics Platform. This platform combines the strengths of MapReduce/Hadoop with powerful programming abstractions in Java and Scala and high preformance runtime."[1] Right now Stratosphere can indeed combine the strengths of Hadoop MapReduce but not of all its versions, it can't be run on Hadoop MapReduce v1. So I propose for my project to consist in making Stratosphere able to be run on MapReduce v1 clusters.
+I would really like to participate in the Google Summer of Code 2014 by taking part of a project in the open-source project of Stratosphere. "Stratosphere is the next generation Big Data Analytics Platform. This platform combines the strengths of MapReduce/Hadoop with powerful programming abstractions in Java and Scala and high preformance runtime."[1] Even though you can run Stratosphere in all Hadoop versions, its not so easy for some of them. This is the case for the v1 in which a user with a Hadoop MapReduce v1 cluster wanting to run Stratosphere on his cluster would have to manually setup Stratosphere in his cluster. In order to avoid that I present a project that aims to make Stratosphere runnable in a Hadoop MapReduce v1 cluster without having to make a distributed setup.
 
-This would be done following the same approach as followed by Spark in their SIMR (Spark In MapReduce[2]). 
-Based in their approach I would propose a system that would consist of only mappers that once in their respective nodes would get the Stratosphere job to execute. Once each machine would be ready, a leader would be selected using HDFS. Once the job is done the machines would need to be able to be shut down by the leader.
+The approach I'm suggesting is the following: Stratosphere in MapReduce would be launched with the Stratosphere job to be done. This would be sent to the cluster, and once the master node is chosen the job would get shipped to it...
+
+A similar approach has already been done by Spark in their SIMR (Spark in MapReduce[2]).
+Their approach consists in executing SIMR in the Hadoop cluster with the Spark job as parameter. Then this job is shipped to the nodes which once have the dependences and the job ready to be executed, elect a leader via HDFS as the Spark driver and the job driver is executed. Once the job is finished the SIMR scheduler can shut down all the executors.
+
 
 **How would the community benefit from this?**
 
-With this, Stratosphere would fully support Hadoop MapReduce, in all its versions, this would allow the user community of this platform to not be forced to change their system in order to run Stratosphere in their cluster.
 
 **About me**
 
