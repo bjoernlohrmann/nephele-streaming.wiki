@@ -81,6 +81,7 @@ I am a graduate student in Computer Science at University of Missouri-Columbia, 
 My weakness is that I don’t have experience with big data, Hadoop and Stratosphere. But I have been learning a lot since I get in involve in Stratosphere.
 
 **My involvement with Stratosphere**
+
 I have involved in some discussion and fixing issues:
 
 https://github.com/stratosphere/stratosphere/issues/518
