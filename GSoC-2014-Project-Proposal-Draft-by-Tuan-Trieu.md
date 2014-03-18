@@ -23,34 +23,34 @@ Streaming K-means is a popular and widely used algorithm to do clustering online
 
 **The goals of project:**
 
-* 	1. A complete implementation of Streaming K-means that the code is well documented and tested.
-* 	The implementation also offers one additional feature is suggesting outliers to users
+* 	A complete implementation of Streaming K-means that the code is well documented and tested.
+ 	The implementation also offers one additional feature is suggesting outliers to users
 
-*  	2. A documentation defines input format and output format
+*  	A documentation defines input format and output format
 
-*  	3. One or two concrete examples
+*  	One or two concrete examples
 
-*  	4. A performance comparison to Mahout’s implementation
+*  	A performance comparison to Mahout’s implementation
 
 **Technical details:**
 The implementation will base on this paper:
 http://papers.nips.cc/paper/3812-streaming-k-means-approximation.pdf
 
-   1. Divide and conquer strategy
+   * Divide and conquer strategy
 ![](https://github.com/tuantrieu/MISC/blob/master/Untitled.png)
 
-   2. K-means#
+   * K-means#
 This algorithm is different from the original K-means in seeding phase. There are k steps in the seeding phase. At step 1, log(k) * 3 points are picked randomly. Then each step chooses log(k) *3 centers independently by picking a point with probability proportional to the distance of the point from its nearest previously chosen centers.
 
-   3. K-means++
+   * K-means++
 K-means++ is also similar to K-means#. The seeding phase also has k step. The first step picks a point randomly. Then, at step i, a center is chosen by picking a point with probability proportional to the distance of the point from its nearest (i-1) previously chosen centers.
 
-   4. Input dataset: UCI Machine Learning Repository
+   * Input datasets: UCI Machine Learning Repository
 https://archive.ics.uci.edu/ml/datasets.html
 
 **Timeline**
 
-  **Up until 19 May**
+  *Up until 19 May**
      1. Understanding Stratosphere’ programming model 
      2. Coding some small examples
      3. Checking out Mahout’s Streaming K-means implementation
