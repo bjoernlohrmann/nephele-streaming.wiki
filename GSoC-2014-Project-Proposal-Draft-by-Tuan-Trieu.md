@@ -42,10 +42,12 @@ http://papers.nips.cc/paper/3812-streaming-k-means-approximation.pdf
 ![](https://github.com/tuantrieu/MISC/blob/master/Untitled.png?raw=true)
 
 
-   * K-means#
+   * K-means#:
+
 This algorithm is different from the original K-means in seeding phase. There are k steps in the seeding phase. At step 1, log(k) * 3 points are picked randomly. Then each step chooses log(k) *3 centers independently by picking a point with probability proportional to the distance of the point from its nearest previously chosen centers.
 
-   * K-means++
+   * K-means++:
+
 K-means++ is also similar to K-means#. The seeding phase also has k step. The first step picks a point randomly. Then, at step i, a center is chosen by picking a point with probability proportional to the distance of the point from its nearest (i-1) previously chosen centers.
 
    * Input datasets: UCI Machine Learning Repository
