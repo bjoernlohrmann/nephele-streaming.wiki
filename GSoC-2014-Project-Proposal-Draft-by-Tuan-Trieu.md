@@ -80,7 +80,7 @@ https://archive.ics.uci.edu/ml/datasets.html
 
 I am a graduate student in Computer Science at University of Missouri-Columbia, USA. I have taken graduate level courses in algorithms, machine learning and optimization and I believe that my knowledge is sufficient to implement machine learning/data mining algorithms well. I am also a certified Java Programmer SE 6 with 3 years of Java coding at a software development company after getting my bachelor degree. 
 
-My weakness is that I don’t have experience with big data, Hadoop and Stratosphere. But I have been learning a lot since I get in involve in Stratosphere.
+My weakness is that I don’t have experience with big data, Hadoop and Stratosphere. But I have been learning a lot since I get involved in Stratosphere.
 
 **My involvement with Stratosphere**
 
