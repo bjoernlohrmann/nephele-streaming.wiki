@@ -49,7 +49,7 @@ K-means++ is also similar to K-means#. The seeding phase also has k step. The fi
    * Input datasets: UCI Machine Learning Repository
 https://archive.ics.uci.edu/ml/datasets.html
 
-**Timeline**
+**Deliverables**
 
 *   Up until 19 May
 
