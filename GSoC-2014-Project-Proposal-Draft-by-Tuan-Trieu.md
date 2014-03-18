@@ -2,11 +2,15 @@
 Implementing Streaming K-means algorithm for Stratosphere
 
 **Contact**
+
 Name: Tuan Trieu
+
 Email: tuanta.ict@gmail.com
+
 Github: tuantrieu (https://github.com/tuantrieu)
 
 **Motivation**
+
 Stratosphere is a platform for big data analytics. Building a library of algorithms or a tool for big data analytics would certainly make Stratosphere more popular and have larger impact.
 
 I would like to implement Stream K-means algorithm as one of the first algorithms for the library during this summer. This is a starting point for me to learn about Stratosphere, after that I will implement more algorithms for big data analytics to complete this library.
@@ -14,18 +18,19 @@ I would like to implement Stream K-means algorithm as one of the first algorithm
 I plan to make a career in machine learning, big data analytics, so that I consider this a very good chance for me to learn big data and deepen my knowledge in machine learning.
 
 **Why is Streaming K-means?**
+
 Streaming K-means is a popular and widely used algorithm to do clustering online or very large datasets. This algorithm is suitable for Stratosphere as its main operators are map and reduce.
 
 **The goals of project:**
 
-	1. A complete implementation of Streaming K-means that the code is well documented and tested.
-	The implementation also offers one additional feature is suggesting outliers to users
+* 	1. A complete implementation of Streaming K-means that the code is well documented and tested.
+* 	The implementation also offers one additional feature is suggesting outliers to users
 
- 	2. A documentation defines input format and output format
+*  	2. A documentation defines input format and output format
 
- 	3. One or two concrete examples
+*  	3. One or two concrete examples
 
- 	4. A performance comparison to Mahout’s implementation
+*  	4. A performance comparison to Mahout’s implementation
 
 **Technical details:**
 The implementation will base on this paper:
