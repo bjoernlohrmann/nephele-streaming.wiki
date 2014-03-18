@@ -38,6 +38,7 @@ The implementation will base on this paper:
 http://papers.nips.cc/paper/3812-streaming-k-means-approximation.pdf
 
    * Divide and conquer strategy
+
 ![](https://github.com/tuantrieu/MISC/blob/master/Untitled.png?raw=true)
 
 
