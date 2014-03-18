@@ -33,6 +33,7 @@ Streaming K-means is a popular and widely used algorithm to do clustering online
 *  	A performance comparison to Mahout’s implementation
 
 **Technical details:**
+
 The implementation will base on this paper:
 http://papers.nips.cc/paper/3812-streaming-k-means-approximation.pdf
 
@@ -50,20 +51,26 @@ https://archive.ics.uci.edu/ml/datasets.html
 
 **Timeline**
 
-  *Up until 19 May**
-     1. Understanding Stratosphere’ programming model 
-     2. Coding some small examples
-     3. Checking out Mahout’s Streaming K-means implementation
+*   Up until 19 May
 
- **19 May – 23 June**
-     - Finishing coding Streaming K-means
-  **23 June – 7 July**
-     - Running thorough tests and fixing bugs
-  **7 July – 28 July**
-     - Writing documentations and concrete examples
+      1. Understanding Stratosphere’ programming model 
 
-  **28 July – 18 August**
-     - Comparing performance to Mahout’s implementation
+      2. Coding some small examples
+
+      3. Checking out Mahout’s Streaming K-means implementation
+
+
+*  19 May – 23 June
+      - Finishing coding Streaming K-means
+
+*   23 June – 7 July
+      - Running thorough tests and fixing bugs
+
+*   7 July – 28 July
+      - Writing documentations and concrete examples
+
+*   28 July – 18 August
+      - Comparing performance to Mahout’s implementation
 
 **Background**
 
