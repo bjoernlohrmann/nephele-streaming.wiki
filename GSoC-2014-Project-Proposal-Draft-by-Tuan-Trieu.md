@@ -40,6 +40,7 @@ http://papers.nips.cc/paper/3812-streaming-k-means-approximation.pdf
    * Divide and conquer strategy
 ![](https://github.com/tuantrieu/MISC/blob/master/Untitled.png?raw=true)
 
+
    * K-means#
 This algorithm is different from the original K-means in seeding phase. There are k steps in the seeding phase. At step 1, log(k) * 3 points are picked randomly. Then each step chooses log(k) *3 centers independently by picking a point with probability proportional to the distance of the point from its nearest previously chosen centers.
 
