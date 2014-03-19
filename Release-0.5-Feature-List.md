@@ -16,6 +16,7 @@ List of features that have been added to the 0.5-SNAPSHOT version, or that are p
   - Java 8 compatibility
   - Streaming Deadlock detection and resolution in the data flow compiler
   - Many stability fixes 
+  - Configurable output write modes (overwrite vs. no_overwrite)
 
 
 ## Pending Features
