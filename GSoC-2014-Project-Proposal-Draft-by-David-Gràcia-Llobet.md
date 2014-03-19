@@ -15,9 +15,9 @@ Once the execution is done Stratosphere in MapReduce would send the JobManager a
 A similar approach has already been done by Spark in their SIMR (Spark in MapReduce[2]).
 Their approach consists in executing SIMR in the Hadoop cluster with the Spark job as parameter. Then this job is shipped to the nodes which once have the dependences and the job ready to be executed, elect a leader via HDFS as the Spark driver and the job driver is executed. Once the job is finished the SIMR scheduler can shut down all the executors.
 
-
 **How would the community benefit from this?**
 
+The benefits from this project would be for those users that have a Hadoop MapReduce v1 cluster already running and that want to use Stratosphere without having to configure his cluster.
 
 **About me**
 
@@ -30,21 +30,26 @@ My Java experience consists of my degree as it was the most used programming lan
 
 *Until the 19th May*
 
-Understand the Stratosphere project internals.
-
-Understand the SIMR project internals and relate it to the Stratosphere project.
+* Understand the Stratosphere system, focusing on the system architecture that will have to be moved to the cluster. (Required)
+* Understand the SIMR system focusing on what can be applied to this project. This will include not only SIMR's code but also looking at its issues on github in order to learn as much as possible from the problems they had too. (Required)
+* Refresh Hadoop MapReduce v1 knowledge. (Required)
 
 *19 May - 27 June (Midterm)*
 
-Work on the implementation of Stratosphere in MapReduce v1 based on the knowledge adquired from the previous phase.
+* Implement the Stratosphere in MapReduce launcher. (Required)
+* Implement the initial Mapper job that would be sent to the cluster. (Required)
+* Implement the communication between the master and the workers. (Required)
 
 *27 June - 11 August*
 
-Fully testing the project, making sure there is no problem with the final implementation.
+* Implement the shipping of the Stratosphere Job to be executed on the cluster. (Required)
+* Refine the system: finishing open tasks from previous deliverables, implementing the shutting-down of the system, etc. (Required)
+* Fully testing the system as a whole. (Required)
 
 *11 August - 18 August*
 
-Work on the code documentation and making sure everything is clear in case future work would be necessary.
+* Complete the code's documentation that has been done during the project, making sure everything is fully clear in case future work would be needed. (Required)
+* Add more tests. (Optional)
 
 **References**
 * [1] Stratosphere website: http://stratosphere.eu/
