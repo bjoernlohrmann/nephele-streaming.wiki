@@ -51,6 +51,10 @@ My Java experience consists of my degree as it was the most used programming lan
 * Complete the code's documentation that has been done during the project, making sure everything is fully clear in case future work would be needed. (Required)
 * Add more tests. (Optional)
 
+*Acknowledgements*
+
+This proposal has been possible thanks to the helpful help from the Stratosphere developers that have had a lot of patience with me. The discussion about my proposal and contribution can be found here: https://groups.google.com/forum/#!topic/stratosphere-dev/CVkUWLbxREQ
+
 **References**
 * [1] Stratosphere website: http://stratosphere.eu/
 * [2] SIMR website: http://databricks.github.io/simr/
