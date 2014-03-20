@@ -55,13 +55,15 @@ I am Mohit Daga, final year UG student. I work at Xerox Research Center India (X
 |-
 |'''IRC(nick)'''||zero_level
 |-
+|'''Github'''||zerolevel
+|-
 |'''Time Zone'''||UTC +0530
 |}
 
 =Github Contributions=
-Add Rat Plugin for Maven. [6]
+Added Rat Plugin for Maven. [6]
 
-Add Schema Support for Avro Data sources. (Yet to be completed) Initial pull requests submitted. [7]
+Added Schema Support for Avro Data sources. (Yet to be completed) Initial pull requests submitted. [7]
 
 =References=
 [1] SQL Architecture https://github.com/stratosphere/stratosphere-sql/wiki/Architecture-Sketch
