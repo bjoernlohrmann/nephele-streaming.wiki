@@ -26,7 +26,7 @@ Support for the different files like ORC, RCFile and Parquet have been included 
 =Time Line=
 ==Pre-Coding Period (Before 19th May)==
 *[Required] Compete Avro Data Sources
-*[Rewired] Understand the Stratosphere System and its APIs
+*[Required] Understand the Stratosphere System and its APIs
 *[Required] Understand Optiq, HCatalog APIs
 *[Required] Understand ORC File and Parquet storage and write stubs to read them.
 *[Required] Write few test codes in a private repo. to showcase understanding.
@@ -51,7 +51,7 @@ I am Mohit Daga, final year UG student. I work at Xerox Research Center India (X
 |-
 |'''Name''' || Mohit Daga
 |-
-|'''Email Address'''||[mailto:mohit.daga@ieee.org mohit.daga@ieee.org]
+|'''Email Address'''||mohit.daga@ieee.org
 |-
 |'''IRC(nick)'''||zero_level
 |-
