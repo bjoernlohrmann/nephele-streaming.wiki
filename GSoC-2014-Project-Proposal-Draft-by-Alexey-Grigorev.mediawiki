@@ -1,0 +1,102 @@
+= Machine Learning Algorithms =
+
+* by Alexey Grigorev
+* email: alexey.grigorev@ulb.ac.be
+* github: alexeygrigorev
+
+
+== Summary ==
+* Participation in GSoG 2014
+* The topic: '''Implement one or multiple machine learning algorithms for Stratosphere'''
+* The following algorithms are considered: Linear and Logistic Regression, Neural Networks
+
+
+== About me ==
+* Master Student at the [http://it4bi.univ-tours.fr/ IT4BI program] who is going to study at the TUB next semester
+* 3+ years of commercial Java experience 
+* Love Open Source
+* Open source experience at [http://jtalks.org JTalks.org] 
+
+I'm interested in:
+* Machine Learning and Data Mining 
+* Big Data 
+* Doing a PhD in these areas upon graduation 
+
+Why I'm interested in getting involved:
+* Want to get my first experience in Big Data processing 
+* Eager to strengthen my knowledge in Machine Learning 
+* Want to participate in an open source project 
+* It's a good way of spending this summer
+
+Other useful stuff:
+* My CV: https://dl.dropboxusercontent.com/s/0hhox7pw3eurhdx/Grigorev-CV-gsoc.pdf
+
+
+== Machine Learning Algorithms ==
+I want to implement the following algorithms 
+* Linear Regression
+* Logistic Regression
+* Backpropagation for Neural Networks
+* All with regularization and normalization 
+* Ensemble Learning algorithms
+** Ada Boosting
+* Plus calculation of error metrics:
+** Accuracy/Misclassification errors
+** Precision, Recall, F1-score
+
+The framework:
+* The idea is to create a framework flexible enough to express fixed-point algorithms
+* With the building blocks coming from the PACT Model
+* Should easily allow to add compensation functions in the future
+
+The sources of inspiration 
+* [http://stratosphere.eu/assets/papers/optimistic.pdf All Roads Lead to Rome]
+* [http://stratosphere.eu/assets/papers/ComparingMapReduceAndPACTs_11.pdf PACT model]
+* [http://ir.pku.edu.cn/bitstream/211010/8898/1/MapReduce-based_Backpropagation_Neural_Network_over_large_scale_mobile_data.pdf MapReduce-based backpropagation neural network over large scale mobile data]
+* [https://mahout.apache.org/ Apache Mahout] (no Neural Networks implmeneted unfortunately) 
+* [http://www.heatonresearch.com/encog Encog] a Java library for Neural Networks for single-core learning 
+* Other ML libraries that could be helpful
+** [http://spark.apache.org/mllib/ MLlib] and [http://madlib.net/ MADLib] for large scale 
+** [http://www.cs.waikato.ac.nz/ml/weka/ Weka] for small scale 
+
+== Road map ==
+=== now - 18 May ===
+* play with Stratosphere 
+* fix some open issue not related to this proposal
+* look into Mahout and Encog code
+* read papers on ML algorithms translated into the MR paradigm
+
+=== 19 May - 27 June ===
+* week 1: implement feature normalization and linear regression
+* week 2: implement logistic regression 
+* week 3: generalize the implementations and form a framework
+* week 4: the metrics: accuracy, precision, recall, F1-score 
+* week 5: buffer for catching up, start documentation if all done 
+* week 6: documentation and paperwork
+
+=== 28 June - 10 August ===
+* weeks 1, 2, 3: neural networks (forward propagation and backpropagation)
+* weeks 4 and 5: ada boosting
+* weeks 6 and 7: catching up, documentation
+
+=== 11 August - 18 August ===
+* documentation
+* paperwork 
+
+
+== Q&A ==
+* Q: Where are the tests in your road map?!!!11
+* A: Everywhere, the code must be unit tested, integration tested, etc
+
+* Q: You're going to spend 90 hours a week on the project, aren't you?
+* A: Nope, I plan to devote up to 30 hours per week
+
+
+* Q: Do you think you'd like to continue working with Stratosphere after GSoC finishes? 
+* A: Yep, as a future TUB student 
+
+
+== Acknowledgments ==
+* My mom and dad for bringing me up
+* The stratospherers that helped me on the mailing list
+* An anonymous person who wishes to remain anonymous
