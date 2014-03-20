@@ -49,6 +49,13 @@ The framework:
 * With the building blocks coming from the PACT Model
 * Should easily allow to add compensation functions in the future
 
+Motivation
+* Neural Network backpropagation algorithm for learning can scale to handle huge amounts of data
+* For some tasks (like image recognition) Neural Networks can do better than other classifiers because of their multi-layer nature
+* We will be studying Neural Networks in details in our Data Mining course
+* Adaboosting is used to improve the precision of neural networks (and other classifiers), especially when dealing with noisy datasets 
+
+
 The sources of inspiration 
 * [http://stratosphere.eu/assets/papers/optimistic.pdf All Roads Lead to Rome]
 * [http://stratosphere.eu/assets/papers/ComparingMapReduceAndPACTs_11.pdf PACT model]
@@ -88,12 +95,15 @@ The sources of inspiration
 * Q: Where are the tests in your road map?!!!11
 * A: Everywhere, the code must be unit tested, integration tested, etc
 
+
 * Q: You're going to spend 90 hours a week on the project, aren't you?
-* A: Nope, I plan to devote up to 30 hours per week
+* A: Nope, I plan to devote 25-30 hours per week
 
 
 * Q: Do you think you'd like to continue working with Stratosphere after GSoC finishes? 
 * A: Yep, as a future TUB student 
+
+
 
 
 == Acknowledgments ==
