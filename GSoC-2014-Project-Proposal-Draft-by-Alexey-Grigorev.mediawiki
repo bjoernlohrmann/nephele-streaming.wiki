@@ -101,7 +101,7 @@ The sources of inspiration
 
 
 * Q: You're going to spend 90 hours a week on the project, aren't you?
-* A: Nope, I plan to devote 25-30 hours per week
+* A: Nope, I plan to devote 25-35 hours per week, 30h a week on average
 
 
 * Q: Do you think you'd like to continue working with Stratosphere after GSoC finishes? 
