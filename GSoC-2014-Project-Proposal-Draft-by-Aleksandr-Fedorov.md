@@ -51,7 +51,7 @@ Write documentation on code, create more tests for feature using and improoving 
 
 # Acknowledgement
 
-Mailing list is here: [https://groups.google.com/forum/#!topic/stratosphere-dev/qYvJRSoMYWQ](https://groups.google.com/forum/#!topic/stratosphere-dev/qYvJRSoMYWQ)
+Mailing list is here: [https://groups.google.com/forum/#!topic/stratosphere-dev/tD8pOje3IWg](https://groups.google.com/forum/#!topic/stratosphere-dev/tD8pOje3IWg)
 
 Best regards,
 Aleksandr Fedorov
