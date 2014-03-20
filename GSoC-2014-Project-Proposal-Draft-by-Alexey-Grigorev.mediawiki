@@ -77,7 +77,7 @@ The sources of inspiration
 === 28 June - 10 August ===
 * weeks 1, 2, 3: neural networks (forward propagation and backpropagation)
 * weeks 4 and 5: ada boosting
-* weeks 6 and 7: catching up, documentation
+* week 6: catching up, documentation
 
 === 11 August - 18 August ===
 * documentation
