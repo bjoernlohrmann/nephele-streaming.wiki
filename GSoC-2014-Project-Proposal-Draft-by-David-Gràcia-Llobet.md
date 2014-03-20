@@ -8,9 +8,9 @@
 
 I would really like to participate in the Google Summer of Code 2014 by taking part of a project in the open-source project of Stratosphere. "Stratosphere is the next generation Big Data Analytics Platform. This platform combines the strengths of MapReduce/Hadoop with powerful programming abstractions in Java and Scala and high preformance runtime."[1] Even though you can run Stratosphere in all Hadoop versions, its not so easy for some of them. This is the case for the v1 in which a user with a Hadoop MapReduce v1 cluster wanting to run Stratosphere on his cluster would have to manually setup Stratosphere in his cluster. In order to avoid that I present a project that aims to make Stratosphere runnable in a Hadoop MapReduce v1 cluster without having to make a distributed setup.
 
-The approach I'm suggesting is the following: Stratosphere in MapReduce would be launched with the Stratosphere job to be done. This system would send to Hadoop a map-only MapReduce job that would basically be used to make the mappers try to create a file in HDFS in order to choose which node will host the Stratosphere JobManager, once a JobManager is started the others nodes would start ToskManagers. Once these TaskManagers are running they would need to connect to the JobManager for it to know about them, a possible way to make this connection possible would be having the JobManager share his IP and Port via HDFS (for example, writing it to the file created before).
-Once all this is set up, the Stratosphere job would be submitted to the JobManager for its execution.
-Once the execution is done Stratosphere in MapReduce would send the JobManager a shut-down message that it would spread to the TaskManagers and once those were finished, it would finish himself.
+The approach I'm suggesting is the following: Stratosphere in MapReduce would be launched, this system would send to Hadoop a map-only MapReduce job that would basically be used to make the mappers try to create a file in HDFS in order to choose which node will host the Stratosphere JobManager, once a JobManager is started the others nodes would start ToskManagers. Once these TaskManagers are running they would need to connect to the JobManager for it to know about them, a possible way to make this connection possible would be having the JobManager share his IP and Port via HDFS (for example, writing it to the file created before).
+Once all this is set up, our system would be ready to accept incoming Stratosphere jobs to be executed, this would be done via the Stratosphere in MapReduce launcher.
+Once the execution of a job is done, this would be transmitted to the launcher and therefore the user would be communicated of that. Then the user would be able to send another job or shut down the system.
 
 A similar approach has already been done by Spark in their SIMR (Spark in MapReduce[2]).
 Their approach consists in executing SIMR in the Hadoop cluster with the Spark job as parameter. Then this job is shipped to the nodes which once have the dependences and the job ready to be executed, elect a leader via HDFS as the Spark driver and the job driver is executed. Once the job is finished the SIMR scheduler can shut down all the executors.
@@ -42,7 +42,7 @@ My Java experience consists of my degree as it was the most used programming lan
 
 *27 June - 11 August*
 
-* Implement the shipping of the Stratosphere Job to be executed on the cluster. (Required)
+* Implement the Stratosphere job shipping. (Required)
 * Refine the system: finishing open tasks from previous deliverables, implementing the shutting-down of the system, etc. (Required)
 * Fully testing the system as a whole. (Required)
 
