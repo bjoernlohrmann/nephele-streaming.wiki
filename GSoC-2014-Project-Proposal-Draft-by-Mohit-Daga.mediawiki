@@ -28,20 +28,21 @@ Support for the different files like ORC, RCFile and Parquet have been included 
 *[Reqired] Compete Avro Data Sources
 *[Reqired] Understand the Stratosphere System and its APIs
 *[Reqired] Understand Optiq, HCatalog APIs
-*[Reqired] Understand RC File and Parquet storage and write stubs to read them.
+*[Reqired] Understand ORC File and Parquet storage and write stubs to read them.
 *[Reqired] Write few test codes in a private repo to showcase understanding.
 
 ==19th May to 27th June==
-*[Required] Support RC File, Integrate them with the Stratosphere System.
-*[Required] Support Parquet Files and Integrate them with the Stratosphere System.
-*[Optional] Support Stratosphhere SQL.
-*[Required] Start Preparations for HCatalog.
+*[Required] Add "simple" support for ORC and Parquet (using the Hadoop Wrappers)
+*[Required] Prototype for HCatalog implementation
+*[Reqired] Help on minor tasks on the SQL interface.
+
 ==Mid Term Evaluation==
 
 ==27th June to 11th August==
-*[Required] Write adapter optiq adapter for HCatalog.
-*[Required] Follow the steps given in the Optiq Tutorial at [5] 
-*[Optional] Support Stratosphhere SQL.
+* [Reqired] Finished and working HCatalog support
+* [Reqired] ORC/Parquet support for answering queries from headers Optional:
+* [Reqired] ORC/Parquet "performance" support.
+* [Reqired] Help on minor tasks on the SQL interface.
 
 =About Me=
 I am Mohit Daga, final year UG student. I work at Xerox Research Center India (XRCI) in the Analytics Group (as an Internship Student). Also have participated in GSOC 13 with BRL-CAD.
