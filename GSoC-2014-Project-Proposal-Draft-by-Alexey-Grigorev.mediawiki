@@ -50,10 +50,14 @@ The framework:
 * Should easily allow to add compensation functions in the future
 
 Motivation
-* Neural Network backpropagation algorithm for learning can scale to handle huge amounts of data
-* For some tasks (like image recognition) Neural Networks can do better than other classifiers because of their multi-layer nature
-* We will be studying Neural Networks in details in our Data Mining course
-* Adaboosting is used to improve the precision of neural networks (and other classifiers), especially when dealing with noisy datasets 
+* Neural Networks
+** Backpropagation algorithm for learning can scale to handle huge amounts of data
+** For some tasks (like image recognition) Neural Networks can do better than other classifiers because of their multi-layer nature
+** Naturally support multi-classification (no need to do one-vs-all like for some other ML techniques)
+** We will be studying Neural Networks in details in our Data Mining course
+* Adaboosting 
+** Used to improve the precision of neural networks (and other classifiers), especially when dealing with noisy datasets 
+** Can achieve good results even when underlying classifiers are "weak"
 
 
 The sources of inspiration 
