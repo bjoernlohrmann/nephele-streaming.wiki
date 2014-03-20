@@ -53,7 +53,7 @@ The sources of inspiration
 * [http://stratosphere.eu/assets/papers/optimistic.pdf All Roads Lead to Rome]
 * [http://stratosphere.eu/assets/papers/ComparingMapReduceAndPACTs_11.pdf PACT model]
 * [http://ir.pku.edu.cn/bitstream/211010/8898/1/MapReduce-based_Backpropagation_Neural_Network_over_large_scale_mobile_data.pdf MapReduce-based backpropagation neural network over large scale mobile data]
-* [https://mahout.apache.org/ Apache Mahout] (no Neural Networks implmeneted unfortunately) 
+* [https://mahout.apache.org/ Apache Mahout] (no Neural Networks implemented unfortunately) 
 * [http://www.heatonresearch.com/encog Encog] a Java library for Neural Networks for single-core learning 
 * Other ML libraries that could be helpful
 ** [http://spark.apache.org/mllib/ MLlib] and [http://madlib.net/ MADLib] for large scale 
