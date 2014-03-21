@@ -9,6 +9,7 @@
 * Participation in GSoG 2014
 * The topic: '''Implement one or multiple machine learning algorithms for Stratosphere'''
 * The following algorithms are considered: Linear and Logistic Regression, Neural Networks
+* The main idea is to create a framework that enables to use many ML algorithms interchangeably 
 
 
 == About me ==
@@ -38,7 +39,7 @@ I want to implement the following algorithms
 * Logistic Regression
 * Backpropagation for Neural Networks
 * All with regularization and normalization 
-* Ensemble Learning algorithms
+* Ensemble Learning algorithms (nice to have)
 ** Ada Boosting
 * Plus calculation of error metrics:
 ** Accuracy/Misclassification errors
@@ -47,7 +48,12 @@ I want to implement the following algorithms
 The framework:
 * The idea is to create a framework flexible enough to express fixed-point algorithms
 * With the building blocks coming from the PACT Model
-* Should easily allow to add compensation functions in the future
+* The algorithms should have a common data model (using built-in Stratosphere primitives whenever possible)
+* And the user should be able to change one algorithm to another only by means of configuration, without going into code
+* [[http://habrastorage.org/files/5e2/911/306/5e2911306bc948fbb1a3268624f4f3af.png]]
+* Users should also be able to specify whether they need normalization and regularization 
+* The framework should be flexible to allow supporting compensation functions in the future
+
 
 Motivation
 * Neural Networks
@@ -79,15 +85,15 @@ The sources of inspiration
 
 === 19 May - 27 June ===
 * week 1: implement feature normalization and linear regression
-* week 2: implement logistic regression 
-* week 3: generalize the implementations and form a framework
-* week 4: the metrics: accuracy, precision, recall, F1-score 
+* week 2: implement logistic regression and regularization
+* week 3 and 4: generalize the implementations and form a framework, work on the data model
 * week 5: buffer for catching up, start documentation if all done 
 * week 6: documentation and paperwork
 
 === 28 June - 10 August ===
-* weeks 1, 2, 3: neural networks (forward propagation and backpropagation)
-* weeks 4 and 5: ada boosting
+* week 1: the metrics: accuracy, precision, recall, F1-score 
+* weeks 2, 3, 4, 5: neural networks (forward propagation and backpropagation)
+* if there's time: work on AdaBoosting
 * week 6: catching up, documentation
 
 === 11 August - 18 August ===
