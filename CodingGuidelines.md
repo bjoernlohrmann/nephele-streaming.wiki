@@ -12,6 +12,11 @@ This is a first version of coding and style guidelines that we follow in the Str
 
 ## General Coding Style Guidelines
 
+- No Wildcard imports
+- No unused imports
+- We are using tabs for indentation, not spaces
+
+
 ### if, while etc.
 
 All statements after `if`, `for`, `while`, `do`, ... must always be encapsulated in a block with curly braces:
