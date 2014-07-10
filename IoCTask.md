@@ -1,13 +1,14 @@
-The IoCTask class is an extension of the AbstractTask class and offers the invocation of user methods on demand, hence provides an inversion of control.
+Dynamic task chaining is an optimization applied dynamically at runtime by Stratosphere Streaming. The goal is to eliminate the overhead and delay of handing over records between task threads running within the same task manager. This is achieved by sequentially executing of the user code of these tasks within one thread (instead of one thread per task). For this to be possible, the user code needs to be wrapped in a function to be invoked once per input record. These methods are called "chainable". The IocTask class is an extension of the AbstractTask class and offers the user the possibility to specify chainable methods.
 
-The following example will demonstrate how to use IoCTask (and some annotations) to create a simple task.
+The following example will demonstrate how to use IocTask (and some annotations) to create a simple task.
 
 ### Creating a simple Task
 
-First of all create a new class which inherits from the IoCTask class and override the method `setup()`.
+First of all create a new class which inherits from the IocTask class and override the method `setup()`.
 
 ```
-public class SimpleIoCTask extends IoCTask {
+public class SimpleIocTask extends IocTask {
+  @Override
   protected void setup() {
     initReader(0, StringRecord.class);
     initWriter(0, StringRecord.class);
@@ -40,97 +41,125 @@ User methods have arbitrary names (except ones defined in the superclass) and ta
 Let's extend our `SimpleIocTask`:
 
 ```
-public class SimpleIoCTask extends IoCTask {
+public class SimpleIocTask extends IocTask {
+  @Override
   protected void setup() {
     initReader(0, StringRecord.class);
     initWriter(0, StringRecord.class);
   }
 
   public void execute(StringRecord record, Collector<StringRecord> out) {
-    out.emit(new StringRecord("SIOCT: " + record.toString()));
+    out.collect(new StringRecord("SIOCT: " + record.toString()));
   }
 }
 ```
 
-So far the user method would do a simple transformation to an incoming record and send it on with the collector.
+So far the user method would do a simple transformation of the incoming record and send it on with the collector.
 
-The problem is that this method won't be called as our `SimpleIoCTask` hasn't defined how to do so (duh!). To express a mapping between a reader, writers and a user method there exist the following two annatations:
-
-```
-@ReadFromWriteTo(int readerIndex, int writerIndex);
-@ReadFromWriteToMultiple(int readerIndex, int[] writerIndices);
-```
-
-where `@ReadFromWriteTo` is just a special case of `@ReadFromWriteToMultiple` mapping to only one writer.
-
-Now let's use these annotation:
+The problem is that this method won't be called as our `SimpleIocTask` hasn't defined how to do so (duh!). To express a mapping between a reader, writers and a user method there exists the following annotation:
 
 ```
-public class SimpleIoCTask extends IoCTask {
+@ReadFromWriteTo(int readerIndex, int[] writerIndices)
+```
+
+Now let's use this annotation:
+
+```
+public class SimpleIocTask extends IocTask {
+  @Override
   protected void setup() {
     initReader(0, StringRecord.class);
     initWriter(0, StringRecord.class);
   }
 
-  @ReadFromWriteTo(readerIndex = 0, writerIndex = 0);
+  @ReadFromWriteTo(readerIndex = 0, writerIndices = 0)
   public void execute(StringRecord record, Collector<StringRecord> out) {
-    out.emit(new StringRecord("SIOCT: " + record.toString()));
+    out.collect(new StringRecord("SIOCT: " + record.toString()));
   }
 }
 ```
 
-Note that `readerIndex` and `writerIndex` are the indices of your initialized readers and writers, respectively.
+Note that `readerIndex` and `writerIndices` are the indices of your initialized readers and writers, respectively.
 
-If you need to map to more than one writer you can use `@ReadFromWriteToMultiple`, of course. The user method would then look like this:
+If you need to map to more than one writer you can use pass an array to `writerIndices`, of course. The user method would then look like this:
 
 ```
-public class SimpleIoCTask extends IoCTask {
+public class SimpleIocTask extends IocTask {
+  @Override
   protected void setup() {
     initReader(0, StringRecord.class);
     initWriter(0, StringRecord.class);
     initWriter(1, StringRecord.class);
   }
 
-  @ReadFromWriteToMultiple(readerIndex = 0, writerIndices = {0, 1});
+  @ReadFromWriteToMultiple(readerIndex = 0, writerIndices = {0, 1})
   public void execute(StringRecord record, Collector<StringRecord> out1, Collector<StringRecord> out2) {
-    out1.emit(new StringRecord("SIOCT1: " + record.toString()));
-    out2.emit(new StringRecord("SIOCT2: " + record.toString()));
+    out1.collect(new StringRecord("SIOCT1: " + record.toString()));
+    out2.collect(new StringRecord("SIOCT2: " + record.toString()));
   }
 }
 ```
 
 ### Defining finish methods
 
-One problem that arise with this approach of inversion of control is that you won't notice when you receive the last record. For this purpose there exist two more annotations:
+One problem that arise with this approach of inversion of control is that you won't notice when you receive the last record. For this purpose there exists one more annotation:
 
 ```
-@LastRecordReadFromWriteTo(int readerIndex, int writerIndex);
-@LastRecordReadFromWriteToMultiple(int readerIndex, int[] writerIndices);
+@LastRecordReadFromWriteTo(int readerIndex, int[] writerIndices)
 ```
 
-With these annotations you can annotate a method which will be called after the reader with the specified `readerIndex` has no more input to follow. This user method takes any number of `Collector<Record>` as the arguments (as specified by `writerIndex` or `writerIndices`).
+With these annotations you can annotate a method which will be called after the reader with the specified `readerIndex` has no more input to follow. This user method takes any number of `Collector<Record>` as the arguments (as specified by `writerIndices`).
 
 Now let's write a method which will count the number of records received and then print it out:
 
 ```
-public class SimpleIoCTask extends IoCTask {
+public class SimpleIocTask extends IocTask {
   private final AtomicInteger counter = new AtomicInteger(0);
 
+  @Override
   protected void setup() {
     initReader(0, StringRecord.class);
     initWriter(0, StringRecord.class);
   }
 
-  @ReadFromWriteTo(readerIndex = 0, writerIndex = 0);
+  @ReadFromWriteTo(readerIndex = 0, writerIndices = 0)
   public void execute(StringRecord record, Collector<StringRecord> out) {
     counter.incrementAndGet();
-    out.emit(new StringRecord("SIOCT: " + record.toString()));
+    out.collect(new StringRecord("SIOCT: " + record.toString()));
   }
 
-  @LastRecordReadFromWriteTo(readerIndex = 0, writerIndex = 0);
+  @LastRecordReadFromWriteTo(readerIndex = 0, writerIndices = 0)
   public void finish(Collector<StringRecord> out) {
-    System.out.println("Received " + counters.get() + " records!");
-    out.emit(new StringRecord("SIOCT: I'm done!"));
+    out.collect(new StringRecord("Received " + counters.get() + " records from reader 0!"));
+  }
+}
+```
+
+Last but not least you can override the `shutdown()` method which will be called after the whole task is done (all readers finished).
+```
+public class SimpleIocTask extends IocTask {
+  private final AtomicInteger counter = new AtomicInteger(0);
+
+  @Override
+  protected void setup() {
+    initReader(0, StringRecord.class);
+    initWriter(0, StringRecord.class);
+  }
+
+  @ReadFromWriteTo(readerIndex = 0, writerIndices = 0)
+  public void execute(StringRecord record, Collector<StringRecord> out) {
+    counter.incrementAndGet();
+    out.collect(new StringRecord("SIOCT: " + record.toString()));
+  }
+
+  @LastRecordReadFromWriteTo(readerIndex = 0, writerIndices = 0)
+  public void finish(Collector<StringRecord> out) {
+    out.collect(new StringRecord("Received " + counters.get() + " records from reader 0!"));
+  }
+
+  @Override
+  protected void shutdown() {
+    System.out.println("SIOCT: I'm done!");
   }
 }
 ```
